@@ -1,0 +1,121 @@
+{
+  "code_version": "0.1.0",
+  "return_model_defaults": {
+    "surface_model": "A",
+    "theta_max_deg": 10.0,
+    "p_dir": 1.0,
+    "kappa_A": 20.0,
+    "rho_m": 0.02,
+    "rho_s": 0.9,
+    "use_divergence": true,
+    "min_separation": 0.5,
+    "false_alarm_rate": 0.0001,
+    "false_alarm_max_range": 120.0,
+    "outlier_rate": 0.0,
+    "outlier_scale": 1.0,
+    "range_noise": true,
+    "snr_scaled_precision": false,
+    "quantization": 0.001
+  },
+  "calibration": {
+    "threshold": 3.305785123966942e-05,
+    "sigma_over_threshold": 0.3853353807764836
+  },
+  "V2": [
+    {
+      "range_m": 0.6,
+      "datasheet_sigma_cm": 0.7000000000000001,
+      "n": 198720,
+      "measured_mean_cm": -0.0007837773487887833,
+      "measured_std_cm": 0.7031015715953094,
+      "relative_error_percent": 0.44308165647275466
+    },
+    {
+      "range_m": 10.0,
+      "datasheet_sigma_cm": 1.0,
+      "n": 198720,
+      "measured_mean_cm": -0.0011375805650401354,
+      "measured_std_cm": 1.0039515130529757,
+      "relative_error_percent": 0.3951513052975697
+    },
+    {
+      "range_m": 30.0,
+      "datasheet_sigma_cm": 2.0,
+      "n": 198720,
+      "measured_mean_cm": -0.0022693213138280438,
+      "measured_std_cm": 2.0071738190862316,
+      "relative_error_percent": 0.35869095431155795
+    },
+    {
+      "range_m": 60.0,
+      "datasheet_sigma_cm": 5.0,
+      "n": 198720,
+      "measured_mean_cm": -0.005839667943744483,
+      "measured_std_cm": 5.017635428675349,
+      "relative_error_percent": 0.3527085735069768
+    }
+  ],
+  "V3": [
+    {
+      "range_m": 40.0,
+      "n": 30000,
+      "detected_percent": 98.97333333333333,
+      "model_percent": 98.96609652758251,
+      "datasheet": "-"
+    },
+    {
+      "range_m": 45.0,
+      "n": 30000,
+      "detected_percent": 90.12333333333333,
+      "model_percent": 90.02883896842921,
+      "datasheet": ">= 90 %"
+    },
+    {
+      "range_m": 50.0,
+      "n": 30000,
+      "detected_percent": 70.90333333333334,
+      "model_percent": 70.74984809460118,
+      "datasheet": "-"
+    },
+    {
+      "range_m": 55.0,
+      "n": 30000,
+      "detected_percent": 50.16666666666667,
+      "model_percent": 50.0306991362587,
+      "datasheet": ">= 50 %"
+    },
+    {
+      "range_m": 60.0,
+      "n": 30000,
+      "detected_percent": 34.1,
+      "model_percent": 33.94517992080856,
+      "datasheet": "-"
+    }
+  ],
+  "V4": {
+    "A": {
+      "mirror_beams": 700,
+      "surface_returns": 173,
+      "surface_fraction_percent": 24.714285714285715,
+      "ghosts_detected": 700,
+      "dual_return_beams_on_mirror": 173,
+      "ghosts_behind_mirror_percent": 100.0,
+      "target_ghosts": 165,
+      "target_error_before_median_m": 4.5332461569908284,
+      "target_error_after_median_m": 0.006620088172659479,
+      "target_error_after_p95_m": 0.022403521695396462
+    },
+    "B": {
+      "mirror_beams": 700,
+      "surface_returns": 700,
+      "surface_fraction_percent": 100.0,
+      "ghosts_detected": 700,
+      "dual_return_beams_on_mirror": 700,
+      "ghosts_behind_mirror_percent": 100.0,
+      "target_ghosts": 165,
+      "target_error_before_median_m": 4.529367274447292,
+      "target_error_after_median_m": 0.005602978180774634,
+      "target_error_after_p95_m": 0.01600344466125523
+    }
+  }
+}

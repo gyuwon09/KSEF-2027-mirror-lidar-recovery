@@ -1,0 +1,37 @@
+# ---- 공개하지 않는 것 -------------------------------------------------
+# 작업 중 백업과 개인 도구 설정
+_backup/
+.claude/
+
+# 파이썬·시험 캐시
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# 명령으로 다시 만들 수 있는 큰 출력 (README의 명령으로 생성)
+tools/viewer/cmlr_viewer.html
+tools/depth_pointcloud/out/
+tools/md2pdf/node_modules/
+
+# 보고서·설명 자료 (연구 설계서 docs/research_design.* 만 공개)
+docs/*
+!docs/research_design.md
+!docs/research_design.pdf
+
+# 로컬 경로가 기록된 실행 로그 (결과 수치는 results/*.json에 있음)
+experiments/e2_single_view/results/run_log.txt
+experiments/e5_beam_width/results_log.txt
+experiments/e5_beam_width/results_analysis_log.txt
+experiments/e5_beam_width/results_diagnosis_log.txt
+
+# OS·편집기
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

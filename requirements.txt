@@ -1,0 +1,6 @@
+# 논문의 결과를 만든 환경 (Python 3.13.2, Windows 11)에서 쓴 버전.
+# 최소 요구 버전은 pyproject.toml에 있다: pip install -e .
+numpy==2.3.0
+scipy==1.18.1
+matplotlib==3.11.2
+pytest==9.1.1

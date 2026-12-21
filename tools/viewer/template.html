@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>곡면 볼록거울 반사점 복원 — 시뮬레이션 3D 뷰어</title>
+<style>
+  /* Lidar-viewer theme: dark navy chrome, black point-cloud view, settings sidebar on the left,
+     floating 2D image panel, playback bar at the bottom (layout of common sensor viewers) */
+  :root {
+    --win: #0b0e14; --area: #000000; --hdr: #0f131b; --panel: #121722; --panelHdr: #161c28; --sub: #171d29;
+    --widget: #1a2130; --widgetHi: #232c3f; --field: #0b0e14; --text: #e4e8ef; --muted: #8a93a4; --dim: #4a5263;
+    --sel: #3d8bfd; --rowSel: #1b3358; --line: #222a38; --good: #4ade80; --bad: #f87171; --acc: #5aa2ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--win); color: var(--text); overflow: hidden;
+    font: 12px/1.45 "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", system-ui, sans-serif; user-select: none; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-thumb { background: #2a3244; border-radius: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  svg.i { width: 14px; height: 14px; flex: none; vertical-align: -2px; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+
+  /* header */
+  #top { height: 44px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 12px; background: var(--hdr); border-bottom: 1px solid var(--line); }
+  #top .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: 1px; font-size: 15px; margin-right: 14px; color: #fff; white-space: nowrap; }
+  #top .logo .mk { width: 26px; height: 26px; border-radius: 5px; background: #1c2434; display: inline-flex; align-items: center; justify-content: center; }
+  #top .logo .sub { font-weight: 400; letter-spacing: 0; color: var(--muted); font-size: 13px; }
+  .ws { padding: 4px 10px; border-radius: 4px; color: var(--muted); cursor: pointer; white-space: nowrap; border: 1px solid transparent; }
+  .ws:hover { color: var(--text); } .ws.on { color: var(--acc); border-color: #2c5fa8; background: rgba(61,139,253,.08); }
+  #top .title { margin: 0 14px; color: #cfd6e2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; text-align: center; font-size: 12.5px; letter-spacing: .2px; }
+  #top .cond { display: flex; gap: 6px; align-items: center; }
+  select, button { font: inherit; color: var(--text); background: var(--widget); border: 1px solid #2a3346; border-radius: 4px; padding: 3px 7px; }
+  select:hover, button:hover { background: var(--widgetHi); }
+  button { cursor: pointer; white-space: nowrap; } button.on { background: rgba(61,139,253,.18); border-color: #2c5fa8; color: #cfe2ff; }
+  button.icon { background: transparent; border-color: transparent; padding: 4px 6px; }
+  button.icon:hover { background: var(--widget); }
+  label.cb { display: flex; align-items: center; gap: 7px; padding: 3px 0; cursor: pointer; }
+  input[type=checkbox] { accent-color: var(--sel); margin: 0; }
+  input[type=range] { accent-color: var(--sel); width: 100%; }
+
+  /* main split: settings sidebar on the left */
+  #mid { flex: 1; display: flex; min-height: 0; }
+  #right { order: 0; width: 330px; flex: none; display: flex; flex-direction: column; min-width: 260px; background: var(--panel); border-right: 1px solid var(--line); }
+  #split { order: 1; width: 4px; flex: none; cursor: col-resize; background: var(--win); }
+  #left { order: 2; flex: 1; display: flex; flex-direction: column; min-width: 0; position: relative; }
+  .area-hdr { height: 30px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: var(--hdr); border-bottom: 1px solid var(--line); }
+  .area-hdr .t { font-weight: 700; margin-right: 6px; white-space: nowrap; letter-spacing: .4px; }
+  .area-hdr .sp { flex: 1; }
+  .grp { display: inline-flex; } .grp button { border-radius: 0; margin-left: -1px; } .grp button:first-child { border-radius: 4px 0 0 4px; margin-left: 0; }
+  .grp button:last-child { border-radius: 0 4px 4px 0; }
+  .ib { padding: 3px 6px; display: inline-flex; align-items: center; gap: 4px; }
+
+  /* viewport */
+  #vpArea { flex: 1; display: flex; flex-direction: column; min-height: 0; background: var(--area); }
+  #vp { flex: 1; position: relative; min-height: 0; overflow: hidden; }
+  #vp canvas.gl { display: block; }
+  #vpText { position: absolute; left: 10px; bottom: 10px; color: #c9d1de; font-size: 11.5px; line-height: 1.55; pointer-events: none; background: rgba(15,19,27,.78); padding: 4px 9px; border-radius: 4px; border: 1px solid var(--line); }
+  #vp.lightbg #vpText { color: #222; background: rgba(255,255,255,.8); border-color: #d0d4da; }
+  #gizmo { position: absolute; right: 8px; bottom: 8px; cursor: pointer; }
+  #labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .lbl { position: absolute; transform: translate(-50%, -100%); padding: 1px 6px; border-radius: 3px; font-size: 11px; white-space: nowrap;
+    background: rgba(26,33,48,.85); color: #e9eef6; border: 1px solid #34405a; }
+  .lbl.ring { background: rgba(20,26,38,.9); color: #b9c3d3; font-size: 10px; padding: 0 5px; border-color: #2a3346; transform: translate(-50%, -50%); }
+  .lbl.sel { background: rgba(242,193,46,.92); color: #111; font-weight: 700; }
+  #tip { position: absolute; pointer-events: none; background: rgba(15,19,27,.96); border: 1px solid #34405a; border-radius: 4px; padding: 5px 8px; font-size: 11.5px; display: none; white-space: nowrap; }
+  #cbar { position: absolute; right: 112px; bottom: 12px; background: rgba(15,19,27,.88); border: 1px solid var(--line); border-radius: 4px; padding: 5px 9px 3px; font-size: 11px; display: none; width: 210px; }
+  #cbar .grad { height: 9px; border-radius: 2px; margin: 3px 0 2px; }
+  #cbar .ticks { display: flex; justify-content: space-between; color: var(--muted); }
+  #scalebar { position: absolute; left: 12px; bottom: 74px; font-size: 11px; display: none; color: #dfe5ee; }
+  #vp.lightbg #scalebar { color: #222; }
+  #scalebar .bar { height: 5px; border: 1.5px solid currentColor; border-top: 0; margin-bottom: 2px; }
+
+  /* 2D image: floating panel over the point cloud */
+  #rngArea { position: absolute; z-index: 5; top: 38px; left: 50%; transform: translateX(-50%); width: min(78%, 980px); height: 215px; display: none;
+    flex-direction: column; background: rgba(15,19,27,.94); border: 1px solid #2a3346; border-radius: 6px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.55); resize: both; min-width: 360px; min-height: 140px; }
+  #rngArea.show { display: flex; }
+  #rngArea .area-hdr { height: 28px; background: transparent; border-bottom: 1px solid var(--line); }
+  #rngArea .area-hdr .t { flex: 0 0 auto; }
+  #rngBody { flex: 1; position: relative; min-height: 0; background: #05070a; }
+  #rimg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+  #rngInfo { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .legend { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); font-size: 11px; overflow: hidden; white-space: nowrap; min-width: 0; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 3px; vertical-align: -1px; }
+
+  /* playback bar (viewpoint count k) */
+  #tl { height: 52px; flex: none; border-top: 1px solid var(--line); background: #161c2a; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+  #play { width: 34px; height: 34px; border-radius: 50%; padding: 0; background: #222b3d; border-color: #33405a; font-size: 12px; }
+  #tl .track { flex: 1; position: relative; height: 30px; background: #0f131b; border: 1px solid var(--line); border-radius: 15px; display: flex; overflow: hidden; }
+  #tl .key { flex: 1; display: flex; flex-direction: row; gap: 6px; align-items: center; justify-content: center; cursor: pointer; border-right: 1px solid #1c2331; color: var(--muted); font-size: 11px; }
+  #tl .key:last-child { border-right: 0; }
+  #tl .key:hover { background: #1a2130; }
+  #tl .key .dia { width: 8px; height: 8px; transform: rotate(45deg); border: 1px solid #6b7486; background: transparent; }
+  #tl .key.used { color: var(--text); background: rgba(61,139,253,.12); }
+  #tl .key.used .dia { background: #9fc3ff; border-color: #9fc3ff; }
+  #tl .key.cur { background: rgba(61,139,253,.3); }
+  #tl .key.cur .dia { background: #f2c12e; border-color: #f2c12e; }
+
+  /* sidebar: point-cloud settings, display tree, property tabs */
+  #pcCtl { padding: 8px 12px 6px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; }
+  #pcCtl .h { grid-column: 1 / -1; font-weight: 700; letter-spacing: .6px; font-size: 11.5px; color: #dfe5ee; display: flex; align-items: center; gap: 6px; }
+  #pcCtl > span { color: var(--muted); }
+  #pcCtl .step { display: inline-flex; align-items: center; } #pcCtl .step button { width: 24px; padding: 1px 0; }
+  #pcCtl .step b { min-width: 34px; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; }
+  #outl { height: 42%; flex: none; display: flex; flex-direction: column; min-height: 120px; }
+  #outl > .area-hdr, #props .area-hdr { background: var(--panel); border-bottom: 1px solid var(--line); }
+  #outl > .area-hdr .t { font-size: 11.5px; letter-spacing: .6px; }
+  #outBody { flex: 1; overflow: auto; padding: 2px 0 6px; }
+  .row { display: flex; align-items: center; gap: 5px; height: 23px; padding-right: 8px; cursor: pointer; white-space: nowrap; }
+  .row:hover { background: rgba(255,255,255,.04); }
+  .row.sel { background: var(--rowSel); }
+  .row .arr { width: 14px; text-align: center; color: var(--muted); font-size: 10px; flex: none; }
+  .row .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+  .row.hid .nm, .row.hid .ic { color: var(--dim); }
+  .row .cnt { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .row .eye { width: 20px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border-radius: 3px; color: var(--text); flex: none; }
+  .row .eye:hover { background: rgba(255,255,255,.08); }
+  .row .eye.off { color: var(--dim); }
+  .row .sw { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .row .sw.ln { border-radius: 1px; height: 3px; width: 11px; }
+  .row .sw.ar { border-radius: 2px; opacity: .7; }
+  #hsplit { height: 4px; flex: none; cursor: row-resize; background: var(--win); }
+  #props { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  #ptabs { height: 34px; flex: none; display: flex; align-items: stretch; gap: 2px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  #ptabs .pt { padding: 0 8px; display: flex; align-items: center; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+  #ptabs .pt:hover { color: var(--text); }
+  #ptabs .pt.on { color: var(--acc); border-bottom-color: var(--sel); }
+  #pbody { flex: 1; overflow-y: auto; padding: 8px 10px 24px; }
+  .ptitle { font-weight: 700; padding: 2px 2px 6px; color: var(--text); display: flex; align-items: center; gap: 6px; }
+  details.bp { background: transparent; border-radius: 0; margin-bottom: 4px; overflow: hidden; border-bottom: 1px solid var(--line); }
+  details.bp > summary { list-style: none; cursor: pointer; padding: 6px 2px; background: transparent; font-weight: 700; letter-spacing: .3px; display: flex; align-items: center; gap: 6px; color: #dfe5ee; }
+  details.bp > summary::-webkit-details-marker { display: none; }
+  details.bp > summary::before { content: '▸'; color: var(--muted); font-size: 10px; width: 9px; }
+  details.bp[open] > summary::before { content: '▾'; }
+  details.bp > .bpb { padding: 2px 4px 10px 13px; }
+  .kv { display: grid; grid-template-columns: 44% 1fr; gap: 3px 8px; align-items: center; }
+  .kv > span:nth-child(odd) { color: var(--muted); text-align: right; }
+  .kv > span:nth-child(even) { font-variant-numeric: tabular-nums; }
+  .ctl { display: grid; grid-template-columns: 40% 1fr; gap: 6px 8px; align-items: center; margin: 2px 0; }
+  .ctl > span:first-child { color: var(--muted); text-align: right; }
+  .ctl select { width: 100%; }
+  table.t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 2px 0; }
+  table.t th { font-weight: 600; font-size: 11px; color: var(--muted); text-align: right; padding: 3px 0 3px 6px; border-top: 1px solid #3a4459; border-bottom: 1px solid #2a3346; }
+  table.t td { text-align: right; padding: 2px 0 2px 6px; white-space: nowrap; }
+  table.t th:first-child, table.t td:first-child { text-align: left; padding-left: 0; }
+  table.t tr:last-child td { border-bottom: 1px solid #3a4459; }
+  .verdict { display: inline-block; padding: 2px 9px; border-radius: 3px; font-weight: 700; margin-bottom: 4px; }
+  .verdict.ok { background: rgba(74,222,128,.12); color: var(--good); }
+  .verdict.no { background: rgba(248,113,113,.12); color: var(--bad); }
+  .note { color: var(--muted); font-size: 11px; margin-top: 4px; }
+  p.doc { margin: 0 0 6px; color: #c3cad6; text-align: justify; }
+  .eq { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-size: 13.5px; text-align: center; margin: 4px 0 8px; }
+  i.m { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; }
+  textarea { width: 100%; min-height: 150px; resize: vertical; background: var(--field); color: var(--text); border: 1px solid #2a3346; border-radius: 4px;
+    font-family: inherit; font-size: 11.5px; line-height: 1.55; padding: 6px; user-select: text; }
+  .btnrow { display: flex; gap: 6px; margin-top: 6px; } .btnrow button { flex: 1; }
+  .sw2 { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; }
+  ol.notes { margin: 2px 0 0; padding-left: 18px; color: #c3cad6; } ol.notes li { margin-bottom: 4px; }
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; }
+  .keys kbd { background: var(--widget); border: 1px solid #2a3346; border-bottom-width: 2px; border-radius: 3px; padding: 0 5px; font: 11px/1.6 inherit; white-space: nowrap; justify-self: end; }
+
+  /* footer */
+  #status { height: 24px; flex: none; display: flex; align-items: center; gap: 14px; padding: 0 12px; background: var(--hdr); border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; }
+  #status .sp { flex: 1; }
+  #status b { color: var(--text); font-weight: 500; }
+  .vgrp { display: inline-flex; background: #0b0e14; border: 1px solid #2a3346; border-radius: 6px; padding: 2px; margin-right: 6px; }
+  .vgrp .ws { border: 0; border-radius: 4px; padding: 3px 12px; }
+  .vgrp .ws.on { background: #22406e; color: #fff; }
+  /* in-app full screen: only the 3D workspace (canvas and in-scene labels) remains */
+  body.full #top, body.full #right, body.full #split, body.full #vpArea > .area-hdr, body.full #tl, body.full #status,
+  body.full #rngArea, body.full #vpText, body.full #cbar, body.full #gizmo, body.full #scalebar, body.full #tip { display: none !important; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <span class="logo"><span class="mk"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="#9fc3ff" stroke-width="1.6"><circle cx="10" cy="10" r="2.2" fill="#9fc3ff"/><path d="M5.2 5.2a6.8 6.8 0 0 0 0 9.6M14.8 5.2a6.8 6.8 0 0 1 0 9.6"/><path d="M2.6 2.6a10.5 10.5 0 0 0 0 14.8M17.4 2.6a10.5 10.5 0 0 1 0 14.8" opacity=".55"/></svg></span>CMLR <span class="sub">시뮬레이션 뷰어</span></span>
+    <span class="vgrp" title="화면 모드">
+      <span class="ws" data-view="scene" title="장면 보기: 방·거울·인형 등 실제 모델의 배치를 실사 렌더링으로 보여 준다">장면 보기</span>
+      <span class="ws" data-view="lidar" title="라이다 뷰어: 센서가 측정한 점군을 거리 색으로, 2D 영상과 함께 보여 준다">라이다 뷰어</span>
+    </span>
+    <button id="img2dBtn" title="점군 위에 2D 영상(범위 영상) 띄우기">2D 영상</button>
+    <button id="fullBtn" title="전체 화면: 3D 화면만 남기고 다른 UI를 모두 숨긴다 (F, 나갈 때 Esc 또는 F)">전체 화면</button>
+    <span class="title" id="topTitle"></span>
+    <span class="cond">
+      <span style="color:var(--muted)">곡률반경</span><select data-ctl="R" title="곡률반경 R ( [ , ] )"></select>
+      <span style="color:var(--muted)">표면 귀환</span><select data-ctl="model" title="거울 표면 귀환 모델 (A, B)"><option value="A">모델 A</option><option value="B">모델 B</option></select>
+      <button class="icon" id="hdrPng" title="현재 화면을 PNG로 저장 (F12)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M2.5 12.5h11"/></svg></button>
+    </span>
+  </div>
+
+  <div id="mid">
+    <div id="left">
+      <div id="vpArea">
+        <div class="area-hdr">
+          <span class="t" id="vpTitle">점군</span>
+          <select id="viewMenu" title="보기 (Numpad 1 / 3 / 7, Home)">
+            <option value="">보기 ▾</option>
+            <option value="overview">조감도 (Home)</option>
+            <option value="sensor">센서 S₀ 시점</option>
+            <option value="mirror">거울 근접</option>
+            <option value="front">정면 (Numpad 1)</option>
+            <option value="right">우측면 (Numpad 3)</option>
+            <option value="top">평면도 (Numpad 7)</option>
+            <option value="selected">선택 항목에 맞춤 (.)</option>
+          </select>
+          <span class="grp">
+            <button id="projP" class="on" title="원근 투영 (Numpad 5)">원근</button><button id="projO" title="정사영 (Numpad 5)">정사영</button>
+          </span>
+          <span class="sp"></span>
+          <span class="grp" title="오버레이">
+            <button class="ib on" data-ov="grid" title="바닥 격자"></button><button class="ib on" data-ov="axes" title="좌표축"></button><button class="ib on" data-ov="labels" title="이름표"></button>
+          </span>
+          <button class="ib" id="xray" title="X선 투시 (Alt+Z)"></button>
+          <span class="grp" title="셰이딩 (Z)">
+            <button class="ib" data-sh="wire" title="와이어프레임"></button><button class="ib on" data-sh="solid" title="솔리드"></button><button class="ib" data-sh="material" title="실사 렌더링 (재질·조명·그림자·거울 반사)"></button>
+          </span>
+        </div>
+        <div id="vp">
+          <div id="labels"></div>
+          <div id="vpText"></div>
+          <canvas id="gizmo" width="96" height="96" style="width:96px;height:96px"></canvas>
+          <div id="tip"></div>
+          <div id="scalebar"><div class="bar" id="sbBar"></div><span id="sbLab"></span></div>
+          <div id="cbar"></div>
+        </div>
+      </div>
+
+      <div id="rngArea">
+        <div class="area-hdr">
+          <span class="t">2D 영상 — 센서 S₀, 1프레임</span>
+          <span class="grp"><button data-rr="near" class="on" title="Dual Return 두 귀환 중 가까운 것">가까운</button><button data-rr="far" title="Dual Return 두 귀환 중 먼 것">먼</button></span>
+          <span class="grp"><button data-rc="type" title="색: 귀환 종류(정답)">종류</button><button data-rc="range" class="on" title="색: 측정 거리">거리</button></span>
+          <label class="cb" style="margin-left:4px;white-space:nowrap" title="정답 반사 영역(거울 캡)의 윤곽"><input type="checkbox" id="rReg" checked>반사 영역</label>
+          <button id="rZoomMirror" title="거울이 보이는 화소로 확대">거울 확대</button><button id="rFit">전체</button>
+          <span class="sp"></span>
+          <span class="legend" id="rLegend"></span>
+          <button class="icon" id="rClose" title="2D 영상 닫기">✕</button>
+        </div>
+        <div class="area-hdr" style="height:20px;background:var(--area)"><span id="rngInfo">마우스를 올리면 빔 정보를 표시한다. 클릭하면 그 빔을 3D 뷰에서 선택한다. 휠: 확대, 드래그: 이동.</span></div>
+        <div id="rngBody"><canvas id="rimg"></canvas></div>
+      </div>
+
+      <div id="tl">
+        <button id="play" title="시점 추가 재생 (Space)">▶</button>
+        <span style="color:var(--muted);white-space:nowrap">사용 시점 수 <i class="m">k</i></span>
+        <div class="track" id="track"></div>
+      </div>
+    </div>
+
+    <div id="split"></div>
+
+    <div id="right">
+      <div id="pcCtl">
+        <div class="h">포인트 클라우드</div>
+        <span>색상 기준</span>
+        <select id="cmode" title="측정 점(직접·거울 표면·허상·혼합·오검출)의 색">
+          <option value="range">거리 (센서 S₀부터)</option>
+          <option value="height">높이 (z)</option>
+          <option value="type">귀환 종류 (정답 분류)</option>
+        </select>
+        <span>점 크기</span>
+        <span class="step"><button id="ptMinus">−</button><b id="ptVal"></b><button id="ptPlus">+</button></span>
+        <span>거리 링</span>
+        <label class="cb"><input type="checkbox" id="ringsCb" checked>센서 S₀ 기준 1·2·5·10 m</label>
+      </div>
+      <div id="outl">
+        <div class="area-hdr">
+          <span class="t">표시 요소</span><span class="sp"></span>
+          <select id="preset" title="표시 프리셋">
+            <option value="">표시 프리셋 ▾</option>
+            <option value="sensor">센서 화면 (기본)</option>
+            <option value="all">전체</option>
+            <option value="real">실제 사물만</option>
+            <option value="raw">라이다 측정 데이터 (보정 전)</option>
+            <option value="compare">보정 전후 비교 (P′ · P̂ · P)</option>
+            <option value="estimate">구면 추정 과정</option>
+          </select>
+        </div>
+        <div id="outBody"></div>
+      </div>
+      <div id="hsplit"></div>
+      <div id="props">
+        <div id="ptabs"></div>
+        <div id="pbody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="status"></div>
+</div>
+
+<script>/*__THREE__*/</script>
+<script>/*__ORBIT__*/</script>
+<script>/*__DATA__*/</script>
+<script>
+(() => {
+  'use strict';
+  const D = window.CMLR_DATA;
+  THREE.ColorManagement.legacyMode = false;   // hex colours are sRGB; render in linear, output sRGB
+  const $ = id => document.getElementById(id);
+  const V3 = a => a.isVector3 ? a.clone() : new THREE.Vector3(a[0], a[1], a[2]);
+  const at3 = (arr, i) => new THREE.Vector3(arr[3 * i], arr[3 * i + 1], arr[3 * i + 2]);
+  const hex = c => '#' + c.toString(16).padStart(6, '0');
+  const fmt = (v, d = 1) => (v === null || v === undefined || !isFinite(v)) ? '—' : Number(v).toFixed(d);
+  const sgn = v => (v > 0 ? '+' : '') + v + '°';
+  const SUB = ['₀', '₁', '₂', '₃', '₄'];
+  const ERR_MAX = 0.10;
+
+  // ---------- icons ----------------------------------------------------------------------------
+  const svg = p => `<svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">${p}</svg>`;
+  const ICON = {
+    coll: svg('<rect x="2" y="3.5" width="12" height="9" rx="1.2"/><path d="M2 6.3h12"/>'),
+    mesh: svg('<path d="M8 2.2L13.8 12.8H2.2Z"/><circle cx="8" cy="2.2" r=".9" fill="currentColor"/>'),
+    pts: svg('<circle cx="4" cy="11" r="1.4" fill="currentColor"/><circle cx="8" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="9.5" r="1.4" fill="currentColor"/>'),
+    line: svg('<path d="M2.5 12.5L8 4l5.5 5"/>'),
+    sensor: svg('<ellipse cx="8" cy="4.5" rx="4.5" ry="1.8"/><path d="M3.5 4.5v7c0 1 2 1.8 4.5 1.8s4.5-.8 4.5-1.8v-7"/><path d="M3.5 8h9"/>'),
+    grid: svg('<path d="M2 5.5h12M2 10.5h12M5.5 2v12M10.5 2v12"/>'),
+    axes: svg('<path d="M3 13V3M3 13h10M3 13l6-6"/>'),
+    label: svg('<path d="M3 4h10M8 4v9"/>'),
+    eye: svg('<path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2" fill="currentColor"/>'),
+    eyeOff: svg('<path d="M2 9.5c1.6 1.6 3.7 2.5 6 2.5s4.4-.9 6-2.5M4 11.5l-1.3 1.6M8 12v2M12 11.5l1.3 1.6"/>'),
+    scene: svg('<circle cx="10.5" cy="10" r="3.3"/><path d="M5 2.5l3.6 7H1.4z"/>'),
+    result: svg('<path d="M2.5 13.5h11M4 13V8.5M7 13V4.5M10 13V7M13 13V10"/>'),
+    select: svg('<path d="M4 2.5l8 5.2-3.6.8L10.6 13l-1.6.8-2.2-4.5-2.8 2.4z"/>'),
+    output: svg('<rect x="2" y="4.5" width="12" height="8.5" rx="1.2"/><circle cx="8" cy="8.8" r="2.4"/><path d="M5.5 4.5l1-2h3l1 2"/>'),
+    info: svg('<circle cx="8" cy="8" r="6.2"/><path d="M8 7v4.5M8 4.6v.4"/>'),
+    wire: svg('<circle cx="8" cy="8" r="6"/><ellipse cx="8" cy="8" rx="2.6" ry="6"/><path d="M2 8h12"/>'),
+    solid: svg('<circle cx="8" cy="8" r="6" fill="currentColor" fill-opacity=".55"/>'),
+    material: '<svg class="i" viewBox="0 0 16 16"><defs><radialGradient id="gm" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#9ab"/><stop offset="1" stop-color="#234"/></radialGradient></defs><circle cx="8" cy="8" r="6" fill="url(#gm)" stroke="currentColor" stroke-width="1"/></svg>',
+    xray: svg('<rect x="2" y="2" width="8" height="8" rx="1"/><rect x="6" y="6" width="8" height="8" rx="1" fill="currentColor" fill-opacity=".35"/>'),
+  };
+  document.querySelectorAll('[data-sh]').forEach(b => { b.innerHTML = ICON[b.dataset.sh]; });
+  document.querySelectorAll('[data-ov]').forEach(b => { b.innerHTML = ICON[b.dataset.ov === 'labels' ? 'label' : b.dataset.ov]; });
+  $('xray').innerHTML = ICON.xray;
+
+  // ---------- palettes (P', P-hat, P use the first three validated categorical slots) -----------------
+  const PAL = {
+    dark: { bg: 0x000000, direct: 0x8f949c, surface: 0xe8eaed, ghost: 0xe76624, truth: 0x00a888, restored: 0x338ced,
+      plane: 0x9887ef, fa: 0xd28e05, mixed: 0xe581c8, ray: 0x338ced, odr: 0xe8eaed, beam: 0xb5bac2, normal: 0xffffff,
+      gridMajor: 0x1f2735, gridMinor: 0x141a25, errLo: 0x4a90e2, errHi: 0xe6f2ff, sel: 0xf2c12e, idle: 0x666b73,
+      views: [0x338ced, 0xe76624, 0x00a888, 0xd28e05, 0x9887ef] },
+    light: { bg: 0xffffff, direct: 0xb4b9c0, surface: 0x4d535d, ghost: 0xf47230, truth: 0x00b894, restored: 0x257de0,
+      plane: 0x6a4ce2, fa: 0xb88a00, mixed: 0xb5338a, ray: 0x257de0, odr: 0x191919, beam: 0x7a808a, normal: 0x191919,
+      gridMajor: 0xcfd3d8, gridMinor: 0xe6e9ec, errLo: 0xa9cbf5, errHi: 0x0b2a5c, sel: 0xc98a00, idle: 0xb0b5bd,
+      views: [0x257de0, 0xf47230, 0x00b894, 0xf2a600, 0x6a4ce2] },
+  };
+  PAL.scene = { ...PAL.dark, bg: 0x393939, gridMajor: 0x555555, gridMinor: 0x474747 };   // grey studio background
+  const curPal = () => ST.lightBg ? PAL.light : ST.view === 'scene' ? PAL.scene : PAL.dark;
+  let C = PAL.dark;
+
+  // ---------- point colour by range / height (like a sensor viewer) ------------------------------------
+  const MEAS = ['direct', 'surface', 'ghost', 'false_alarm', 'mixed'];   // what the sensor measured
+  const CMAP = [0x4b3fd1, 0x2f7fe0, 0x22c3c3, 0x8fe36a, 0xf5e65a];       // indigo -> blue -> teal -> green -> yellow
+  const CM_RANGE = { range: [0, 12, 'm', '거리'], height: [-1, 2.5, 'm', '높이'] };
+  const cmapCss = () => `linear-gradient(90deg, ${CMAP.map(c => '#' + c.toString(16).padStart(6, '0')).join(', ')})`;
+  function cmapColor(t, out) {
+    const x = Math.min(1, Math.max(0, t)) * (CMAP.length - 1), i = Math.min(CMAP.length - 2, Math.floor(x));
+    const a = new THREE.Color(CMAP[i]), b = new THREE.Color(CMAP[i + 1]); return out.copy(a).lerp(b, x - i);
+  }
+  function measColors(arr) {
+    const [lo, hi] = CM_RANGE[ST.cmode], S0 = cur.sensors[0].S, out = new Float32Array(arr.length), c = new THREE.Color();
+    for (let i = 0; i < arr.length; i += 3) {
+      const v = ST.cmode === 'range' ? Math.hypot(arr[i] - S0[0], arr[i + 1] - S0[1], arr[i + 2] - S0[2]) : arr[i + 2];
+      cmapColor((v - lo) / (hi - lo), c); out[i] = c.r; out[i + 1] = c.g; out[i + 2] = c.b;
+    }
+    return out;
+  }
+
+  // ---------- decoding ----------------------------------------------------------------------------
+  const b64 = s => { const bin = atob(s); const u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; };
+  const f32 = s => s ? new Float32Array(b64(s).buffer) : new Float32Array(0);
+  const u8 = s => s ? b64(s) : new Uint8Array(0);
+  const u16 = s => s ? new Uint16Array(b64(s).buffer) : new Uint16Array(0);
+
+  // ---------- state ---------------------------------------------------------------------------
+  const ST = { R: 1, model: 'B', k: 1, shading: 'solid', xray: false, ortho: false, lightBg: false, errMode: false,
+    ptSize: 2.5, anim: false, legend: true, rr: 'near', rc: 'range', rReg: true, ws: 'range', tab: 'scene', selLayer: null, sel: null,
+    cmode: 'range', rings: true, view: 'lidar', img2d: true, full: false };
+
+  // ---------- renderer / scene (world: Z up, metres) ----------------------------------------------
+  const vp = $('vp');
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.domElement.className = 'gl';
+  vp.insertBefore(renderer.domElement, vp.firstChild);
+  const scene = new THREE.Scene();
+  const persp = new THREE.PerspectiveCamera(40, 1, 0.02, 300);
+  const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, -200, 400);
+  persp.up.set(0, 0, 1); ortho.up.set(0, 0, 1);
+  let camera = persp;
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.12;
+
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x505050, 0.75); hemi.position.set(0, 0, 1); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.1);
+  sun.position.set(-1.5, -3, 9); sun.target.position.set(1.5, 0, -1);
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 0.5, far: 30 });
+  sun.shadow.bias = -0.0004;
+  scene.add(sun, sun.target);
+  // photoreal mode: a warm ceiling lamp with soft shadows and image-based ambient light from the room
+  const lamp = new THREE.PointLight(0xffe4c4, 0, 16, 1.1);
+  lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -0.0008; lamp.shadow.radius = 6;
+  lamp.shadow.camera.near = 0.05; lamp.shadow.camera.far = 20;
+  scene.add(lamp);
+  const pmrem = new THREE.PMREMGenerator(renderer); let envRT = null;
+  const cubeRT = new THREE.WebGLCubeRenderTarget(512, { encoding: THREE.sRGBEncoding, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+  const cubeCam = new THREE.CubeCamera(0.02, 60, cubeRT); scene.add(cubeCam);
+
+  function orthoFrustum() {
+    const w = vp.clientWidth, h = Math.max(1, vp.clientHeight), half = ortho.userData.half || 3;
+    ortho.left = -half * w / h; ortho.right = half * w / h; ortho.top = half; ortho.bottom = -half;
+    ortho.updateProjectionMatrix();
+  }
+  function resize() {
+    const w = vp.clientWidth, h = Math.max(1, vp.clientHeight);
+    renderer.setSize(w, h); persp.aspect = w / h; persp.updateProjectionMatrix(); orthoFrustum();
+    rimgDraw();
+  }
+  new ResizeObserver(() => resize()).observe(vp);
+
+  // ---------- helpers --------------------------------------------------------------------------
+  const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'); g.beginPath(); g.arc(32, 32, 29, 0, 2 * Math.PI); g.fillStyle = '#fff'; g.fill();
+    return new THREE.CanvasTexture(c); })();
+  let ptMaterials = [];
+  function points(arr, color, o = {}) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+    const m = new THREE.PointsMaterial({ size: 1, sizeAttenuation: false, map: dotTex, alphaTest: 0.5, toneMapped: false });
+    if (o.colors) { g.setAttribute('color', new THREE.BufferAttribute(o.colors, 3)); m.vertexColors = true; }
+    else m.color.setHex(color);
+    m.userData.scale = o.scale ?? 1;
+    ptMaterials.push(m);
+    const p = new THREE.Points(g, m);
+    p.renderOrder = o.order ?? 2;
+    p.userData.layer = o.layer;
+    return p;
+  }
+  function lines(arr, color, o = {}) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+    const m = o.dashed
+      ? new THREE.LineDashedMaterial({ color, dashSize: o.dash ?? 0.1, gapSize: o.gap ?? 0.07, transparent: true, opacity: o.opacity ?? 1, toneMapped: false })
+      : new THREE.LineBasicMaterial({ color, transparent: true, opacity: o.opacity ?? 1, toneMapped: false });
+    if (o.colors) { g.setAttribute('color', new THREE.BufferAttribute(o.colors, 3)); m.vertexColors = true; m.color.setHex(0xffffff); }
+    const l = new THREE.LineSegments(g, m);
+    if (o.dashed) l.computeLineDistances();
+    l.renderOrder = 3;
+    return l;
+  }
+  const UP_Y = new THREE.Vector3(0, 1, 0), UP_Z = new THREE.Vector3(0, 0, 1);
+  function orient(obj, from, axis, pos) { obj.quaternion.setFromUnitVectors(from, V3(axis).normalize()); if (pos) obj.position.copy(V3(pos)); return obj; }
+  function wireCap(center, radius, axis, alpha, color, dashed) {
+    const geo = new THREE.SphereGeometry(radius, 48, 14, 0, Math.PI * 2, 0, alpha);
+    const mat = dashed
+      ? new THREE.LineDashedMaterial({ color, dashSize: 0.03, gapSize: 0.025, transparent: true, opacity: 0.75, toneMapped: false })
+      : new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.75, toneMapped: false });
+    const wf = new THREE.LineSegments(new THREE.WireframeGeometry(geo), mat);
+    if (dashed) wf.computeLineDistances();
+    geo.dispose();
+    return orient(wf, UP_Y, axis, center);
+  }
+  function square(center, normal, size, color, opacity) {
+    const pg = new THREE.PlaneGeometry(size, size), g = new THREE.Group();
+    g.add(new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false, toneMapped: false })));
+    g.add(new THREE.LineSegments(new THREE.EdgesGeometry(pg), new THREE.LineBasicMaterial({ color, transparent: true, opacity: Math.min(1, opacity * 4), toneMapped: false })));
+    return orient(g, UP_Z, normal, center);
+  }
+  const noTone = o => { o.traverse(c => { if (c.material) c.material.toneMapped = false; }); return o; };
+  const disposeTree = o => o.traverse(c => { c.geometry && c.geometry.dispose();
+    if (c.material) (Array.isArray(c.material) ? c.material : [c.material]).forEach(m => m.dispose()); });
+  function clearGroup(g) { for (const c of [...g.children]) { g.remove(c); disposeTree(c); } }
+  function inScene(o) { while (o.parent) o = o.parent; return o === scene; }
+
+  // ---------- procedural textures for the photoreal mode (deterministic, drawn once) ------------------
+  function lcg(seed) { let x = seed >>> 0; return () => ((x = (Math.imul(x, 1664525) + 1013904223) >>> 0) / 4294967296); }
+  function canvasTex(size, draw, srgb) {
+    const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size);
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy(); if (srgb) t.encoding = THREE.sRGBEncoding;
+    return t;
+  }
+  function normalFromHeight(draw, size, strength) {   // height field (grey canvas) -> tangent-space normal map
+    const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d'); draw(g, size);
+    const src = g.getImageData(0, 0, size, size).data, out = g.createImageData(size, size), h = (x, y) => src[(((y + size) % size) * size + ((x + size) % size)) * 4] / 255;
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const dx = (h(x + 1, y) - h(x - 1, y)) * strength, dy = (h(x, y + 1) - h(x, y - 1)) * strength, l = Math.hypot(dx, dy, 1), i = (y * size + x) * 4;
+      out.data[i] = (-dx / l * 0.5 + 0.5) * 255; out.data[i + 1] = (dy / l * 0.5 + 0.5) * 255; out.data[i + 2] = (1 / l * 0.5 + 0.5) * 255; out.data[i + 3] = 255;
+    }
+    g.putImageData(out, 0, 0);
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+  }
+  const TEX = {};
+  function textures() {
+    if (TEX.wood) return TEX;
+    const PLANK = 64;   // 2048 px = 4.8 m, one plank 0.15 m wide
+    TEX.wood = canvasTex(2048, (g, S) => {
+      const r = lcg(7);
+      for (let row = 0; row * PLANK < S; row++) {
+        let x = -Math.floor(r() * 600);
+        while (x < S) {
+          const len = 340 + Math.floor(r() * 340), hue = 30 + r() * 7, sat = 22 + r() * 10, lig = 54 + r() * 12;
+          g.fillStyle = `hsl(${hue},${sat}%,${lig}%)`; g.fillRect(x, row * PLANK, len, PLANK);
+          for (let k = 0; k < 26; k++) {   // grain
+            const y0 = row * PLANK + r() * PLANK, a = 0.05 + r() * 0.12, amp = 0.6 + r() * 2.2, f = 0.004 + r() * 0.012, ph = r() * 6.3;
+            g.strokeStyle = `rgba(${60 + r() * 30},${35 + r() * 20},${15 + r() * 10},${a})`; g.lineWidth = 0.6 + r() * 1.6; g.beginPath();
+            for (let xx = 0; xx <= len; xx += 8) { const yy = y0 + amp * Math.sin(ph + xx * f) + 0.8 * Math.sin(xx * 0.07 + k); xx ? g.lineTo(x + xx, yy) : g.moveTo(x, yy); }
+            g.stroke();
+          }
+          if (r() < 0.35) { const kx = x + 40 + r() * (len - 80), ky = row * PLANK + 12 + r() * (PLANK - 24);   // knot
+            const gr = g.createRadialGradient(kx, ky, 0, kx, ky, 9 + r() * 6); gr.addColorStop(0, 'rgba(70,40,18,0.55)'); gr.addColorStop(1, 'rgba(70,40,18,0)');
+            g.fillStyle = gr; g.beginPath(); g.ellipse(kx, ky, 16, 7, 0, 0, 6.3); g.fill(); }
+          g.fillStyle = 'rgba(40,24,12,0.65)'; g.fillRect(x, row * PLANK, 2, PLANK);   // butt joint
+          x += len;
+        }
+        g.fillStyle = 'rgba(35,20,10,0.7)'; g.fillRect(0, row * PLANK, S, 2);   // seam between rows
+      }
+    }, true);
+    TEX.woodN = normalFromHeight((g, S) => { g.fillStyle = '#808080'; g.fillRect(0, 0, S, S); g.fillStyle = '#000';
+      for (let row = 0; row * 32 < S; row++) g.fillRect(0, row * 32, S, 1.5); }, 1024, 2.5);
+    TEX.plaster = canvasTex(512, (g, S) => {
+      const r = lcg(11); g.fillStyle = '#eeebe5'; g.fillRect(0, 0, S, S);
+      for (let i = 0; i < 9000; i++) { const v = 200 + r() * 55; g.fillStyle = `rgba(${v},${v - 3},${v - 8},${0.08 + r() * 0.12})`; g.fillRect(r() * S, r() * S, 1 + r() * 3, 1 + r() * 3); }
+    }, true);
+    TEX.plasterN = normalFromHeight((g, S) => { const r = lcg(13); g.fillStyle = '#808080'; g.fillRect(0, 0, S, S);
+      for (let i = 0; i < 6000; i++) { const v = 100 + r() * 60; g.fillStyle = `rgb(${v},${v},${v})`; g.beginPath(); g.arc(r() * S, r() * S, 0.6 + r() * 2.2, 0, 6.3); g.fill(); } }, 512, 1.2);
+    TEX.fur = canvasTex(512, (g, S) => {
+      const r = lcg(5); g.fillStyle = '#e9e9e9'; g.fillRect(0, 0, S, S);
+      for (let i = 0; i < 26000; i++) { const x = r() * S, y = r() * S, a = -1.25 + (r() - 0.5) * 0.9, l = 4 + r() * 9, v = 170 + r() * 85;
+        g.strokeStyle = `rgba(${v},${v},${v},${0.25 + r() * 0.35})`; g.lineWidth = 0.7 + r() * 0.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l * Math.cos(a), y + l * Math.sin(a)); g.stroke(); }
+    }, true);
+    TEX.furN = normalFromHeight((g, S) => { const r = lcg(9); g.fillStyle = '#7a7a7a'; g.fillRect(0, 0, S, S);
+      for (let i = 0; i < 30000; i++) { const x = r() * S, y = r() * S, a = -1.25 + (r() - 0.5) * 0.9, l = 4 + r() * 9, v = Math.floor(r() * 255);
+        g.strokeStyle = `rgb(${v},${v},${v})`; g.lineWidth = 0.8 + r(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + l * Math.cos(a), y + l * Math.sin(a)); g.stroke(); } }, 512, 3.0);
+    TEX.fur.repeat.set(4, 3); TEX.furN.repeat.set(4, 3);
+    return TEX;
+  }
+  // looks used by the photoreal mode (colours are sRGB display colours, not NIR reflectivities)
+  const REAL = {
+    fur: () => ({ color: 0x9a6438, map: textures().fur, normalMap: textures().furN, normalScale: 0.9, roughness: 0.92, sheen: 1, sheenColor: 0xe0a86a, sheenRoughness: 0.55 }),
+    cream: () => ({ color: 0xd8c29c, map: textures().fur, normalMap: textures().furN, normalScale: 0.7, roughness: 0.9, sheen: 1, sheenColor: 0xfff0d8, sheenRoughness: 0.5 }),
+    dark: () => ({ color: 0x0d0d0f, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 }),
+    plaster: () => ({ color: 0xf1ede6, map: textures().plaster, normalMap: textures().plasterN, normalScale: 0.35, roughness: 0.96 }),
+    wood: () => ({ color: 0xffffff, map: textures().wood, normalMap: textures().woodN, normalScale: 0.6, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35 }),
+    plastic: c => ({ color: c, roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.25 }),
+  };
+
+  // ---------- solids (shading-aware) -----------------------------------------------------------------
+  // role: room (backdrop that never hides data), diffuse, mirror (specular front face)
+  let solids = [];
+  function solid(geo, albedo, role, o = {}) {
+    const m = new THREE.MeshPhysicalMaterial({ roughness: o.roughness ?? 0.85, metalness: o.metalness ?? 0, side: o.side ?? THREE.FrontSide });
+    if (albedo <= 1) m.color.setRGB(albedo, albedo, albedo); else m.color.setHex(albedo);   // reflectivity -> linear grey albedo
+    const mesh = new THREE.Mesh(geo, m);
+    mesh.userData.role = role; mesh.userData.base = { color: m.color.clone(), roughness: m.roughness, metalness: m.metalness };
+    mesh.userData.real = o.real || null; mesh.userData.matOnly = !!o.matOnly;
+    solids.push(mesh);
+    return mesh;
+  }
+  function applyShading() {
+    const mat = ST.shading === 'material', wire = ST.shading === 'wire';
+    renderer.shadowMap.enabled = mat; sun.castShadow = false; lamp.castShadow = mat;
+    lamp.intensity = mat ? 1.25 : 0; sun.intensity = mat ? 0.22 : 1.1; hemi.intensity = mat ? 0.18 : 0.75;
+    renderer.toneMappingExposure = mat ? 1.0 : 1.05;
+    solids = solids.filter(inScene);
+    for (const s of solids) {
+      const m = s.material, r = s.userData.role, b = s.userData.base, real = mat && s.userData.real ? s.userData.real : null;
+      m.wireframe = wire;
+      m.color.copy(b.color); m.roughness = b.roughness; m.metalness = b.metalness; m.envMap = null;
+      m.map = null; m.normalMap = null; m.sheen = 0; m.clearcoat = 0;
+      if (real) {
+        if (real.color != null) m.color.setHex(real.color);
+        if (real.roughness != null) m.roughness = real.roughness;
+        if (real.metalness != null) m.metalness = real.metalness;
+        if (real.map) m.map = real.map;
+        if (real.normalMap) { m.normalMap = real.normalMap; m.normalScale.set(real.normalScale ?? 1, real.normalScale ?? 1); }
+        if (real.sheen) { m.sheen = real.sheen; m.sheenColor.setHex(real.sheenColor); m.sheenRoughness = real.sheenRoughness ?? 0.6; }
+        if (real.clearcoat) { m.clearcoat = real.clearcoat; m.clearcoatRoughness = real.clearcoatRoughness ?? 0.1; }
+      }
+      if (s.userData.matOnly) s.visible = mat;
+      m.transparent = false; m.opacity = 1; m.depthWrite = true;
+      if (r === 'mirror') {
+        if (mat) { m.color.setHex(0xf4f6f8); m.metalness = 1; m.roughness = 0.02; m.envMap = cubeRT.texture; m.clearcoat = 1; m.clearcoatRoughness = 0.02; }
+        else { m.color.setHex(0xaab6c4); m.metalness = 0.25; m.roughness = 0.3; m.transparent = true; m.opacity = 0.6; m.depthWrite = false; }
+      }
+      if (r === 'room') m.depthWrite = false;
+      if (ST.xray && r !== 'room') { m.transparent = true; m.opacity = Math.min(m.opacity, 0.28); m.depthWrite = false; }
+      s.castShadow = mat && r !== 'room'; s.receiveShadow = mat;
+      s.renderOrder = r === 'room' ? -10 : (m.transparent ? 1 : 0);
+      m.needsUpdate = true;
+    }
+    groups.room.traverse(o => { if (o.userData.matOnlyMesh) o.visible = mat; });
+    groups.grid.traverse(o => { if (o.material) o.material.opacity = mat ? 0.2 : (o.isLineSegments && o.geometry.attributes.color ? 0.85 : 0.7); });
+    if (mat) updateCube(); else scene.environment = null;
+    document.querySelectorAll('[data-sh]').forEach(b => b.classList.toggle('on', b.dataset.sh === ST.shading));
+    $('xray').classList.toggle('on', ST.xray);
+  }
+  function updateCube() {   // environment map for the mirror (solid scene only, seen from just in front of the apex)
+    if (!cur) return;
+    const m = cur.scene.mirror, hidden = [];
+    const overlay = o => o.isPoints || o.isLine || o.type === 'ArrowHelper' || (o.isMesh && o.material && o.material.isMeshBasicMaterial && !o.userData.matOnlyMesh);
+    scene.traverse(o => { if (o.visible && overlay(o)) { o.visible = false; hidden.push(o); } });
+    groups.mirror.visible = false;
+    cubeCam.position.copy(V3(m.apex).add(V3(m.axis).multiplyScalar(0.03)));
+    cubeCam.update(renderer, scene);
+    if (envRT) envRT.dispose();
+    envRT = pmrem.fromCubemap(cubeRT.texture); scene.environment = envRT.texture;   // image-based ambient light
+    hidden.forEach(o => { o.visible = true; });
+    applyVisibility();
+  }
+
+  // ---------- layer tree ------------------------------------------------------------------------
+  const LEAF = {
+    room: { name: '실내 공간 (바닥·벽)', icon: 'mesh', on: true,
+      desc: `시뮬레이션의 실내 공간이다. 크기 ${D.room.x[1] - D.room.x[0]} × ${D.room.y[1] - D.room.y[0]} × ${D.room.z[1] - D.room.z[0]} m, 근적외선 반사율 ${D.room.reflectivity}의 확산 반사면이다. 내부가 보이도록 카메라 쪽 면은 그리지 않으며, 측정점을 가리지 않는 배경으로 그린다.` },
+    mirror: { name: '볼록 구면거울 (반사면·프레임)', icon: 'mesh', on: true,
+      desc: '곡률반경 R의 볼록 구면 캡과 원형 테두리 프레임이다. 앞면은 정반사면(반사율 0.90 가정), 뒷면과 프레임은 확산 반사면으로 모델링했다. 솔리드 셰이딩에서는 뒤쪽 허상점이 보이도록 반투명하게, 실사 렌더링에서는 주변을 비추는 거울(검은 플라스틱 테)로 그린다. 거울 뒤 허상점은 X선(Alt+Z)으로 본다.' },
+    sensors: { name: '라이다 센서 (사용 시점)', icon: 'sensor', on: true,
+      desc: 'Ouster OS1-32 Rev6 센서의 위치 S_k이다. S₀이 측정 점군(시점 0)을 얻은 위치이고, 나머지는 정보가 부족할 때 추가하는 시점이다. 현재 구면 추정에 쓰인 k개 시점만 그리며, 시점 수 k를 늘리면 해당 센서가 나타난다. 외형 크기는 표시용 근사이다.' },
+    direct: { name: '직접 귀환점', icon: 'pts', color: 'direct', legend: true, on: true, pick: true,
+      desc: '빔이 거울을 거치지 않고 물체·벽에 닿아 돌아온 점이다(시점 0, 첫 프레임, Dual Return 두 귀환 모두).' },
+    surface: { name: '거울 표면 귀환점 G', icon: 'pts', color: 'surface', legend: true, on: true, pick: true,
+      desc: '빔이 거울 앞면에서 곧바로 돌아온 점 G이다(표면 귀환 모델 A/B). 구면 추정의 입력이다.' },
+    ghost: { name: '허상점 P′ (반사 오류)', icon: 'pts', color: 'ghost', legend: true, on: true, pick: true,
+      desc: '거울에서 반사되어 물체에 닿은 빔을, 센서가 직진했다고 가정해 기록한 점 P′ = S + ρd이다. 거울 뒤쪽(실내 공간 밖일 수 있음)에 생긴다.' },
+    false_alarm: { name: '오검출 귀환', icon: 'pts', color: 'fa', legend: true, on: false, pick: true,
+      desc: '빔당 1/10 000 확률로 넣은 잡음 귀환이다.' },
+    mixed: { name: '혼합 픽셀 (빔 발자국)', icon: 'pts', color: 'mixed', legend: true, on: D.physics === 'L3',
+      desc: '빔 하나가 두 표면에 걸쳐, 0.5 m보다 가까운 두 메아리가 한 정점으로 합쳐진 귀환이다(에너지의 10% 넘게 다른 표면이나 다른 종류의 귀환에서 옴). 거리는 두 표면 사이의 허공에 찍힌다. L3(빔 발자국) 모델에서만 생긴다. 위의 귀환 종류 레이어와 겹쳐 표시된다.' },
+    truth: { name: '참값 P', icon: 'pts', color: 'truth', legend: true, on: true, pick: true,
+      desc: '허상점 P′에 대응하는 빔이 실제로 닿은 위치 P(시뮬레이션 정답)이다. 허상점과 같은 순서로 하나씩 대응한다.' },
+    paths: { name: '빔 경로 예 (S→M→P, M→P′)', icon: 'line', color: 'beam', kind: 'line', legend: true, on: true,
+      desc: '허상 빔 가운데 14개의 경로이다. S→M(회색)은 센서에서 거울까지, M→P(청록 실선)는 실제 반사 경로, M→P′(주황 점선)는 센서가 가정한 직선 경로이다. |M − P| = |M − P′|가 복원의 근거이다.' },
+    normals: { name: '반사 지점 법선 n·접평면', icon: 'line', color: 'normal', kind: 'line', legend: true, on: false,
+      desc: '빔 경로 예의 반사 지점 M에서의 참 법선 n과 접평면이다. 하우스홀더 반사 H = I − 2nnᵀ는 이 접평면에 대한 거울상이다.' },
+    fitpts: { name: '추정에 사용한 표면점', icon: 'pts', color: 'views', legend: true, on: false, pick: true,
+      desc: '구면 추정에 쓰인 표면점(RANSAC 내점 + 각도 볼록 껍질 안쪽의 단일 귀환 보강)이다. 색은 그 점을 얻은 시점이다.' },
+    sphRay: { name: '추정 구면 — 제안 (빔 거리 잔차)', icon: 'mesh', color: 'ray', kind: 'line', legend: true, on: false,
+      desc: '제안 방법인 빔 거리 잔차 최우추정으로 얻은 구면 (Ĉ, R̂)이다. 거리 잡음이 빔 방향으로만 생긴다는 LiDAR 측정 모형을 그대로 쓴다.' },
+    sphOdr: { name: '추정 구면 — B3 직교거리', icon: 'mesh', color: 'odr', kind: 'dash', legend: true, on: false,
+      desc: '비교 방법 B3(기준 문서 방식)인 직교거리 구면 피팅 결과이다. 점선으로 그린다.' },
+    planeMesh: { name: 'B2 근사 평면', icon: 'mesh', color: 'plane', kind: 'area', legend: true, on: false,
+      desc: '비교 방법 B2(Shadow Boxing 방식): 표면점에 평면 하나를 맞춘 근사이다.' },
+    restored: { name: '복원점 P̂ — 제안', icon: 'pts', color: 'restored', legend: true, on: true, pick: true,
+      desc: '제안 방법의 복원점 P̂ = M̂ + H(P′ − M̂)이다. M̂은 빔과 추정 구면의 교점, H는 그 점의 접평면에 대한 하우스홀더 반사이다.' },
+    moves: { name: '복원 변위 P′ → P̂', icon: 'line', color: 'restored', kind: 'line', legend: true, on: false,
+      desc: '허상점 P′에서 복원점 P̂까지의 이동을 선으로 나타낸다.' },
+    plane: { name: '복원점 — B2 평면 근사', icon: 'pts', color: 'plane', legend: true, on: false,
+      desc: 'B2 평면 근사로 복원한 점이다. 볼록 거울에서는 크게 어긋난다.' },
+    grid: { name: '바닥 격자 (1 m)', icon: 'grid', on: true, desc: '바닥면 위 1 m 간격 격자와 X(빨강)·Y(초록) 축선이다.' },
+    axes: { name: '좌표축 (센서 원점)', icon: 'axes', on: true, desc: '월드 좌표계 원점(센서 S₀ 위치)의 X·Y·Z 축(길이 0.5 m)이다. Z가 연직 위이다.' },
+    labels: { name: '이름표', icon: 'label', on: true, desc: '센서·거울·물체와 선택한 빔의 점(S, M, P, P′, P̂)에 붙는 이름표이다.' },
+    selbeam: { name: '선택한 빔', icon: 'line', on: true, desc: '3D 뷰나 범위 영상에서 클릭해 선택한 빔의 경로와 점이다.' },
+  };
+  const vis = {}, eff = {}, counts = {}, open = { c_aux: false };
+  Object.entries(LEAF).forEach(([id, L]) => { vis[id] = L.on; });
+  const groups = {};
+  Object.keys(LEAF).filter(id => id !== 'labels').forEach(id => { groups[id] = new THREE.Group(); scene.add(groups[id]); });
+  let TREE = [], objLeaves = [];
+
+  function buildTree() {
+    const S = cur.scene;
+    objLeaves.forEach(id => { scene.remove(groups[id]); disposeTree(groups[id]); delete groups[id]; });
+    objLeaves = [];
+    const objs = [];
+    S.boxes.forEach((b, i) => objs.push({ id: 'obj_b' + i, kind: 'box', src: b, name: `상자 ${i + 1}` }));
+    S.balls.forEach((b, i) => objs.push({ id: 'obj_s' + i, kind: 'ball', src: b, name: `공 ${i + 1}` }));
+    if (S.teddy && S.teddy.length) objs.push({ id: 'obj_t', kind: 'teddy', src: { reflectivity: '털 0.45 · 주둥이·배 0.60 · 눈·코 0.05', name: 'teddy_bear' }, name: '곰돌이 인형' });
+    objs.forEach(o => {
+      LEAF[o.id] = { name: o.name, icon: 'mesh', on: true,
+        desc: o.kind === 'teddy'
+          ? `대형 곰돌이 인형(앉은 키 1.3 m, 타원체 ${S.teddy.length}개의 합집합). 시뮬레이터는 부위별 근적외선 반사율(${o.src.reflectivity}, 가정값)만 쓴다. 실사 렌더링의 털 색·질감은 표시용이다.`
+          : `장면 물체(${o.kind === 'box' ? '직육면체' : '구'}, 근적외선 반사율 ${o.src.reflectivity}). 원래 이름: ${o.src.name}. 표면 밝기는 반사율을 회색조로 나타낸 표시용이다.` };
+      if (vis[o.id] === undefined) vis[o.id] = true;
+      groups[o.id] = new THREE.Group(); scene.add(groups[o.id]); objLeaves.push(o.id);
+    });
+    const N = ids => ids.map(id => ({ id }));
+    TREE = [
+      { id: 'c_scene', name: '실제 사물 (시뮬레이션 장면)', children: [{ id: 'room' }, { id: 'mirror' },
+        { id: 'c_objs', name: `물체 (${objs.length})`, children: N(objLeaves) }, { id: 'sensors' }] },
+      { id: 'c_lidar', name: '라이다 측정 데이터 (S₀, 1프레임)', children: N(['direct', 'surface', 'ghost', 'false_alarm', 'mixed']) },
+      { id: 'c_truth', name: '참값 (시뮬레이션 정답)', children: N(['truth', 'paths', 'normals']) },
+      { id: 'c_est', name: '구면 추정 (k개 시점)', children: N(['fitpts', 'sphRay', 'sphOdr', 'planeMesh']) },
+      { id: 'c_corr', name: '보정 값 (복원 결과)', children: N(['restored', 'moves', 'plane']) },
+      { id: 'c_aux', name: '보조 표시', children: N(['grid', 'axes', 'labels', 'selbeam']) },
+    ];
+    (function walk(ns) { ns.forEach(n => { if (n.children) { if (vis[n.id] === undefined) vis[n.id] = true; walk(n.children); } }); })(TREE);
+  }
+  const leavesOf = ns => { const out = []; (function w(a) { a.forEach(n => n.children ? w(n.children) : out.push(n.id)); })(ns); return out; };
+  const leafIds = () => leavesOf(TREE);
+
+  function applyVisibility() {
+    (function walk(ns, on) {
+      ns.forEach(n => {
+        const me = on && vis[n.id];
+        eff[n.id] = me;
+        if (n.children) walk(n.children, me);
+        else if (groups[n.id]) groups[n.id].visible = me;
+      });
+    })(TREE, true);
+  }
+
+  // ---------- outliner -------------------------------------------------------------------------
+  function swatch(id) {
+    const L = LEAF[id]; if (!L || !L.color) return '';
+    if (L.color === 'views') return `<span class="sw" style="background:conic-gradient(${C.views.map(hex).join(',')})"></span>`;
+    if (ST.cmode !== 'type' && MEAS.includes(id)) return `<span class="sw" style="background:${cmapCss()}"></span>`;
+    const cls = L.kind === 'line' || L.kind === 'dash' ? ' ln' : L.kind === 'area' ? ' ar' : '';
+    return `<span class="sw${cls}" style="background:${hex(C[L.color])}"></span>`;
+  }
+  function renderOutliner() {
+    let h = '';
+    (function walk(ns, depth, parentOn) {
+      ns.forEach(n => {
+        const isC = !!n.children, L = LEAF[n.id], on = vis[n.id], effOn = parentOn && on;
+        const name = isC ? n.name : L.name, icon = isC ? ICON.coll : (ICON[L.icon] || ICON.mesh);
+        const cnt = counts[n.id] !== undefined ? counts[n.id].toLocaleString() : '';
+        h += `<div class="row${ST.selLayer === n.id ? ' sel' : ''}${effOn ? '' : ' hid'}" data-id="${n.id}" style="padding-left:${4 + depth * 14}px" title="${isC ? '컬렉션 — 클릭: 설명, 화살표: 펼치기/접기' : (L.desc || '')}">
+          <span class="arr">${isC ? (open[n.id] === false ? '▸' : '▾') : ''}</span><span class="ic">${icon}</span>${isC ? '' : swatch(n.id)}
+          <span class="nm">${name}</span><span class="cnt">${cnt}</span>
+          <span class="eye${on ? '' : ' off'}" data-eye="${n.id}" title="보이기/숨기기 (Ctrl+클릭: 이것만 보기)">${on ? ICON.eye : ICON.eyeOff}</span></div>`;
+        if (isC && open[n.id] !== false) walk(n.children, depth + 1, effOn);
+      });
+    })(TREE, 0, true);
+    $('outBody').innerHTML = h;
+  }
+  function findNode(id, ns = TREE, parent = null) {
+    for (const n of ns) { if (n.id === id) return { n, parent }; if (n.children) { const r = findNode(id, n.children, n); if (r) return r; } }
+    return null;
+  }
+  function isolate(id) {
+    const f = findNode(id); if (!f) return;
+    (f.parent ? f.parent.children : TREE).forEach(s => { vis[s.id] = s.id === id; });
+    let p = f.parent; while (p) { vis[p.id] = true; const q = findNode(p.id); p = q && q.parent; }
+    if (f.n.children) leavesOf(f.n.children).forEach(l => { vis[l] = true; });
+    refreshVis();
+  }
+  function refreshVis() { applyVisibility(); renderOutliner(); syncOverlayBtns(); updateCbar(); updateCaption(); updateStatus(); if (ST.tab === 'select') renderProps(); }
+  $('outBody').addEventListener('click', e => {
+    const eye = e.target.closest('[data-eye]');
+    if (eye) {
+      const id = eye.dataset.eye;
+      if (e.ctrlKey || e.metaKey) isolate(id); else { vis[id] = !vis[id]; refreshVis(); }
+      return;
+    }
+    const row = e.target.closest('.row'); if (!row) return;
+    const id = row.dataset.id, f = findNode(id);
+    if (f && f.n.children && e.target.closest('.arr')) { open[id] = open[id] === false; renderOutliner(); return; }
+    ST.selLayer = id; ST.sel = null; ST.tab = 'select'; drawSelection(); renderOutliner(); renderTabs(); renderProps(); highlightLayer(); updateStatus(); rimgDraw();
+  });
+  $('outBody').addEventListener('dblclick', e => { const row = e.target.closest('.row'); if (row) frameLayer(row.dataset.id); });
+
+  const PRESETS = {
+    sensor: ['sensors', 'direct', 'surface', 'ghost', 'false_alarm', 'mixed', 'labels', 'selbeam'],
+    real: ['room', 'mirror', 'sensors', 'grid', 'axes', 'labels', 'selbeam'],
+    raw: ['room', 'mirror', 'sensors', 'direct', 'surface', 'ghost', 'false_alarm', 'grid', 'axes', 'labels', 'selbeam'],
+    compare: ['room', 'mirror', 'sensors', 'ghost', 'truth', 'restored', 'moves', 'grid', 'labels', 'selbeam'],
+    estimate: ['mirror', 'sensors', 'surface', 'fitpts', 'sphRay', 'sphOdr', 'planeMesh', 'grid', 'labels', 'selbeam'],
+  };
+  function applyPreset(p) {
+    (function w(ns) { ns.forEach(n => { if (n.children) { vis[n.id] = true; w(n.children); } }); })(TREE);
+    leafIds().forEach(id => {
+      if (id.startsWith('obj_')) vis[id] = !['estimate', 'sensor'].includes(p);
+      else vis[id] = PRESETS[p] ? PRESETS[p].includes(id) : LEAF[id].on;
+    });
+    refreshVis();
+  }
+  $('preset').addEventListener('change', e => { const p = e.target.value; e.target.value = ''; if (p) applyPreset(p); });
+
+  // ---------- static scene parts -------------------------------------------------------------------
+  const Z_FLOOR = D.room.z[0];
+  const RINGS = [1, 2, 5, 10];
+  const ringsGrp = new THREE.Group(); scene.add(ringsGrp);
+  function buildStatic() {
+    clearGroup(groups.room); clearGroup(groups.grid); clearGroup(groups.axes);
+    const r = D.room, sx = r.x[1] - r.x[0], sy = r.y[1] - r.y[0], sz = r.z[1] - r.z[0];
+    const room = solid(new THREE.BoxGeometry(sx, sy, sz), r.reflectivity, 'room', { side: THREE.BackSide, roughness: 0.95, real: REAL.plaster() });
+    room.position.set((r.x[0] + r.x[1]) / 2, (r.y[0] + r.y[1]) / 2, (r.z[0] + r.z[1]) / 2);
+    groups.room.add(room);
+    const wood = REAL.wood(); wood.map.repeat.set(sx / 4.8, sy / 4.8); textures().woodN.repeat.set(sx / 2.4, sy / 2.4);
+    const floor = solid(new THREE.PlaneGeometry(sx, sy), r.reflectivity, 'room', { roughness: 0.95, real: wood, matOnly: true });
+    floor.position.set(room.position.x, room.position.y, Z_FLOOR + 0.001); groups.room.add(floor);
+    const lampXY = [2.6, -0.9];
+    lamp.position.set(lampXY[0], lampXY[1], r.z[1] - 0.35);
+    const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 0.16, 48, 1, true),
+      new THREE.MeshStandardMaterial({ color: 0xf3efe6, roughness: 0.8, side: THREE.DoubleSide, emissive: 0xffd9a8, emissiveIntensity: 0.35 }));
+    shade.rotation.x = Math.PI / 2; shade.position.set(lampXY[0], lampXY[1], r.z[1] - 0.3);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 24, 16), new THREE.MeshBasicMaterial({ color: 0xfff1dc, toneMapped: false }));
+    bulb.position.set(lampXY[0], lampXY[1], r.z[1] - 0.36);
+    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.22, 8), new THREE.MeshStandardMaterial({ color: 0x222222 }));
+    cord.rotation.x = Math.PI / 2; cord.position.set(lampXY[0], lampXY[1], r.z[1] - 0.11);
+    [shade, bulb, cord].forEach(o => { o.userData.matOnlyMesh = true; groups.room.add(o); });
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(room.geometry), new THREE.LineBasicMaterial({ color: ST.lightBg ? 0xb0b5bd : 0x6b6b6b, toneMapped: false }));
+    edges.position.copy(room.position); edges.renderOrder = -5; groups.room.add(edges);
+    const n = Math.ceil(Math.max(sx, sy));
+    const grid = new THREE.GridHelper(n, n, C.gridMajor, C.gridMinor);
+    grid.rotation.x = Math.PI / 2; grid.position.set((r.x[0] + r.x[1]) / 2, (r.y[0] + r.y[1]) / 2, Z_FLOOR + 0.003);
+    grid.material.toneMapped = false; grid.material.transparent = true; grid.material.opacity = 0.7; grid.renderOrder = -4;
+    groups.grid.add(grid);
+    const zf = Z_FLOOR + 0.004;
+    const axl = lines(new Float32Array([r.x[0], 0, zf, r.x[1], 0, zf, 0, r.y[0], zf, 0, r.y[1], zf]), 0xffffff,
+      { colors: new Float32Array([1, .03, .07, 1, .03, .07, .26, .72, 0, .26, .72, 0]), opacity: 0.85 });
+    axl.renderOrder = -3; groups.grid.add(axl);
+    [[1, 0, 0, 0xff3352], [0, 1, 0, 0x8bdc00], [0, 0, 1, 0x2890ff]].forEach(([x, y, z, col]) =>
+      groups.axes.add(noTone(new THREE.ArrowHelper(new THREE.Vector3(x, y, z), new THREE.Vector3(0, 0, 0), 0.5, col, 0.08, 0.04))));
+    clearGroup(ringsGrp);
+    const S0 = D.configs[0].sensors[0].S;
+    RINGS.forEach(r => {
+      const n = 180, a = new Float32Array(n * 6);
+      for (let i = 0; i < n; i++) { const t0 = i / n * 2 * Math.PI, t1 = (i + 1) / n * 2 * Math.PI;
+        a.set([S0[0] + r * Math.cos(t0), S0[1] + r * Math.sin(t0), Z_FLOOR + 0.006, S0[0] + r * Math.cos(t1), S0[1] + r * Math.sin(t1), Z_FLOOR + 0.006], 6 * i); }
+      const l = lines(a, ST.lightBg ? 0x9aa3b2 : 0x3a4a66, { opacity: 0.9 }); l.renderOrder = -2; ringsGrp.add(l);
+    });
+    ringsGrp.visible = ST.rings;
+    scene.background = new THREE.Color(C.bg);
+    vp.classList.toggle('lightbg', ST.lightBg);
+  }
+
+  // ---------- configuration ------------------------------------------------------------------------
+  let cur = null, curK = null, pathData = null, pulse = null;
+  let ghostArr, truthArr, ghostS, ghostM, ghostPix, pixToGhost = new Map(), restoredByPix = new Map(), RES = null;
+  const labelList = [];
+  function addLabel(text, pos, leaf, cls = '') {
+    const el = document.createElement('div'); el.className = 'lbl ' + cls; el.textContent = text; $('labels').appendChild(el);
+    labelList.push({ el, pos: V3(pos), leaf });
+  }
+  function clearLabels(filter) {
+    for (let i = labelList.length - 1; i >= 0; i--) if (!filter || filter(labelList[i])) { labelList[i].el.remove(); labelList.splice(i, 1); }
+  }
+
+  function loadConfig() {
+    cur = D.configs.find(c => c.key === `R${ST.R}_${ST.model}`);
+    buildTree();
+    ['mirror', 'sensors', 'direct', 'surface', 'ghost', 'false_alarm', 'mixed', 'truth', 'paths', 'normals'].forEach(id => clearGroup(groups[id]));
+    ptMaterials = []; clearLabels();
+    const L = cur.layers, m = cur.scene.mirror;
+    const add = (id, arr, color, o = {}) => {
+      const cm = ST.cmode !== 'type' && MEAS.includes(id) ? { colors: measColors(arr) } : {};
+      groups[id].add(points(arr, color, { ...o, ...cm, layer: id })); counts[id] = arr.length / 3;
+    };
+    add('direct', f32(L.direct), C.direct, { scale: 0.75, order: 1 });
+    add('surface', f32(L.surface), C.surface, { scale: 1.15 });
+    ghostArr = f32(L.ghost); truthArr = f32(L.truth);
+    add('ghost', ghostArr, C.ghost, { scale: 1.1 });
+    add('false_alarm', f32(L.false_alarm), C.fa, { scale: 1.5 });
+    add('mixed', f32(L.mixed || ''), C.mixed, { scale: 1.6, order: 4 });
+    add('truth', truthArr, C.truth, { scale: 1.1 });
+    ghostS = f32(cur.links.ghost_S); ghostM = f32(cur.links.ghost_M); ghostPix = u16(cur.links.ghost_pix);
+    pixToGhost = new Map(); ghostPix.forEach((b, j) => { if (!pixToGhost.has(b)) pixToGhost.set(b, j); });
+
+    // mirror: front (specular), back and frame (diffuse)
+    const capGeo = new THREE.SphereGeometry(m.radius, 160, 56, 0, Math.PI * 2, 0, m.alpha);
+    const front = solid(capGeo, 0xaab6c4, 'mirror', { roughness: 0.3, metalness: 0.25 });
+    const back = solid(capGeo, m.back_reflectivity, 'diffuse', { side: THREE.BackSide, roughness: 0.9, real: REAL.plastic(0x5a5d62) });
+    [front, back].forEach(s => { orient(s, UP_Y, m.axis, m.center); groups.mirror.add(s); });
+    const rimC = V3(m.center).add(V3(m.axis).multiplyScalar(m.radius * Math.cos(m.alpha)));
+    const frame = solid(new THREE.RingGeometry(m.half_width, m.half_width + m.frame_width, 160), m.frame_reflectivity, 'diffuse', { side: THREE.DoubleSide, roughness: 0.7, real: REAL.plastic(0x16171a) });
+    orient(frame, UP_Z, m.axis, rimC); groups.mirror.add(frame);
+    RINGS.forEach(r => addLabel(`${r} m`, V3(cur.sensors[0].S).setZ(Z_FLOOR + 0.01).add(new THREE.Vector3(-r * Math.SQRT1_2, -r * Math.SQRT1_2, 0)), 'rings', 'ring'));
+    addLabel(`볼록 구면거울 (R = ${cur.R} m)`, V3(rimC).add(new THREE.Vector3(0, 0, m.half_width + m.frame_width + 0.08)), 'mirror');
+
+    // objects
+    cur.scene.boxes.forEach((b, i) => {
+      const s = solid(new THREE.BoxGeometry(2 * b.half[0], 2 * b.half[1], 2 * b.half[2]), b.reflectivity, 'diffuse', { roughness: 0.8 });
+      const r = b.rot;
+      s.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(r.slice(0, 3)), V3(r.slice(3, 6)), V3(r.slice(6, 9))));
+      s.position.copy(V3(b.center)); groups['obj_b' + i].add(s);
+      addLabel(LEAF['obj_b' + i].name, V3(b.center).add(new THREE.Vector3(0, 0, Math.max(...b.half) + 0.12)), 'obj_b' + i);
+    });
+    if (cur.scene.teddy && cur.scene.teddy.length) {
+      let top = -Infinity;
+      cur.scene.teddy.forEach(p => {
+        const s = solid(new THREE.SphereGeometry(1, 64, 40), p.reflectivity, 'diffuse', { roughness: 0.9, real: REAL[p.role]() });
+        const r = p.rot;
+        s.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(r.slice(0, 3)), V3(r.slice(3, 6)), V3(r.slice(6, 9))));
+        s.scale.set(p.radii[0], p.radii[1], p.radii[2]); s.position.copy(V3(p.center)); groups.obj_t.add(s);
+        top = Math.max(top, p.center[2] + Math.max(...p.radii));
+      });
+      const body = cur.scene.teddy[0].center;
+      addLabel(LEAF.obj_t.name, new THREE.Vector3(body[0], body[1], top + 0.12), 'obj_t');
+    }
+    cur.scene.balls.forEach((b, i) => {
+      const s = solid(new THREE.SphereGeometry(b.radius, 48, 32), b.reflectivity, 'diffuse', { roughness: 0.55 });
+      s.position.copy(V3(b.center)); groups['obj_s' + i].add(s);
+      addLabel(LEAF['obj_s' + i].name, V3(b.center).add(new THREE.Vector3(0, 0, b.radius + 0.12)), 'obj_s' + i);
+    });
+
+    // beam paths (truth)
+    const P = f32(cur.paths), n = cur.n_paths, mc = V3(m.center);
+    const sm = new Float32Array(n * 6), mp = new Float32Array(n * 6), mg = new Float32Array(n * 6);
+    pathData = [];
+    for (let i = 0; i < n; i++) {
+      const o = i * 12;
+      sm.set(P.subarray(o, o + 6), i * 6); mp.set(P.subarray(o + 3, o + 9), i * 6);
+      mg.set(P.subarray(o + 3, o + 6), i * 6); mg.set(P.subarray(o + 9, o + 12), i * 6 + 3);
+      const S = at3(P, 4 * i), M = at3(P, 4 * i + 1), Pt = at3(P, 4 * i + 2), Pg = at3(P, 4 * i + 3);
+      pathData.push({ S, M, P: Pt, Pg, l1: S.distanceTo(M), l2: M.distanceTo(Pt), lg: M.distanceTo(Pg) });
+      const nrm = M.clone().sub(mc).normalize();
+      groups.normals.add(noTone(new THREE.ArrowHelper(nrm, M, 0.22, C.normal, 0.05, 0.03)), square(M, nrm, 0.16, C.normal, 0.1));
+    }
+    groups.paths.add(lines(sm, C.beam, { opacity: 0.7 }), lines(mp, C.truth, { opacity: 0.9 }), lines(mg, C.ghost, { dashed: true, opacity: 0.9 }));
+    counts.paths = n; counts.normals = n;
+    const pg = new THREE.BufferGeometry();
+    pg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 6), 3));
+    const pc = new Float32Array(n * 6), ct = new THREE.Color(C.truth), cg = new THREE.Color(C.ghost);
+    for (let i = 0; i < n; i++) { pc.set([ct.r, ct.g, ct.b], 6 * i); pc.set([cg.r, cg.g, cg.b], 6 * i + 3); }
+    pg.setAttribute('color', new THREE.BufferAttribute(pc, 3));
+    const pm = new THREE.PointsMaterial({ size: 1, vertexColors: true, sizeAttenuation: false, map: dotTex, alphaTest: 0.5, toneMapped: false });
+    pm.userData.scale = 3.2; ptMaterials.push(pm);
+    pulse = new THREE.Points(pg, pm); pulse.renderOrder = 6; pulse.visible = ST.anim; groups.paths.add(pulse);
+
+    RV.z = 1; RV.ox = 0; RV.oy = 0;
+    rimgPaint();
+    loadK();
+  }
+
+  function buildSensors(k) {
+    clearGroup(groups.sensors); clearLabels(l => l.leaf === 'sensors');
+    cur.sensors.slice(0, k).forEach((s, i) => {   // only the viewpoints used by the estimate (k of them)
+      const used = true, g = new THREE.Group(), Q = s.Q;
+      g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(Q.slice(0, 3)), V3(Q.slice(3, 6)), V3(Q.slice(6, 9))));
+      g.position.copy(V3(s.S));
+      const body = solid(new THREE.CylinderGeometry(0.0435, 0.0435, 0.074, 40), 0x2b2e33, 'diffuse', { roughness: 0.45, metalness: 0.3 });
+      body.rotation.x = Math.PI / 2; g.add(body);
+      const win = solid(new THREE.CylinderGeometry(0.0445, 0.0445, 0.03, 40, 1, true), 0x3a4558, 'diffuse', { roughness: 0.15, metalness: 0.5 });
+      win.rotation.x = Math.PI / 2; g.add(win);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.07, used ? 0.008 : 0.004, 8, 48),
+        new THREE.MeshBasicMaterial({ color: used ? C.views[i] : C.idle, toneMapped: false }));
+      ring.position.z = -0.037; g.add(ring);
+      g.add(noTone(new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 0), 0.3, used ? C.views[i] : C.idle, 0.07, 0.04)));
+      groups.sensors.add(g);
+      addLabel(`S${SUB[i]} ${sgn(s.phi)}`, V3(s.S).add(new THREE.Vector3(0, 0, 0.16)), 'sensors');
+    });
+  }
+
+  function errColors(err) {
+    const lo = new THREE.Color(C.errLo), hi = new THREE.Color(C.errHi), out = new Float32Array(err.length * 3), c = new THREE.Color();
+    for (let i = 0; i < err.length; i++) { c.copy(lo).lerp(hi, Math.min(1, err[i] / ERR_MAX)); out.set([c.r, c.g, c.b], i * 3); }
+    return out;
+  }
+
+  function loadK() {
+    curK = cur.per_k[ST.k - 1];
+    ['restored', 'moves', 'plane', 'fitpts', 'sphRay', 'sphOdr', 'planeMesh'].forEach(id => clearGroup(groups[id]));
+    ptMaterials = ptMaterials.filter(mt => mt.userData.perK !== true);
+    buildSensors(ST.k);
+    RES = null; restoredByPix = new Map();
+    ['fitpts', 'restored', 'moves', 'plane'].forEach(id => { counts[id] = 0; });
+    const perK = p => { p.material.userData.perK = true; return p; };
+    if (curK.ok) {
+      const X = f32(curK.surface), vid = u8(curK.surface_view), col = new Float32Array(X.length), c = new THREE.Color();
+      for (let i = 0; i < vid.length; i++) { c.setHex(C.views[vid[i]]); col.set([c.r, c.g, c.b], i * 3); }
+      groups.fitpts.add(perK(points(X, null, { colors: col, scale: 1.1, layer: 'fitpts' }))); counts.fitpts = vid.length;
+      RES = { P: f32(curK.restored), err: f32(curK.restored_err), from: f32(curK.restored_from), truth: f32(curK.restored_truth),
+        M: f32(curK.restored_M), S: f32(curK.restored_S), pix: u16(curK.restored_pix) };
+      RES.pix.forEach((b, i) => restoredByPix.set(b, i));
+      groups.restored.add(perK(ST.errMode ? points(RES.P, null, { colors: errColors(RES.err), scale: 1.35, order: 3, layer: 'restored' })
+        : points(RES.P, C.restored, { scale: 1.3, order: 3, layer: 'restored' })));
+      counts.restored = RES.err.length;
+      const nR = RES.P.length / 3, mv = new Float32Array(nR * 6);
+      for (let i = 0; i < nR; i++) { mv.set(RES.from.subarray(3 * i, 3 * i + 3), 6 * i); mv.set(RES.P.subarray(3 * i, 3 * i + 3), 6 * i + 3); }
+      groups.moves.add(lines(mv, C.restored, { opacity: 0.3 })); counts.moves = nR;
+      const pl = f32(curK.plane);
+      groups.plane.add(perK(points(pl, C.plane, { scale: 1.1, order: 3, layer: 'plane' }))); counts.plane = pl.length / 3;
+      const m = cur.scene.mirror;
+      for (const [id, e, color, dashed] of [['sphRay', 'ray', C.ray, false], ['sphOdr', 'odr', C.odr, true]]) {
+        const f = curK[e], a = Math.asin(Math.min(0.999, 1.35 * m.half_width / f.radius));
+        groups[id].add(wireCap(f.center, f.radius, m.axis, a, color, dashed));
+      }
+      groups.planeMesh.add(square(curK.plane_q, curK.plane_n, 2.6 * m.half_width, C.plane, 0.16));
+    }
+    counts.sensors = ST.k;
+    applyShading();
+    applyVisibility(); applySize(); updateCbar(); renderOutliner(); renderTabs(); renderProps(); renderTimeline();
+    drawSelection(); updateCaption(); updateStatus(); updateVpText(); syncControls(); rimgDraw();
+  }
+
+  // ---------- selection (beam / range-image pixel / point) -------------------------------------------
+  const H_ = () => cur.range_image.H, W_ = () => cur.range_image.W;
+  const NX = D.sensor.beam_offset_mm / 1000;
+  function beamGeom(b) {   // ray of view 0 for flat beam index b (Ouster model, src/cmlr/sensor/ouster_model.py)
+    const row = Math.floor(b / W_()), col = b % W_();
+    const phi = THREE.MathUtils.degToRad(D.sensor.vfov_deg[1] - (D.sensor.vfov_deg[1] - D.sensor.vfov_deg[0]) * row / (H_() - 1));
+    const th = 2 * Math.PI * (1 - col / W_());
+    const s = cur.sensors[0], Q = s.Q, c0 = V3(Q.slice(0, 3)), c1 = V3(Q.slice(3, 6)), c2 = V3(Q.slice(6, 9));
+    const toW = v => c0.clone().multiplyScalar(v.x).add(c1.clone().multiplyScalar(v.y)).add(c2.clone().multiplyScalar(v.z));
+    const o = toW(new THREE.Vector3(NX * Math.cos(th), NX * Math.sin(th), 0)).add(V3(s.S));
+    const d = toW(new THREE.Vector3(Math.cos(th) * Math.cos(phi), Math.sin(th) * Math.cos(phi), Math.sin(phi))).normalize();
+    return { row, col, phiDeg: THREE.MathUtils.radToDeg(phi), thDeg: (360 * (1 - col / W_())) % 360, o, d };
+  }
+  const TYPE = ['없음', '직접 귀환', '거울 표면 귀환', '허상 (반사 오류)', '오검출', '투과면'];
+  function select(sel) {
+    ST.sel = sel; if (sel) { ST.tab = 'select'; ST.selLayer = null; }
+    renderTabs(); renderProps(); renderOutliner(); drawSelection(); rimgDraw(); updateStatus(); highlightLayer();
+  }
+  function marker(pos, color, r = 0.03) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({ color, toneMapped: false, depthTest: false }));
+    m.position.copy(pos); m.renderOrder = 10; return m;
+  }
+  function seg(a, b, color, dashed) {
+    const l = lines(new Float32Array([a.x, a.y, a.z, b.x, b.y, b.z]), color, { dashed, dash: 0.08, gap: 0.05 });
+    l.material.depthTest = false; l.renderOrder = 9; return l;
+  }
+  function beamInfo(j) {
+    const S = at3(ghostS, j), M = at3(ghostM, j), P = at3(truthArr, j), Pg = at3(ghostArr, j), b = ghostPix[j];
+    const i = restoredByPix.get(b);
+    const r = i === undefined ? null : { P: at3(RES.P, i), M: at3(RES.M, i), err: RES.err[i] };
+    return { S, M, P, Pg, b, r };
+  }
+  function drawSelection() {
+    const g = groups.selbeam; clearGroup(g); clearLabels(l => l.leaf === 'selbeam');
+    const sel = ST.sel; if (!sel || !cur) return;
+    const Y = C.sel;
+    if (sel.kind === 'beam') {
+      const { S, M, P, Pg, r } = beamInfo(sel.j);
+      g.add(seg(S, M, Y), seg(M, P, C.truth), seg(M, Pg, C.ghost, true), marker(S, Y, 0.025), marker(M, Y, 0.02), marker(P, C.truth), marker(Pg, C.ghost));
+      addLabel('S', S, 'selbeam', 'sel'); addLabel('M', M, 'selbeam', 'sel'); addLabel('P (참값)', P, 'selbeam', 'sel'); addLabel('P′ (허상)', Pg, 'selbeam', 'sel');
+      if (r) {
+        const n = r.M.clone().sub(V3(curK.ray.center)).normalize();
+        g.add(seg(r.M, r.P, C.restored), marker(r.P, C.restored), square(r.M, n, 0.14, Y, 0.18));
+        const a = noTone(new THREE.ArrowHelper(n, r.M, 0.2, Y, 0.05, 0.03)); a.traverse(c => { if (c.material) c.material.depthTest = false; }); g.add(a);
+        addLabel('P̂ (복원)', r.P, 'selbeam', 'sel');
+      }
+    } else if (sel.kind === 'pixel') {
+      const bg = beamGeom(sel.b), d = rimgDec();
+      let any = false;
+      [['near', d.near, d.tn], ['far', d.far, d.tf]].forEach(([nm, rr, tt]) => {
+        if (!rr[sel.b]) return; any = true;
+        const p = bg.o.clone().add(bg.d.clone().multiplyScalar(rr[sel.b] / 1000));
+        g.add(seg(bg.o, p, Y, nm === 'far'), marker(p, Y));
+        addLabel(`${nm === 'near' ? '가까운' : '먼'} 귀환: ${TYPE[tt[sel.b]]}`, p, 'selbeam', 'sel');
+      });
+      if (!any) g.add(seg(bg.o, bg.o.clone().add(bg.d.clone().multiplyScalar(8)), Y, true));
+      addLabel('S₀', bg.o, 'selbeam', 'sel');
+    } else if (sel.kind === 'point') {
+      g.add(marker(sel.p, Y));
+      addLabel(LEAF[sel.layer].name, sel.p, 'selbeam', 'sel');
+    }
+    applyVisibility();
+  }
+  let hlHelper = null;
+  function highlightLayer() {
+    if (hlHelper) { scene.remove(hlHelper); disposeTree(hlHelper); hlHelper = null; }
+    const id = ST.selLayer; if (!id || ST.sel) return;
+    const f = findNode(id); if (!f) return;
+    const ids = f.n.children ? leavesOf(f.n.children) : [id];
+    if (!ids.every(l => LEAF[l] && (LEAF[l].icon === 'mesh' || LEAF[l].icon === 'sensor')) || ids.includes('room')) return;
+    const box = new THREE.Box3(); ids.forEach(l => { if (groups[l]) box.expandByObject(groups[l]); });
+    if (box.isEmpty()) return;
+    hlHelper = new THREE.Box3Helper(box, C.sel); hlHelper.material.toneMapped = false; hlHelper.material.depthTest = false; hlHelper.renderOrder = 11;
+    scene.add(hlHelper);
+  }
+
+  // ---------- picking in 3D ---------------------------------------------------------------------------
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), tip = $('tip');
+  function pick(ev, layers) {
+    const r = renderer.domElement.getBoundingClientRect();
+    mouse.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    const span = camera === ortho ? (ortho.top - ortho.bottom) / ortho.zoom : camera.position.distanceTo(controls.target);
+    ray.params.Points.threshold = 0.007 * span;
+    ray.setFromCamera(mouse, camera);
+    const objs = [];
+    layers.forEach(id => { if (eff[id] && groups[id]) groups[id].children.forEach(c => { if (c.isPoints) objs.push(c); }); });
+    let best = null;
+    ray.intersectObjects(objs, false).forEach(h => { const s = h.distanceToRay / Math.max(h.distance, 1e-3); if (!best || s < best.s) best = { ...h, s }; });
+    return best;
+  }
+  const PICK = Object.keys(LEAF).filter(id => LEAF[id].pick);
+  let down = null;
+  renderer.domElement.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, b: e.button }; });
+  renderer.domElement.addEventListener('pointerup', e => {
+    const d = down; down = null;
+    if (!d || d.b !== 0 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 4) return;
+    const h = pick(e, PICK);
+    if (!h) { select(null); return; }
+    const L = h.object.userData.layer, i = h.index;
+    if (L === 'ghost' || L === 'truth') select({ kind: 'beam', j: i });
+    else if (L === 'restored') { const j = pixToGhost.get(RES.pix[i]); select(j === undefined ? { kind: 'point', layer: L, p: at3(RES.P, i) } : { kind: 'beam', j }); }
+    else select({ kind: 'point', layer: L, p: at3(h.object.geometry.attributes.position.array, i) });
+  });
+  renderer.domElement.addEventListener('pointermove', ev => {
+    if (ev.buttons) { tip.style.display = 'none'; return; }
+    const h = pick(ev, ['ghost', 'truth', 'restored']);
+    if (!h) { tip.style.display = 'none'; renderer.domElement.style.cursor = ''; return; }
+    renderer.domElement.style.cursor = 'pointer';
+    const r = renderer.domElement.getBoundingClientRect(), L = h.object.userData.layer, i = h.index;
+    let txt;
+    if (L === 'restored') txt = `복원점 P̂ #${i}<br>복원 오차 ‖P̂ − P‖ = <b>${(RES.err[i] * 100).toFixed(2)} cm</b>`;
+    else { const bi = beamInfo(i); txt = `${L === 'ghost' ? '허상점 P′' : '참값 P'} #${i}<br>` + (bi.r ? `복원 오차 ${(bi.r.err * 100).toFixed(2)} cm` : '이 k에서 복원되지 않음'); }
+    tip.innerHTML = txt + '<br><span style="color:#9c9c9c">클릭: 빔 선택</span>';
+    tip.style.display = 'block'; tip.style.left = (ev.clientX - r.left + 14) + 'px'; tip.style.top = (ev.clientY - r.top + 10) + 'px';
+  });
+  renderer.domElement.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+
+  // ---------- properties editor -------------------------------------------------------------------------
+  const TABS = [['scene', '장면'], ['sensor', '센서'], ['result', '판정'], ['select', '선택'], ['output', '출력'], ['info', '정보']];
+  const TAB_ICON = { scene: 'scene', sensor: 'sensor', result: 'result', select: 'select', output: 'output', info: 'info' };
+  function renderTabs() {
+    $('ptabs').innerHTML = TABS.map(([id, nm]) => `<div class="pt${ST.tab === id ? ' on' : ''}" data-tab="${id}" title="${nm}">${nm}</div>`).join('');
+  }
+  $('ptabs').addEventListener('click', e => { const t = e.target.closest('[data-tab]'); if (t) { ST.tab = t.dataset.tab; renderTabs(); renderProps(); } });
+  const panelOpen = {};
+  document.addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.key) panelOpen[d.dataset.key] = d.open; }, true);
+  const panel = (key, title, html, def = true) =>
+    `<details class="bp" data-key="${key}" ${(panelOpen[key] ?? def) ? 'open' : ''}><summary>${title}</summary><div class="bpb">${html}</div></details>`;
+  const kv = rows => `<div class="kv">${rows.map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join('')}</div>`;
+  const vec = (v, d = 3) => v ? `(${fmt(v.x ?? v[0], d)}, ${fmt(v.y ?? v[1], d)}, ${fmt(v.z ?? v[2], d)})` : '—';
+  const sw = c => `<span class="sw2" style="background:${hex(c)}"></span>`;
+
+  function propsScene() {
+    const m = cur.scene.mirror;
+    const rOpts = RADII.map(R => `<option value="${R}" ${R === ST.R ? 'selected' : ''}>${R} m</option>`).join('');
+    let h = panel('sc_cond', '실험 조건',
+      `<div class="ctl"><span>곡률반경 <i class="m">R</i></span><select data-ctl="R">${rOpts}</select></div>
+       <div class="ctl"><span>표면 귀환 모델</span><select data-ctl="model"><option value="A" ${ST.model === 'A' ? 'selected' : ''}>모델 A</option><option value="B" ${ST.model === 'B' ? 'selected' : ''}>모델 B</option></select></div>
+       <div class="ctl"><span>시점 수 <i class="m">k</i> = ${ST.k}</span><input type="range" data-ctl="k" min="1" max="5" step="1" value="${ST.k}"></div>
+       <div class="note">사용 시점: ${D.views_deg.slice(0, ST.k).map((p, i) => `S${SUB[i]} ${sgn(p)}`).join(', ')} · 시점당 ${D.frames_per_view}개 프레임. ${D.scene_title}, 센서 물리 ${D.physics}, 시드 ${D.seed}.</div>`);
+    h += panel('sc_mirror', '볼록 구면거울', kv([
+      ['곡률반경 R', `${cur.R} m`], ['캡 반각 α', `${fmt(THREE.MathUtils.radToDeg(m.alpha), 2)}°`],
+      ['개구 반지름', `${fmt(m.half_width * 100, 1)} cm`], ['돌출 높이', `${fmt(m.sagitta * 100, 2)} cm`],
+      ['프레임 폭', `${fmt(m.frame_width * 100, 1)} cm`], ['구 중심 C', vec(m.center)], ['정점', vec(m.apex)], ['축 방향', vec(m.axis)],
+      ['반사율 (앞면)', '0.90 정반사 (가정)'], ['반사율 (뒷면 / 프레임)', `${m.back_reflectivity} / ${m.frame_reflectivity} 확산`]]));
+    const rows = [...cur.scene.boxes.map((b, i) => [`상자 ${i + 1}`, vec(b.center, 2), b.half.map(v => fmt(2 * v, 2)).join(' × '), b.reflectivity]),
+      ...cur.scene.balls.map((b, i) => [`공 ${i + 1}`, vec(b.center, 2), `⌀ ${fmt(2 * b.radius, 2)}`, b.reflectivity])];
+    if (cur.scene.teddy && cur.scene.teddy.length) {
+      const T = cur.scene.teddy, top = Math.max(...T.map(p => p.center[2] + Math.max(...p.radii)));
+      rows.push(['곰돌이 인형', vec(T[0].center, 2), `앉은 키 ${fmt(top - D.room.z[0], 2)}`, '0.45 / 0.60 / 0.05']);
+    }
+    h += panel('sc_objs', '물체', `<table class="t"><tr><th>이름</th><th>중심 [m]</th><th>크기 [m]</th><th>반사율</th></tr>
+      ${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`);
+    h += panel('sc_room', '실내 공간', kv([['범위 X', `${D.room.x[0]} ~ ${D.room.x[1]} m`], ['범위 Y', `${D.room.y[0]} ~ ${D.room.y[1]} m`],
+      ['범위 Z', `${D.room.z[0]} ~ ${D.room.z[1]} m`], ['반사율', `${D.room.reflectivity} (확산)`]]), false);
+    return h;
+  }
+  function propsSensor() {
+    const s = D.sensor;
+    let h = panel('se_spec', `${s.model} 모델`, kv([['채널 × 열', `${s.channels} × ${s.columns}`], ['회전 속도', `${s.rate_hz} Hz`],
+      ['수직 시야', `${s.vfov_deg[0]}° ~ +${s.vfov_deg[1]}° (등간격 가정)`], ['수평 분해능', `${fmt(360 / s.columns, 3)}°`],
+      ['빔 원점 오프셋', `${s.beam_offset_mm} mm (가정값)`], ['최소 거리', `${s.min_range_m} m`], ['거리 정밀도', s.precision],
+      ['Dual Return', '신호가 강한 순서로 2개 저장']]));
+    h += panel('se_phys', `센서 물리 모델 (${D.physics})`, `<p class="doc">${D.physics_text}.</p>` +
+      (D.footprint ? kv([['출사 빔 지름 (FWHM)', `${fmt(D.footprint.exit_diameter_fwhm * 1000, 1)} mm (가정값)`], ['빔 퍼짐 (FWHM)', `${D.footprint.divergence_fwhm_deg}° (가정값)`],
+        ['부분 광선 수', `${D.footprint.n_sub}`], ['발자국 지름 (8 m)', `약 ${fmt((D.footprint.exit_diameter_fwhm + 8 * Math.tan(D.footprint.divergence_fwhm_deg * Math.PI / 180)) * 100, 1)} cm`],
+        ['메아리 분리 거리', '0.5 m (L2와 같음)']]) : '') +
+      '<div class="note">실험 E0–E4는 L2(가는 빔) 모델로 계산했다. L3는 이 화면의 표시용 장면에만 쓴다.</div>');
+    h += panel('se_pose', '센서 위치 (시점)', `<table class="t"><tr><th>시점</th><th>회전각</th><th>위치 S [m]</th></tr>
+      ${cur.sensors.slice(0, ST.k).map((x, i) => `<tr><td>${sw(C.views[i])}S${SUB[i]}</td><td>${sgn(x.phi)}</td><td>${vec(x.S, 2)}</td></tr>`).join('')}</table>
+      <div class="note">거울 정점을 지나는 연직축 기준으로 회전한 위치이며, 자세는 알고 있다고 가정한다.</div>`);
+    h += panel('se_ret', '거울 표면 귀환 모델', ['A', 'B'].map(k => `<div style="padding:2px 0;${k === ST.model ? '' : 'color:var(--muted)'}"><b>모델 ${k}</b>${k === ST.model ? ' (현재)' : ''}: ${D.return_models[k]}</div>`).join(''));
+    return h;
+  }
+  const REASONS = {
+    'fewer than 4 dual-return candidates': 'Dual Return 후보가 4개 미만이다(거울 표면 귀환이 거의 없음).',
+    'no cluster with a RANSAC sphere': '후보 군집에서 RANSAC 구면을 찾지 못했다.',
+    'all estimators failed': '모든 구면 추정법이 실패했다.',
+  };
+  function propsResult() {
+    const K = curK;
+    if (!K.ok) return panel('re_v', '판정', `<span class="verdict no">보류 (구면 추정 실패)</span><div class="note">${REASONS[K.reason] || K.reason || ''}</div>`);
+    const I = K.indicators;
+    const ruleE = D.rule.e_pred_max != null ? `≤ ${(D.rule.e_pred_max * 100).toFixed(2)}` : '—';
+    const ruleN = D.rule.n_min != null ? `≥ ${D.rule.n_min}` : '—';
+    let h = panel('re_v', '판정', `<span class="verdict ${K.sufficient ? 'ok' : 'no'}">${K.sufficient ? '정보 충분 — 보정 수행' : '정보 부족 — 보정 보류'}</span>
+      <div class="note">판정 규칙(E3 기준 설정용 자료에서 결정): ${D.rule_text}.</div>`);
+    h += panel('re_t1', '표 1. 정보 충분성 지표', `<table class="t"><tr><th>지표</th><th>값</th><th>기준</th></tr>
+        <tr><td>예상 복원 오차 [cm]</td><td>${fmt(I.e_pred * 100, 2)}</td><td>${ruleE}</td></tr>
+        <tr><td>서로 다른 빔 수</td><td>${I.n_distinct.toLocaleString()}</td><td>${ruleN}</td></tr>
+        <tr><td>곡률 통계량 <i class="m">z</i></td><td>${fmt(I.z_curv)}</td><td>참고</td></tr>
+        <tr><td>조건수 κ</td><td>${fmt(I.kappa)}</td><td>참고*</td></tr>
+        <tr><td>표면점 (RANSAC + 보강)</td><td>${K.n_ransac.toLocaleString()} + ${K.n_aug.toLocaleString()}</td><td></td></tr></table>
+        <div class="note">* E3에서 판별력이 없는 것으로 확인됨(AUC 0.41–0.60).</div>`);
+    h += panel('re_t2', '표 2. 구면 추정 오차', `<table class="t"><tr><th>방법</th><th><i class="m">R̂</i> [m]</th><th><i class="m">E<sub>R</sub></i> [%]</th><th><i class="m">E<sub>C</sub></i> [cm]</th></tr>
+        <tr><td>${sw(C.ray)}제안</td><td>${fmt(K.ray.radius, 3)}</td><td>${fmt(K.ray.E_R, 2)}</td><td>${fmt(K.ray.E_C * 100, 2)}</td></tr>
+        <tr><td>${sw(C.odr)}B3 직교거리</td><td>${fmt(K.odr.radius, 3)}</td><td>${fmt(K.odr.E_R, 2)}</td><td>${fmt(K.odr.E_C * 100, 2)}</td></tr></table>
+        <div class="note">참값 R = ${cur.R} m.</div>`);
+    h += panel('re_t3', '표 3. 시점 0 허상점 복원', `<table class="t"><tr><th>방법</th><th>오차 중앙값 [cm]</th><th>5 cm 이내</th></tr>
+        <tr><td>${sw(C.restored)}제안</td><td>${fmt(K.err_median * 100, 2)}</td><td>${fmt(K.recovered_frac * 100, 1)}%</td></tr>
+        <tr><td>${sw(C.plane)}B2 평면 근사</td><td>${fmt(K.plane_err_median * 100, 1)}</td><td>—</td></tr>
+        <tr><td>${sw(C.truth)}참 구면 (상한)</td><td>${fmt(cur.true_err_median * 100, 2)}</td><td>—</td></tr></table>
+        <div class="note">표시 프레임 1개, 허상점 ${RES ? RES.err.length.toLocaleString() : 0}개 기준(${D.scene_title}, ${D.physics}). 논문 통계는 실험 README(L2, 다중 시드)를 인용한다.</div>`);
+    return h;
+  }
+  function propsSelect() {
+    const sel = ST.sel;
+    if (sel && sel.kind === 'beam') {
+      const { S, M, P, Pg, b, r } = beamInfo(sel.j), bg = beamGeom(b);
+      const rho = Pg.distanceTo(S), t1 = M.distanceTo(S), t2 = P.distanceTo(M), tg = Pg.distanceTo(M);
+      let h = panel('sl_beam', `빔 #${b} (허상점 ${sel.j})`, kv([['행 / 고도각 φ', `${bg.row} / ${fmt(bg.phiDeg, 2)}°`], ['열 / 방위각 θ', `${bg.col} / ${fmt(bg.thDeg, 2)}°`],
+        ['측정 거리 ρ', `${fmt(rho, 3)} m`], ['허상점 P′', vec(Pg)]]));
+      h += panel('sl_truth', '참값 (시뮬레이션)', kv([['반사 지점 M', vec(M)], ['물체 위치 P', vec(P)], ['센서–거울 t₁ = |M − S|', `${fmt(t1, 3)} m`],
+        ['거울–물체 t₂ = |P − M|', `${fmt(t2, 3)} m`], ['거울–허상 |P′ − M|', `${fmt(tg, 3)} m`], ['차이 (거리 잡음)', `${fmt((tg - t2) * 100, 2)} cm`]]) +
+        '<div class="note">거울–물체 거리와 거울–허상 거리가 같다는 것이 복원의 근거이다(차이는 거리 잡음).</div>');
+      if (r) {
+        const nT = M.clone().sub(V3(cur.scene.mirror.center)).normalize(), nE = r.M.clone().sub(V3(curK.ray.center)).normalize();
+        const dn = THREE.MathUtils.radToDeg(Math.acos(Math.min(1, nT.dot(nE))));
+        h += panel('sl_rest', `보정 (제안, k = ${ST.k})`, kv([['추정 반사 지점 M̂', vec(r.M)], ['|M̂ − M|', `${fmt(r.M.distanceTo(M) * 1000, 1)} mm`],
+          ['법선 오차 ∠(n̂, n)', `${fmt(dn, 3)}°`], ['복원점 P̂', vec(r.P)], ['복원 오차 ‖P̂ − P‖', `<b>${fmt(r.err * 100, 2)} cm</b>`],
+          ['복원 변위 ‖P̂ − P′‖', `${fmt(r.P.distanceTo(Pg), 3)} m`], ['방향 오차 근사 2t₂·δ', `${fmt(2 * t2 * THREE.MathUtils.degToRad(dn) * 100, 2)} cm`]]) +
+          (curK.sufficient ? '' : '<div class="note" style="color:var(--bad)">이 k에서는 정보 충분성 판정이 \'보류\'이므로 실제 파이프라인은 이 점을 옮기지 않는다.</div>'));
+      } else h += panel('sl_rest', `보정 (제안, k = ${ST.k})`, `<div class="note">이 빔은 현재 k에서 복원되지 않았다${curK.ok ? ' (추정 구면 기준 분류 결과가 허상이 아니거나 반사 영역 밖)' : ' (구면 추정 실패)'}.</div>`);
+      return h + '<div class="btnrow"><button data-ctl="frameSel">이 빔에 맞춰 보기 (.)</button><button data-ctl="clearSel">선택 해제 (Esc)</button></div>';
+    }
+    if (sel && sel.kind === 'pixel') {
+      const bg = beamGeom(sel.b), d = rimgDec();
+      const ret = (rr, tt) => rr[sel.b] ? `${fmt(rr[sel.b] / 1000, 3)} m · ${TYPE[tt[sel.b]]}` : '없음';
+      return panel('sl_pix', `빔 #${sel.b} (범위 영상)`, kv([['행 / 고도각 φ', `${bg.row} / ${fmt(bg.phiDeg, 2)}°`], ['열 / 방위각 θ', `${bg.col} / ${fmt(bg.thDeg, 2)}°`],
+        ['가까운 귀환', ret(d.near, d.tn)], ['먼 귀환', ret(d.far, d.tf)], ['반사 영역 (정답)', d.reg[sel.b] ? '안' : '밖'], ['빔 원점', vec(bg.o)], ['빔 방향 d', vec(bg.d, 4)]]))
+        + '<div class="btnrow"><button data-ctl="frameSel">맞춰 보기 (.)</button><button data-ctl="clearSel">선택 해제 (Esc)</button></div>';
+    }
+    if (sel && sel.kind === 'point') {
+      return panel('sl_pt', LEAF[sel.layer].name, kv([['좌표', vec(sel.p)], ['센서 S₀까지', `${fmt(sel.p.distanceTo(V3(cur.sensors[0].S)), 3)} m`]]) +
+        `<div class="note">${LEAF[sel.layer].desc}</div>`) + '<div class="btnrow"><button data-ctl="clearSel">선택 해제 (Esc)</button></div>';
+    }
+    const id = ST.selLayer;
+    if (id) {
+      const f = findNode(id); if (!f) return '';
+      const isC = !!f.n.children, L = LEAF[id], name = isC ? f.n.name : L.name;
+      const body = isC
+        ? `<div class="note" style="margin-top:0">하위 레이어 ${leavesOf(f.n.children).length}개</div>` + leavesOf(f.n.children).map(l => `<div style="padding:1px 0">${LEAF[l].color && LEAF[l].color !== 'views' ? sw(C[LEAF[l].color]) : ''}${LEAF[l].name}${counts[l] !== undefined ? ` <span style="color:var(--muted)">(${counts[l].toLocaleString()})</span>` : ''}${eff[l] ? '' : ' <span style="color:var(--dim)">— 숨김</span>'}</div>`).join('')
+        : `<p class="doc">${L.desc || ''}</p>` + kv([['상태', eff[id] ? '표시 중' : '숨김'], ...(counts[id] !== undefined ? [['개수', counts[id].toLocaleString()]] : [])]);
+      return panel('sl_layer', name, body) + `<div class="btnrow"><button data-ctl="isolate" data-id="${id}">이것만 보기</button><button data-ctl="frameLayer" data-id="${id}">맞춰 보기</button><button data-ctl="toggleVis" data-id="${id}">${vis[id] ? '숨기기 (H)' : '보이기'}</button></div>`;
+    }
+    return '<div class="note" style="padding:6px 2px;line-height:1.7">선택한 항목이 없다.<br>· 3D 뷰에서 허상점 P′·참값 P·복원점 P̂을 클릭하면 그 빔의 경로와 수치를 보여 준다. 다른 측정점은 좌표를 보여 준다.<br>· 범위 영상 작업 공간에서 화소를 클릭해도 된다.<br>· 아웃라이너에서 레이어를 클릭하면 그 레이어의 설명을 보여 준다.</div>';
+  }
+  function propsOutput() {
+    return panel('ou_vp', '뷰포트',
+      `<div class="ctl"><span>배경</span><select data-ctl="bg"><option value="dark" ${ST.lightBg ? '' : 'selected'}>어두운 회색 (화면)</option><option value="light" ${ST.lightBg ? 'selected' : ''}>흰색 (인쇄용)</option></select></div>
+       <div class="ctl"><span>점 크기 ${ST.ptSize} px</span><input type="range" data-ctl="pt" min="1" max="8" step="0.5" value="${ST.ptSize}"></div>
+       <label class="cb"><input type="checkbox" data-ctl="err" ${ST.errMode ? 'checked' : ''}>복원점을 복원 오차로 색 구분 (0–10 cm)</label>
+       <label class="cb"><input type="checkbox" data-ctl="anim" ${ST.anim ? 'checked' : ''}>빔 전파 애니메이션 (발표용)</label>`)
+      + panel('ou_png', '그림 저장',
+      `<label class="cb"><input type="checkbox" data-ctl="legend" ${ST.legend ? 'checked' : ''}>범례·축척·색 막대를 그림에 넣기</label>
+       <div class="note">화면의 3배 해상도 PNG로 저장한다(F12). 논문 그림은 흰색 배경, 정사영을 권장한다. 축척 막대는 정사영에서만 넣는다.</div>
+       <div class="btnrow"><button data-ctl="save">그림 저장 (PNG)</button></div>`)
+      + panel('ou_cap', '그림 설명 (자동 생성)', '<textarea id="caption" readonly></textarea><div class="btnrow"><button data-ctl="copy">복사</button></div>');
+  }
+  function propsInfo() {
+    return panel('in_ov', '개요와 기호',
+      `<p class="doc">센서 S에서 방향 d로 발사된 빔이 볼록 구면거울(중심 C, 곡률반경 R)의 점 M에서 정반사되어 물체 P에 닿으면, 센서는 빔이 직진했다고 가정해 거울 뒤쪽의 <b>허상점 P′ = S + ρd</b>를 기록한다(ρ: 측정 거리).</p>
+       <p class="doc">제안 방법은 거울 표면 귀환으로 구면 (Ĉ, R̂)을 추정하고(빔 거리 잔차 최우추정), 빔마다 반사 지점의 법선 n = (M̂ − Ĉ)/R̂로 정의되는 접평면에 대해 허상점을 되접는다.</p>
+       <div class="eq"><i>P̂</i> = <i>M̂</i> + <b>H</b>(<i>P′</i> − <i>M̂</i>),&nbsp; <b>H</b> = <b>I</b> − 2<i>nn</i><sup>T</sup></div>
+       <p class="doc">비교 방법은 B2(평면 하나로 근사, Shadow Boxing 방식)와 B3(직교거리 구면 피팅, 기준 문서 방식)이며, 상한은 참 구면을 쓴 복원이다. 기호는 연구 설계서 ${D.doc_version} §4, §6을 따른다.</p>`)
+      + panel('in_notes', '해석 시 유의 사항', `<ol class="notes">
+        <li>이 화면은 ${D.scene_title}(센서 물리 ${D.physics}), 시드 ${D.seed} 한 회의 예시이다. ${D.scene_kind === 'teddy' ? '곰돌이 인형 장면은 표시용이며 실험 데이터 묶음이 아니다. ' : ''}논문 수치는 실험 README의 다중 시드 통계(L2 모델)를 인용한다.</li>
+        <li>측정 점군과 범위 영상은 시점 0의 첫 프레임이다. 구면 추정에는 시점마다 ${D.frames_per_view}개 프레임을 썼다.</li>
+        <li>반사 영역(거울 캡)은 정답 영역을 사용했다. 테두리 자동 추정은 M5에서 별도로 평가한다.</li>
+        <li>판정이 '보류'이면 실제 파이프라인은 점을 옮기지 않는다. 화면의 복원점은 비교를 위해 그대로 표시한다.</li>
+        <li>솔리드 셰이딩의 밝기는 근적외선 반사율을 회색조로 나타낸다. 실사 렌더링의 색·질감(나무 바닥, 벽, 털)과 조명은 표시용이며, 시뮬레이터는 근적외선 반사율만 쓴다. 거울 반사는 거울 정점에서 찍은 환경 맵 근사이고, 시뮬레이터의 광선 추적과는 별개이다.</li>
+        <li>P′(주황)·P̂(파랑)·P(청록)는 색각 이상에서도 구별되는 색이다. 색은 범례와 함께 읽는다.</li></ol>`)
+      + panel('in_keys', '조작법', `<div class="keys">
+        <kbd>왼쪽 드래그</kbd><span>회전</span><kbd>오른쪽 드래그</kbd><span>이동</span><kbd>휠</kbd><span>확대·축소</span>
+        <kbd>클릭</kbd><span>점(빔) 선택</span><kbd>Esc</kbd><span>선택 해제</span>
+        <kbd>Numpad 1 / 3 / 7</kbd><span>정면 / 우측면 / 평면도 (Ctrl: 반대쪽)</span><kbd>Numpad 5</kbd><span>원근 ↔ 정사영</span>
+        <kbd>Home</kbd><span>조감도</span><kbd>.</kbd><span>선택 항목에 맞춤</span>
+        <kbd>Z</kbd><span>셰이딩 전환</span><kbd>Alt + Z</kbd><span>X선 투시</span>
+        <kbd>H / Alt + H</kbd><span>선택 레이어 숨기기 / 모두 보이기</span>
+        <kbd>1 – 5</kbd><span>시점 수 k</span><kbd>Space</kbd><span>시점 추가 재생</span>
+        <kbd>A / B</kbd><span>표면 귀환 모델</span><kbd>[ / ]</kbd><span>곡률반경</span><kbd>F12</kbd><span>그림 저장</span></div>`, false);
+  }
+  function renderProps() {
+    const T = TABS.find(t => t[0] === ST.tab);
+    const body = { scene: propsScene, sensor: propsSensor, result: propsResult, select: propsSelect, output: propsOutput, info: propsInfo }[ST.tab]();
+    $('pbody').innerHTML = `<div class="ptitle">${ICON[TAB_ICON[ST.tab]]}${T[1]}</div>` + body;
+    if (ST.tab === 'output') updateCaption();
+  }
+
+  // ---------- global control delegation ------------------------------------------------------------------
+  const RADII = [...new Set(D.configs.map(c => c.R))].sort((a, b) => a - b);
+  document.querySelectorAll('select[data-ctl=R]').forEach(s => { s.innerHTML = RADII.map(R => `<option value="${R}">${R} m</option>`).join(''); });
+  function syncControls() {
+    document.querySelectorAll('[data-ctl=R]').forEach(s => { s.value = ST.R; });
+    document.querySelectorAll('[data-ctl=model]').forEach(s => { s.value = ST.model; });
+    document.querySelectorAll('[data-ctl=k]').forEach(s => { s.value = ST.k; });
+  }
+  function setK(k) { k = Math.max(1, Math.min(5, k)); if (k === ST.k) return; ST.k = k; loadK(); }
+  function setCfg(R, model) { ST.R = R; ST.model = model; ST.sel = null; ST.selLayer = null; highlightLayer(); loadConfig(); }
+  document.addEventListener('change', e => {
+    const c = e.target.dataset && e.target.dataset.ctl; if (!c) return;
+    if (c === 'R') setCfg(Number(e.target.value), ST.model);
+    else if (c === 'model') setCfg(ST.R, e.target.value);
+    else if (c === 'bg') { ST.lightBg = e.target.value === 'light'; C = curPal(); buildStatic(); loadConfig(); }
+    else if (c === 'err') { ST.errMode = e.target.checked; loadK(); }
+    else if (c === 'anim') { ST.anim = e.target.checked; if (pulse) pulse.visible = ST.anim; }
+    else if (c === 'legend') ST.legend = e.target.checked;
+  });
+  document.addEventListener('input', e => {
+    const c = e.target.dataset && e.target.dataset.ctl; if (!c) return;
+    if (c === 'k') setK(Number(e.target.value));
+    else if (c === 'pt') { ST.ptSize = Number(e.target.value); applySize(); e.target.closest('.ctl').firstElementChild.textContent = `점 크기 ${ST.ptSize} px`; }
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[data-ctl]'); if (!b) return;
+    const c = b.dataset.ctl, id = b.dataset.id;
+    if (c === 'save') savePng();
+    else if (c === 'copy') copyCaption();
+    else if (c === 'clearSel') select(null);
+    else if (c === 'frameSel') frameSelected();
+    else if (c === 'isolate') isolate(id);
+    else if (c === 'frameLayer') frameLayer(id);
+    else if (c === 'toggleVis') { vis[id] = !vis[id]; refreshVis(); }
+  });
+
+  // ---------- viewport header ----------------------------------------------------------------------
+  function setShading(s) { ST.shading = s; applyShading(); updateVpText(); }
+  document.querySelectorAll('[data-sh]').forEach(b => b.addEventListener('click', () => setShading(b.dataset.sh)));
+  $('xray').addEventListener('click', () => { ST.xray = !ST.xray; applyShading(); updateVpText(); });
+  document.querySelectorAll('[data-ov]').forEach(b => b.addEventListener('click', () => { vis[b.dataset.ov] = !vis[b.dataset.ov]; refreshVis(); }));
+  function syncOverlayBtns() { document.querySelectorAll('[data-ov]').forEach(b => b.classList.toggle('on', !!vis[b.dataset.ov])); }
+  $('viewMenu').addEventListener('change', e => { const v = e.target.value; e.target.value = ''; if (v === 'selected') frameSelected(); else if (v) camTo(v); });
+
+  function setProjection(o) {
+    $('projO').classList.toggle('on', o); $('projP').classList.toggle('on', !o);
+    const from = camera, to = o ? ortho : persp; ST.ortho = o;
+    if (from !== to) {
+      const dist = from.position.distanceTo(controls.target);
+      if (o) { ortho.userData.half = dist * Math.tan(THREE.MathUtils.degToRad(persp.fov / 2)); ortho.zoom = 1; orthoFrustum(); to.position.copy(from.position); }
+      else {
+        const half = (ortho.top - ortho.bottom) / 2 / ortho.zoom, dir = new THREE.Vector3().subVectors(from.position, controls.target).normalize();
+        persp.position.copy(controls.target).add(dir.multiplyScalar(half / Math.tan(THREE.MathUtils.degToRad(persp.fov / 2))));
+      }
+      to.quaternion.copy(from.quaternion);
+      camera = to; controls.object = to; controls.update();
+    }
+    updateVpText(); updateCaption();
+  }
+  $('projP').addEventListener('click', () => setProjection(false));
+  $('projO').addEventListener('click', () => setProjection(true));
+
+  // ---------- cameras ------------------------------------------------------------------------------
+  function placeCam(pos, tgt) {
+    camera.position.copy(pos); controls.target.copy(tgt);
+    if (camera === ortho) { ortho.userData.half = pos.distanceTo(tgt) * Math.tan(THREE.MathUtils.degToRad(persp.fov / 2)); ortho.zoom = 1; orthoFrustum(); }
+    controls.update();
+  }
+  function camAxis(v, tgt, dist) {   // camera on the +v side looking back (Blender: clicking +X gives the view from +X)
+    tgt = tgt || controls.target.clone(); dist = dist || camera.position.distanceTo(controls.target);
+    const off = v.clone().normalize().multiplyScalar(dist);
+    if (Math.abs(v.z) > 0.99) off.y -= dist * 0.002;   // avoid the Z-up singularity
+    placeCam(tgt.clone().add(off), tgt);
+  }
+  function camTo(name) {
+    const m = cur.scene.mirror, apex = V3(m.apex), axis = V3(m.axis), mid = new THREE.Vector3(1.8, -1.4, -0.3);
+    if (name === 'sensor') placeCam(V3(cur.sensors[0].S).add(new THREE.Vector3(-0.7, 0, 0.35)), apex);
+    else if (name === 'mirror') placeCam(apex.clone().add(axis.clone().multiplyScalar(1.6)).add(new THREE.Vector3(0, 0, 0.55)), apex);
+    else if (name === 'front') camAxis(new THREE.Vector3(0, -1, 0), mid, 13);
+    else if (name === 'right') camAxis(new THREE.Vector3(1, 0, 0), mid, 13);
+    else if (name === 'top') camAxis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(1.8, -1, -1), 15);
+    else placeCam(new THREE.Vector3(-4.2, 5.2, 4.6), new THREE.Vector3(2.2, -1.6, -0.4));
+  }
+  function frameSphere(sph) {
+    if (!sph || !isFinite(sph.radius)) return;
+    const r = Math.max(sph.radius, 0.15), dir = new THREE.Vector3().subVectors(camera.position, controls.target).normalize();
+    placeCam(sph.center.clone().add(dir.multiplyScalar(r / Math.sin(THREE.MathUtils.degToRad(persp.fov / 2)) * 1.1)), sph.center);
+  }
+  function frameLayer(id) {
+    const f = findNode(id); if (!f) return;
+    const box = new THREE.Box3();
+    (f.n.children ? leavesOf(f.n.children) : [id]).forEach(l => { if (groups[l] && groups[l].children.length) box.expandByObject(groups[l]); });
+    if (!box.isEmpty()) frameSphere(box.getBoundingSphere(new THREE.Sphere()));
+  }
+  function frameSelected() {
+    const s = ST.sel;
+    if (s && s.kind === 'beam') { const { S, P, Pg } = beamInfo(s.j); frameSphere(new THREE.Box3().setFromPoints([S, P, Pg]).getBoundingSphere(new THREE.Sphere())); }
+    else if (s && s.kind === 'point') frameSphere(new THREE.Sphere(s.p.clone(), 0.6));
+    else if (s && s.kind === 'pixel') { const bg = beamGeom(s.b); frameSphere(new THREE.Sphere(bg.o.clone().add(bg.d.clone().multiplyScalar(3)), 3)); }
+    else if (ST.selLayer) frameLayer(ST.selLayer);
+  }
+
+  // ---------- navigation gizmo -------------------------------------------------------------------
+  const gz = $('gizmo'), gctx = gz.getContext('2d'), GZ = [];
+  const GAX = [[new THREE.Vector3(1, 0, 0), '#ff3352', 'X'], [new THREE.Vector3(0, 1, 0), '#8bdc00', 'Y'], [new THREE.Vector3(0, 0, 1), '#2890ff', 'Z']];
+  function drawGizmo() {
+    const dpr = window.devicePixelRatio || 1;
+    if (gz.width !== 96 * dpr) { gz.width = gz.height = 96 * dpr; }
+    gctx.setTransform(dpr, 0, 0, dpr, 0, 0); gctx.clearRect(0, 0, 96, 96);
+    gctx.fillStyle = ST.lightBg ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.06)'; gctx.beginPath(); gctx.arc(48, 48, 46, 0, 2 * Math.PI); gctx.fill();
+    const q = camera.quaternion.clone().invert(), items = []; GZ.length = 0;
+    GAX.forEach(([v, col, lab]) => [1, -1].forEach(sg => { const p = v.clone().multiplyScalar(sg).applyQuaternion(q);
+      items.push({ v: v.clone().multiplyScalar(sg), x: 48 + p.x * 32, y: 48 - p.y * 32, z: p.z, col, lab: sg > 0 ? lab : '', pos: sg > 0 }); }));
+    items.sort((a, b) => a.z - b.z);
+    items.forEach(it => {
+      if (it.pos) { gctx.strokeStyle = it.col; gctx.lineWidth = 2; gctx.beginPath(); gctx.moveTo(48, 48); gctx.lineTo(it.x, it.y); gctx.stroke(); }
+      gctx.beginPath(); gctx.arc(it.x, it.y, it.pos ? 8 : 6.5, 0, 2 * Math.PI);
+      gctx.fillStyle = it.pos ? it.col : 'rgba(0,0,0,0.25)'; gctx.fill();
+      if (!it.pos) { gctx.strokeStyle = it.col; gctx.lineWidth = 1.5; gctx.stroke(); }
+      if (it.lab) { gctx.fillStyle = '#111'; gctx.font = 'bold 10px sans-serif'; gctx.textAlign = 'center'; gctx.textBaseline = 'middle'; gctx.fillText(it.lab, it.x, it.y + 0.5); }
+      GZ.push(it);
+    });
+  }
+  gz.addEventListener('click', e => {
+    const r = gz.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = null; GZ.forEach(it => { if (Math.hypot(it.x - x, it.y - y) < 10 && (!best || it.z > best.z)) best = it; });
+    if (best) camAxis(best.v);
+  });
+
+  // ---------- range image editor ------------------------------------------------------------------
+  const rcv = $('rimg'), rctx = rcv.getContext('2d'), roff = document.createElement('canvas');
+  const RV = { z: 1, ox: 0, oy: 0 };
+  const dcol = col => (col + (W_() >> 1)) % W_(), scol = dc => (dc - (W_() >> 1) + W_()) % W_();   // forward (θ = 0) in the middle
+  const RTYPE_COL = ['#161616', '#8a8f98', '#f0f0f0', hex(PAL.dark.ghost), '#d28e05', '#9887ef'];
+  function rimgDec() {
+    const r = cur.range_image;
+    if (!r._d) r._d = { near: u16(r.near), far: u16(r.far), tn: u8(r.type_near), tf: u8(r.type_far), reg: u8(r.region) };
+    return r._d;
+  }
+  function rimgPaint() {
+    if (!cur) return;
+    const r = cur.range_image, d = rimgDec(), W = r.W, H = r.H;
+    roff.width = W; roff.height = H;
+    const ctx = roff.getContext('2d'), img = ctx.createImageData(W, H);
+    const rr = ST.rr === 'near' ? d.near : d.far, tt = ST.rr === 'near' ? d.tn : d.tf;
+    const cols = RTYPE_COL.map(h => new THREE.Color(h)), lo = new THREE.Color('#e6f2ff'), hi = new THREE.Color('#0b2a5c'), none = cols[0];
+    const c = new THREE.Color(), s = new THREE.Color();
+    for (let b = 0; b < W * H; b++) {
+      if (ST.rc === 'type') c.copy(cols[tt[b]] || none);
+      else if (!rr[b]) c.copy(none); else cmapColor(rr[b] / 1000 / CM_RANGE.range[1], c).convertSRGBToLinear();   // same colormap as the point cloud
+      s.copy(c).convertLinearToSRGB();
+      const q = 4 * (Math.floor(b / W) * W + dcol(b % W));
+      img.data[q] = s.r * 255; img.data[q + 1] = s.g * 255; img.data[q + 2] = s.b * 255; img.data[q + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    $('rLegend').innerHTML = ST.rc === 'type'
+      ? [[1, '직접'], [2, '거울 표면'], [3, '허상'], [4, '오검출'], [0, '없음']].map(([i, n]) => `<span><i style="background:${RTYPE_COL[i]};${i ? '' : 'border:1px solid #555'}"></i>${n}</span>`).join('')
+      : `<span>0 m</span><i style="width:80px;background:${cmapCss()}"></i><span>≥ ${CM_RANGE.range[1]} m</span>`;
+    rimgDraw();
+  }
+  function rimgBase() { const cw = rcv.clientWidth, ch = rcv.clientHeight - 16; return { cw, ch, bx: cw / W_(), by: ch / H_() }; }
+  function rimgDraw() {
+    if (!cur || !$('rngArea').classList.contains('show')) return;
+    const dpr = window.devicePixelRatio || 1, cw = rcv.clientWidth, chT = rcv.clientHeight;
+    if (rcv.width !== Math.round(cw * dpr) || rcv.height !== Math.round(chT * dpr)) { rcv.width = Math.round(cw * dpr); rcv.height = Math.round(chT * dpr); }
+    const { ch, bx, by } = rimgBase(), z = RV.z, W = W_(), H = H_();
+    rctx.setTransform(dpr, 0, 0, dpr, 0, 0); rctx.fillStyle = '#1a1a1a'; rctx.fillRect(0, 0, cw, chT);
+    rctx.imageSmoothingEnabled = false;
+    rctx.save(); rctx.beginPath(); rctx.rect(0, 0, cw, ch); rctx.clip();
+    rctx.drawImage(roff, 0, 0, W, H, RV.ox, RV.oy, W * bx * z, H * by * z);
+    const X = col => RV.ox + col * bx * z, Y = row => RV.oy + row * by * z;
+    if (ST.rReg) {   // outline of the oracle reflection region
+      const reg = rimgDec().reg, R_ = (rw, dc) => rw >= 0 && rw < H && dc >= 0 && dc < W && reg[rw * W + scol(dc)];
+      rctx.strokeStyle = '#f2c12e'; rctx.lineWidth = 1.5; rctx.beginPath();
+      for (let b = 0; b < W * H; b++) {
+        if (!reg[b]) continue;
+        const rw = Math.floor(b / W), cl = dcol(b % W);
+        if (!R_(rw - 1, cl)) { rctx.moveTo(X(cl), Y(rw)); rctx.lineTo(X(cl + 1), Y(rw)); }
+        if (!R_(rw + 1, cl)) { rctx.moveTo(X(cl), Y(rw + 1)); rctx.lineTo(X(cl + 1), Y(rw + 1)); }
+        if (!R_(rw, cl - 1)) { rctx.moveTo(X(cl), Y(rw)); rctx.lineTo(X(cl), Y(rw + 1)); }
+        if (!R_(rw, cl + 1)) { rctx.moveTo(X(cl + 1), Y(rw)); rctx.lineTo(X(cl + 1), Y(rw + 1)); }
+      }
+      rctx.stroke();
+    }
+    const sb = ST.sel ? (ST.sel.kind === 'pixel' ? ST.sel.b : ST.sel.kind === 'beam' ? ghostPix[ST.sel.j] : null) : null;
+    if (sb !== null && sb !== undefined) {
+      const rw = Math.floor(sb / W), cl = dcol(sb % W);
+      rctx.strokeStyle = '#ffffff'; rctx.lineWidth = 1; rctx.globalAlpha = 0.35;
+      rctx.beginPath(); rctx.moveTo(X(cl + 0.5), 0); rctx.lineTo(X(cl + 0.5), ch); rctx.moveTo(0, Y(rw + 0.5)); rctx.lineTo(cw, Y(rw + 0.5)); rctx.stroke();
+      rctx.globalAlpha = 1; rctx.strokeStyle = '#f2c12e'; rctx.lineWidth = 2;
+      rctx.strokeRect(X(cl) - 2, Y(rw) - 2, Math.max(4, bx * z) + 4, Math.max(4, by * z) + 4);
+    }
+    rctx.restore();
+    rctx.fillStyle = '#9c9c9c'; rctx.font = '10px sans-serif'; rctx.textAlign = 'center'; rctx.textBaseline = 'top';
+    for (let th = 0; th < 360; th += 15) {   // azimuth axis (sensor frame)
+      const x = X(dcol(Math.round((1 - th / 360) * W) % W));
+      if (x < 0 || x > cw) continue;
+      rctx.fillRect(x, ch, 1, th % 45 ? 3 : 5); if (th % 45 === 0 || z > 3) rctx.fillText(`θ ${th}°`, x, ch + 5);
+    }
+  }
+  function rimgAt(e) {
+    const r = rcv.getBoundingClientRect(), { ch, bx, by } = rimgBase(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (y > ch) return null;
+    const dc = Math.floor((x - RV.ox) / (bx * RV.z)), rw = Math.floor((y - RV.oy) / (by * RV.z));
+    if (dc < 0 || dc >= W_() || rw < 0 || rw >= H_()) return null;
+    return rw * W_() + scol(dc);
+  }
+  let rdrag = null;
+  rcv.addEventListener('pointerdown', e => { rdrag = { x: e.clientX, y: e.clientY, ox: RV.ox, oy: RV.oy, moved: false }; rcv.setPointerCapture(e.pointerId); });
+  rcv.addEventListener('pointermove', e => {
+    if (rdrag) {
+      const dx = e.clientX - rdrag.x, dy = e.clientY - rdrag.y;
+      if (Math.hypot(dx, dy) > 3) rdrag.moved = true;
+      if (rdrag.moved) { RV.ox = rdrag.ox + dx; RV.oy = rdrag.oy + dy; rimgDraw(); return; }
+    }
+    const b = rimgAt(e); if (b === null) return;
+    const bg = beamGeom(b), d = rimgDec();
+    const ret = (rr, tt) => rr[b] ? `${fmt(rr[b] / 1000, 3)} m [${TYPE[tt[b]]}]` : '없음';
+    $('rngInfo').textContent = `행 ${bg.row} (φ = ${fmt(bg.phiDeg, 2)}°) · 열 ${bg.col} (θ = ${fmt(bg.thDeg, 2)}°) · 가까운 귀환 ${ret(d.near, d.tn)} · 먼 귀환 ${ret(d.far, d.tf)}${d.reg[b] ? ' · 반사 영역 안' : ''}`;
+  });
+  rcv.addEventListener('pointerup', e => {
+    const wasDrag = rdrag && rdrag.moved; rdrag = null;
+    if (wasDrag) return;
+    const b = rimgAt(e); if (b === null) return;
+    const j = pixToGhost.get(b);
+    select(j !== undefined ? { kind: 'beam', j } : { kind: 'pixel', b });
+  });
+  rcv.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = rcv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    const z2 = Math.max(1, Math.min(60, RV.z * (e.deltaY < 0 ? 1.25 : 0.8)));
+    RV.ox = mx - (mx - RV.ox) * z2 / RV.z; RV.oy = my - (my - RV.oy) * z2 / RV.z; RV.z = z2;
+    if (RV.z === 1) { RV.ox = 0; RV.oy = 0; }
+    rimgDraw();
+  }, { passive: false });
+  $('rZoomMirror').addEventListener('click', () => {
+    const reg = rimgDec().reg, W = W_(); let c0 = 1e9, c1 = -1, r0 = 1e9, r1 = -1;
+    reg.forEach((v, b) => { if (!v) return; const rw = Math.floor(b / W), cl = dcol(b % W); c0 = Math.min(c0, cl); c1 = Math.max(c1, cl); r0 = Math.min(r0, rw); r1 = Math.max(r1, rw); });
+    if (c1 < 0) return;
+    const { cw, ch, bx, by } = rimgBase();
+    RV.z = Math.max(1, Math.min(0.5 * cw / ((c1 - c0 + 1) * bx), 0.8 * ch / ((r1 - r0 + 1) * by)));
+    RV.ox = cw / 2 - (c0 + c1 + 1) / 2 * bx * RV.z; RV.oy = ch / 2 - (r0 + r1 + 1) / 2 * by * RV.z; rimgDraw();
+  });
+  $('rFit').addEventListener('click', () => { RV.z = 1; RV.ox = 0; RV.oy = 0; rimgDraw(); });
+  document.querySelectorAll('[data-rr]').forEach(b => b.addEventListener('click', () => { ST.rr = b.dataset.rr; document.querySelectorAll('[data-rr]').forEach(x => x.classList.toggle('on', x === b)); rimgPaint(); }));
+  document.querySelectorAll('[data-rc]').forEach(b => b.addEventListener('click', () => { ST.rc = b.dataset.rc; document.querySelectorAll('[data-rc]').forEach(x => x.classList.toggle('on', x === b)); rimgPaint(); }));
+  $('rReg').addEventListener('change', e => { ST.rReg = e.target.checked; rimgDraw(); });
+
+  // ---------- sidebar: point-cloud settings ---------------------------------------------------------
+  const ptShow = () => { $('ptVal').textContent = ST.ptSize; };
+  ptShow();
+  [['ptMinus', -0.5], ['ptPlus', 0.5]].forEach(([id, d]) => $(id).addEventListener('click', () => {
+    ST.ptSize = Math.min(8, Math.max(1, ST.ptSize + d)); ptShow(); applySize(); if (ST.tab === 'output') renderProps(); }));
+  $('cmode').value = ST.cmode;
+  $('cmode').addEventListener('change', e => { ST.cmode = e.target.value; loadConfig(); });
+  $('ringsCb').addEventListener('change', e => { ST.rings = e.target.checked; ringsGrp.visible = ST.rings; });
+  $('hdrPng').addEventListener('click', () => savePng());
+  $('rClose').addEventListener('click', () => set2D(false));
+
+  // ---------- workspaces, splitters ---------------------------------------------------------------
+  // Two screen modes over the same data:
+  //   scene - the actual models (room, mirror, teddy) as a normal rendered scene, measured points by return type
+  //   lidar - what the sensor sees: black background, points coloured by range, range rings, floating 2D image
+  const VIEW = {
+    scene: { title: '3D 장면', shading: 'material', cmode: 'type', rings: false, preset: 'all', img2d: false },
+    lidar: { title: '점군', shading: 'solid', cmode: 'range', rings: true, preset: 'sensor', img2d: true },
+  };
+  function setView(v) {
+    const o = VIEW[v]; ST.view = v; C = curPal();
+    ST.cmode = o.cmode; $('cmode').value = o.cmode;
+    ST.rings = o.rings; $('ringsCb').checked = o.rings;
+    $('vpTitle').textContent = o.title;
+    document.querySelectorAll('[data-view]').forEach(w => w.classList.toggle('on', w.dataset.view === v));
+    buildStatic(); loadConfig(); applyPreset(o.preset); setShading(o.shading); set2D(o.img2d);
+  }
+  function set2D(on) {
+    ST.img2d = on; $('img2dBtn').classList.toggle('on', on); $('rngArea').classList.toggle('show', on);
+    requestAnimationFrame(() => { resize(); rimgPaint(); });
+  }
+  function setFull(on) {
+    ST.full = on; document.body.classList.toggle('full', on);
+    $('tip').style.display = 'none';
+    requestAnimationFrame(() => resize());
+  }
+  document.querySelectorAll('[data-view]').forEach(w => w.addEventListener('click', () => setView(w.dataset.view)));
+  $('img2dBtn').addEventListener('click', () => set2D(!ST.img2d));
+  $('fullBtn').addEventListener('click', () => setFull(true));
+  function dragSplit(el, onMove) {
+    el.addEventListener('pointerdown', e => {
+      el.setPointerCapture(e.pointerId);
+      const mv = ev => onMove(ev), up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); };
+      el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up);
+    });
+  }
+  dragSplit($('split'), e => { $('right').style.width = Math.max(260, Math.min(700, e.clientX)) + 'px'; });
+  dragSplit($('hsplit'), e => { const r = $('right').getBoundingClientRect(); $('outl').style.height = Math.max(120, Math.min(r.height - 160, e.clientY - r.top)) + 'px'; });
+
+  // ---------- timeline (k) -------------------------------------------------------------------------
+  function renderTimeline() {
+    $('track').innerHTML = D.views_deg.map((p, i) => `<div class="key${i < ST.k ? ' used' : ''}${i === ST.k - 1 ? ' cur' : ''}" data-k="${i + 1}" title="k = ${i + 1}: 시점 S₀–S${SUB[i]} 사용">
+      <span class="dia"></span><span>k = ${i + 1} · S${SUB[i]} ${sgn(p)}</span></div>`).join('');
+  }
+  $('track').addEventListener('click', e => { const k = e.target.closest('[data-k]'); if (k) setK(Number(k.dataset.k)); });
+  let playT = null;
+  function togglePlay() {
+    if (playT) { clearInterval(playT); playT = null; $('play').textContent = '▶'; return; }
+    $('play').textContent = '❚❚';
+    playT = setInterval(() => setK(ST.k >= 5 ? 1 : ST.k + 1), 1300);
+  }
+  $('play').addEventListener('click', togglePlay);
+
+  // ---------- texts ----------------------------------------------------------------------------
+  const SHN = { wire: '와이어프레임', solid: '솔리드', material: '실사 렌더링' };
+  function updateVpText() {
+    if (!curK) return;
+    const K = curK;
+    $('vpText').innerHTML = `${ST.ortho ? '정사영' : '사용자 원근'} · ${SHN[ST.shading]}${ST.xray ? ' · X선' : ''}<br>` +
+      `(k = ${ST.k}) 곡률반경 R = ${cur.R} m · 표면 귀환 모델 ${cur.model}<br>` +
+      (K.ok ? `판정: ${K.sufficient ? '보정 수행' : '보정 보류'} · 복원 오차 중앙값 ${fmt(K.err_median * 100, 2)} cm` : '판정: 보류 (구면 추정 실패)');
+    $('topTitle').textContent = `OS1-32 Rev6 (시뮬레이션) | 32 × 1024 @ 10 Hz | Dual Return | 센서 물리 ${D.physics} | ${D.scene_title} | 시드 ${D.seed}`;
+    $('topTitle').title = `곡면 볼록거울 반사점 복원 시뮬레이션 · 설계서 ${D.doc_version} · 생성 ${D.generated}`;
+  }
+  function updateStatus() {
+    if (!cur) return;
+    let sel = '선택 없음';
+    if (ST.sel) sel = ST.sel.kind === 'beam' ? `선택: 빔 #${ghostPix[ST.sel.j]}` : ST.sel.kind === 'pixel' ? `선택: 빔 #${ST.sel.b}` : `선택: ${LEAF[ST.sel.layer].name}`;
+    else if (ST.selLayer) { const f = findNode(ST.selLayer); sel = `선택: ${f && f.n.children ? f.n.name : LEAF[ST.selLayer].name}`; }
+    const shown = ['direct', 'surface', 'ghost', 'truth', 'restored'].filter(id => eff[id]).map(id => `${LEAF[id].name.split(' (')[0]} <b>${(counts[id] || 0).toLocaleString()}</b>`).join(' · ');
+    $('status').innerHTML = `<span>클릭 선택 · 왼쪽 드래그 회전 · 오른쪽 드래그 이동 · 휠 확대 · Z 셰이딩 · Numpad 1/3/7 시점</span><span class="sp"></span><span>${sel}</span><span>${shown}</span><span>Ouster OS1-32 Rev6 모델</span>`;
+  }
+  function applySize() { const s = ST.ptSize * renderer.getPixelRatio(); ptMaterials.forEach(mt => { mt.size = s * mt.userData.scale; }); }
+  function updateCbar() {
+    const err = ST.errMode && eff.restored && curK && curK.ok, meas = ST.cmode !== 'type' && MEAS.some(id => eff[id]);
+    const cb = $('cbar'); cb.style.display = err || meas ? 'block' : 'none';
+    if (err) {
+      cb.innerHTML = `<div>복원 오차 ‖<i class="m">P̂</i> − <i class="m">P</i>‖</div><div class="grad" style="background:linear-gradient(90deg, ${hex(C.errLo)}, ${hex(C.errHi)})"></div>
+        <div class="ticks"><span>0</span><span>2.5</span><span>5</span><span>7.5</span><span>≥10 cm</span></div>`;
+    } else if (meas) {
+      const [lo, hi, u, nm] = CM_RANGE[ST.cmode], tk = [0, 0.25, 0.5, 0.75, 1].map(t => +(lo + t * (hi - lo)).toFixed(1));
+      cb.innerHTML = `<div>측정 점 색: ${nm} [${u}]${ST.cmode === 'range' ? ' (센서 S₀부터)' : ''}</div><div class="grad" style="background:${cmapCss()}"></div>
+        <div class="ticks">${tk.map((v, i) => `<span>${i === 4 ? '≥' : ''}${v}</span>`).join('')}</div>`;
+    }
+  }
+
+  // ---------- caption ---------------------------------------------------------------------------
+  const COLNAME_L = { direct: '연회색', surface: '진회색', ghost: '주황', truth: '청록', restored: '파랑', moves: '파랑 선', plane: '보라', false_alarm: '황토', mixed: '자홍',
+    fitpts: '시점별 색', sphRay: '파랑 망', sphOdr: '검정 점선 망', planeMesh: '보라 면', paths: '회색·청록·주황 선', normals: '검정 화살표' };
+  const COLNAME_D = { ...COLNAME_L, direct: '회색', surface: '흰색', sphOdr: '흰색 점선 망', normals: '흰색 화살표' };
+  function updateCaption() {
+    const t = $('caption'); if (!t || !curK) return;
+    const K = curK, CN0 = ST.lightBg ? COLNAME_L : COLNAME_D;
+    const CN = ST.cmode === 'type' ? CN0 : { ...CN0, ...Object.fromEntries(MEAS.map(id => [id, `${CM_RANGE[ST.cmode][3]}에 따른 색`])) };
+    const shown = leafIds().filter(id => eff[id] && LEAF[id].legend && !(id === 'restored' && ST.errMode)).map(id => `${CN[id]}: ${LEAF[id].name}`);
+    if (ST.errMode && eff.restored) shown.push('복원점 P̂은 복원 오차(0–10 cm)에 따라 색을 달리함');
+    const views = D.views_deg.slice(0, K.k).map(sgn).join(', ');
+    const res = !K.ok ? '이 조건에서는 구면을 추정하지 못해 보정을 보류하였다.'
+      : `제안 방법의 시점 0 허상점 복원 오차 중앙값은 ${fmt(K.err_median * 100, 2)} cm(5 cm 이내 ${fmt(K.recovered_frac * 100, 1)}%)이며, 참 구면을 쓴 경우 ${fmt(cur.true_err_median * 100, 2)} cm, B2 평면 근사는 ${fmt(K.plane_err_median * 100, 1)} cm이다. 정보 충분성 판정은 '${K.sufficient ? '보정 수행' : '보정 보류'}'이다(예상 복원 오차 ${fmt(K.indicators.e_pred * 100, 2)} cm).`;
+    t.value = `그림 N. 곡률반경 R = ${cur.R} m, 표면 귀환 모델 ${cur.model}, 구면 추정 시점 수 k = ${K.k}(${views})인 경우의 시점 0 점군과 허상점 복원 결과. ` +
+      `${shown.join(', ')}. ${res} Ouster OS1-32 Rev6 모델 시뮬레이션(${D.physics === 'L3' ? '빔 발자국 L3' : '가는 빔 L2'}), ${D.scene_title}, 시드 ${D.seed}, 반사 영역은 정답 영역 사용. ` +
+      (ST.ortho ? '정사영. ' : '') + '좌표 단위 m.';
+  }
+  async function copyCaption() { const t = $('caption'); try { await navigator.clipboard.writeText(t.value); } catch (e) { t.select(); document.execCommand('copy'); } }
+
+  // ---------- figure export -------------------------------------------------------------------------
+  function scaleInfo(hPx) {
+    if (camera !== ortho) return null;
+    const pxPerM = hPx / ((ortho.top - ortho.bottom) / ortho.zoom), target = 130 / pxPerM * (hPx / vp.clientHeight);
+    const nice = [0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10];
+    const L = nice.reduce((b, v) => Math.abs(v - target) < Math.abs(b - target) ? v : b, nice[0]);
+    return { px: L * pxPerM, label: L < 1 ? `${Math.round(L * 100)} cm` : `${L} m` };
+  }
+  function updateScalebar() {
+    const s = scaleInfo(vp.clientHeight); $('scalebar').style.display = s ? 'block' : 'none';
+    if (s) { $('sbBar').style.width = s.px + 'px'; $('sbLab').textContent = s.label; }
+  }
+  function drawLegend(ctx, W, H, s) {
+    const textCol = ST.lightBg ? '#191919' : '#e6e6e6', mutedCol = ST.lightBg ? '#5f6670' : '#a0a0a0';
+    const items = leafIds().filter(id => eff[id] && LEAF[id].legend);
+    ctx.font = `${12 * s}px "Malgun Gothic", "Apple SD Gothic Neo", sans-serif`;
+    const lh = 18 * s, pad = 10 * s, swW = 18 * s;
+    if (items.length) {
+      const w = Math.max(...items.map(id => ctx.measureText(LEAF[id].name).width)) + swW + 3 * pad, h = items.length * lh + 2 * pad;
+      ctx.fillStyle = ST.lightBg ? 'rgba(255,255,255,0.92)' : 'rgba(40,40,40,0.88)'; ctx.strokeStyle = ST.lightBg ? '#d9dde3' : '#555'; ctx.lineWidth = s;
+      ctx.fillRect(pad, pad, w, h); ctx.strokeRect(pad, pad, w, h);
+      items.forEach((id, i) => {
+        const L = LEAF[id], y = 2 * pad + i * lh + lh / 2, x = 2 * pad;
+        if (L.color === 'views') C.views.forEach((c, j) => { ctx.fillStyle = hex(c); ctx.fillRect(x + j * swW / 5, y - 4 * s, swW / 5, 8 * s); });
+        else if (ST.cmode !== 'type' && MEAS.includes(id)) { const g = ctx.createLinearGradient(x, 0, x + swW, 0);
+          CMAP.forEach((c, j) => g.addColorStop(j / (CMAP.length - 1), hex(c))); ctx.fillStyle = g; ctx.fillRect(x, y - 4 * s, swW, 8 * s); }
+        else {
+          ctx.fillStyle = ctx.strokeStyle = hex(C[L.color]);
+          if (L.icon === 'pts') { ctx.beginPath(); ctx.arc(x + swW / 2, y, 3.5 * s, 0, 2 * Math.PI); ctx.fill(); }
+          else if (L.kind === 'area') { ctx.globalAlpha = 0.6; ctx.fillRect(x, y - 5 * s, swW, 10 * s); ctx.globalAlpha = 1; }
+          else { ctx.lineWidth = 2 * s; ctx.setLineDash(L.kind === 'dash' ? [4 * s, 3 * s] : []); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + swW, y); ctx.stroke(); ctx.setLineDash([]); }
+        }
+        ctx.fillStyle = textCol; ctx.textBaseline = 'middle'; ctx.fillText(L.name, x + swW + pad, y);
+      });
+    }
+    const sb = scaleInfo(H);
+    if (sb) {
+      const x = 2 * pad, y = H - 3 * pad;
+      ctx.strokeStyle = textCol; ctx.lineWidth = 2 * s; ctx.beginPath(); ctx.moveTo(x, y - 5 * s); ctx.lineTo(x, y); ctx.lineTo(x + sb.px, y); ctx.lineTo(x + sb.px, y - 5 * s); ctx.stroke();
+      ctx.fillStyle = textCol; ctx.textBaseline = 'bottom'; ctx.fillText(sb.label, x, y - 7 * s);
+    }
+    if (ST.errMode && eff.restored && curK.ok) {
+      const bw = 200 * s, bh = 10 * s, x = W - bw - 2 * pad, y = H - 4 * pad;
+      const g = ctx.createLinearGradient(x, 0, x + bw, 0); g.addColorStop(0, hex(C.errLo)); g.addColorStop(1, hex(C.errHi));
+      ctx.fillStyle = g; ctx.fillRect(x, y, bw, bh);
+      ctx.fillStyle = textCol; ctx.textBaseline = 'bottom'; ctx.fillText('복원 오차 [cm]', x, y - 3 * s);
+      ctx.fillStyle = mutedCol; ctx.textBaseline = 'top';
+      [0, 2.5, 5, 7.5, 10].forEach((v, i) => { const t = i === 4 ? '≥10' : String(v), tw = ctx.measureText(t).width; ctx.fillText(t, x + i / 4 * bw - (i === 4 ? tw : i ? tw / 2 : 0), y + bh + 2 * s); });
+    }
+  }
+  function renderFigure() {   // returns a PNG data URL (3x the viewport resolution, legend composited)
+    const pr = renderer.getPixelRatio(), scale = 3;
+    renderer.setPixelRatio(scale); resize(); applySize(); renderer.render(scene, camera);
+    const src = renderer.domElement, out = document.createElement('canvas'); out.width = src.width; out.height = src.height;
+    const ctx = out.getContext('2d'); ctx.drawImage(src, 0, 0);
+    if (ST.legend) drawLegend(ctx, out.width, out.height, scale);
+    renderer.setPixelRatio(pr); resize(); applySize();
+    return out.toDataURL('image/png');
+  }
+  function savePng() {
+    const a = document.createElement('a'); a.href = renderFigure();
+    a.download = `cmlr_${D.scene_kind}_${D.physics}_seed${D.seed}_R${cur.R}_model${cur.model}_k${ST.k}_${ST.shading}${ST.ortho ? '_ortho' : ''}${ST.lightBg ? '' : '_dark'}.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // ---------- keyboard (Blender-like) ----------------------------------------------------------------
+  window.addEventListener('keydown', ev => {
+    const tg = ev.target.tagName; if (tg === 'SELECT' || tg === 'TEXTAREA' || tg === 'INPUT') return;
+    const k = ev.key, code = ev.code;
+    if (code === 'Numpad1') camAxis(new THREE.Vector3(0, ev.ctrlKey ? 1 : -1, 0));
+    else if (code === 'Numpad3') camAxis(new THREE.Vector3(ev.ctrlKey ? -1 : 1, 0, 0));
+    else if (code === 'Numpad7') camAxis(new THREE.Vector3(0, 0, ev.ctrlKey ? -1 : 1));
+    else if (code === 'Numpad5') setProjection(!ST.ortho);
+    else if (code === 'Home') camTo('overview');
+    else if (code === 'NumpadDecimal' || k === '.') frameSelected();
+    else if (code === 'F12') { ev.preventDefault(); savePng(); }
+    else if (ev.ctrlKey || ev.metaKey) return;
+    else if ((k === 'z' || k === 'Z') && ev.altKey) { ev.preventDefault(); ST.xray = !ST.xray; applyShading(); updateVpText(); }
+    else if (k === 'z' || k === 'Z') setShading({ wire: 'solid', solid: 'material', material: 'wire' }[ST.shading]);
+    else if ((k === 'h' || k === 'H') && ev.altKey) { ev.preventDefault(); Object.keys(vis).forEach(id => { vis[id] = true; }); refreshVis(); }
+    else if ((k === 'h' || k === 'H') && ST.selLayer) { vis[ST.selLayer] = false; refreshVis(); }
+    else if (/^Digit[1-5]$/.test(code)) setK(Number(code.slice(5)));
+    else if (k === 'a' || k === 'A') setCfg(ST.R, 'A');
+    else if (k === 'b' || k === 'B') setCfg(ST.R, 'B');
+    else if (k === '[' || k === ']') { const i = RADII.indexOf(ST.R) + (k === ']' ? 1 : -1); if (i >= 0 && i < RADII.length) setCfg(RADII[i], ST.model); }
+    else if (k === ' ') { ev.preventDefault(); togglePlay(); }
+    else if (k === 'Escape' && ST.full) setFull(false);
+    else if (k === 'f' || k === 'F') setFull(!ST.full);
+    else if (k === 'Escape') { ST.selLayer = null; select(null); }
+  });
+
+  // ---------- render loop --------------------------------------------------------------------------
+  const SPEED = 2.5, va = new THREE.Vector3(), vb = new THREE.Vector3(), pv = new THREE.Vector3();
+  function updateLabels() {
+    const w = vp.clientWidth, h = vp.clientHeight, on = eff.labels;
+    for (const l of labelList) {
+      if (!(on && (l.leaf === 'rings' ? ST.rings : eff[l.leaf]))) { l.el.style.display = 'none'; continue; }
+      pv.copy(l.pos).project(camera);
+      if (pv.z > 1 || pv.z < -1 || Math.abs(pv.x) > 1.05 || Math.abs(pv.y) > 1.05) { l.el.style.display = 'none'; continue; }
+      l.el.style.display = 'block'; l.el.style.left = ((pv.x + 1) / 2 * w) + 'px'; l.el.style.top = ((1 - pv.y) / 2 * h - 6) + 'px';
+    }
+  }
+  function frame(t) {
+    if (pulse && pulse.visible && pathData) {
+      const pos = pulse.geometry.attributes.position;
+      pathData.forEach((q, i) => {
+        const L = q.l1 + q.l2, s = (t / 1000 * SPEED + i / pathData.length * L) % L;
+        if (s < q.l1) { va.copy(q.S).lerp(q.M, s / q.l1); vb.copy(va); }
+        else { const u = s - q.l1; va.copy(q.M).lerp(q.P, u / q.l2); vb.copy(q.M).lerp(q.Pg, Math.min(1, u / q.lg)); }
+        pos.setXYZ(2 * i, va.x, va.y, va.z); pos.setXYZ(2 * i + 1, vb.x, vb.y, vb.z);
+      });
+      pos.needsUpdate = true;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+    updateLabels(); updateScalebar(); drawGizmo();
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- go ----------------------------------------------------------------------------------
+  renderTabs();
+  buildStatic();
+  setView(ST.view);
+  camTo('overview');
+  syncOverlayBtns();
+  resize();
+  requestAnimationFrame(frame);
+  window.__cmlr = { ST, eff, vis, counts, select, setK, setCfg, setView, set2D, setFull, camTo, setShading, setProjection, renderFigure };
+})();
+</script>
+</body>
+</html>

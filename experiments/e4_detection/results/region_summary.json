@@ -1,0 +1,2956 @@
+{
+ "rule": {
+  "n_min": 20,
+  "kappa_max": null,
+  "z_min": null,
+  "e_pred_max": 0.04666653826348639
+ },
+ "margin_rule": "largest margin with calibration (rule-passing) recall >= oracle - 0.005 and moved-normal rate <= oracle + 1e-05",
+ "calibration_oracle_recall": 0.9923646459972235,
+ "calibration_sweep_all_runs": {
+  "rim-2": {
+   "n_samples": 427,
+   "recall": 0.9069086286745425,
+   "within5": 0.4799105753931216,
+   "held_ghost": 0.044676746935473834,
+   "moved_normal_per_million": 114.9724719515193,
+   "samples_with_moved_normal": 385
+  },
+  "rim-1": {
+   "n_samples": 427,
+   "recall": 0.9068019591633555,
+   "within5": 0.4799105753931216,
+   "held_ghost": 0.044676746935473834,
+   "moved_normal_per_million": 3.29228941096233,
+   "samples_with_moved_normal": 26
+  },
+  "rim+0": {
+   "n_samples": 427,
+   "recall": 0.9066286212076766,
+   "within5": 0.4799105753931216,
+   "held_ghost": 0.044676746935473834,
+   "moved_normal_per_million": 2.0183165519377764,
+   "samples_with_moved_normal": 22
+  },
+  "rim+1": {
+   "n_samples": 427,
+   "recall": 0.9058597118145373,
+   "within5": 0.4796883472448154,
+   "held_ghost": 0.044676746935473834,
+   "moved_normal_per_million": 1.588887498333994,
+   "samples_with_moved_normal": 21
+  },
+  "rim+2": {
+   "n_samples": 427,
+   "recall": 0.896926140252629,
+   "within5": 0.47613269687191656,
+   "held_ghost": 0.044676746935473834,
+   "moved_normal_per_million": 0.9304296161415282,
+   "samples_with_moved_normal": 21
+  },
+  "rim+3": {
+   "n_samples": 427,
+   "recall": 0.8702098722632604,
+   "within5": 0.4648790634416918,
+   "held_ghost": 0.044676746935473834,
+   "moved_normal_per_million": 0.5010005625377459,
+   "samples_with_moved_normal": 16
+  },
+  "rim+4": {
+   "n_samples": 427,
+   "recall": 0.8231730623927749,
+   "within5": 0.43914059930487037,
+   "held_ghost": 0.044676746935473834,
+   "moved_normal_per_million": 0.25765743216226933,
+   "samples_with_moved_normal": 14
+  }
+ },
+ "calibration_oracle_moved_per_million_all_runs": 0.25765743216226933,
+ "calibration_oracle_moved_per_million": 0.16953252930835983,
+ "calibration_sweep": {
+  "rim-2": {
+   "n_samples": 180,
+   "recall": 0.9923646459972235,
+   "within5": 0.9167515039333641,
+   "held_ghost": 0.0,
+   "moved_normal_per_million": 128.9464417919385,
+   "samples_with_moved_normal": 180
+  },
+  "rim-1": {
+   "n_samples": 180,
+   "recall": 0.9923646459972235,
+   "within5": 0.9167515039333641,
+   "held_ghost": 0.0,
+   "moved_normal_per_million": 0.23734554103170377,
+   "samples_with_moved_normal": 7
+  },
+  "rim+0": {
+   "n_samples": 180,
+   "recall": 0.9923646459972235,
+   "within5": 0.9167515039333641,
+   "held_ghost": 0.0,
+   "moved_normal_per_million": 0.16953252930835983,
+   "samples_with_moved_normal": 5
+  },
+  "rim+1": {
+   "n_samples": 180,
+   "recall": 0.9923646459972235,
+   "within5": 0.9167515039333641,
+   "held_ghost": 0.0,
+   "moved_normal_per_million": 0.16953252930835983,
+   "samples_with_moved_normal": 5
+  },
+  "rim+2": {
+   "n_samples": 180,
+   "recall": 0.9843359555761222,
+   "within5": 0.9099490976399814,
+   "held_ghost": 0.0,
+   "moved_normal_per_million": 0.16953252930835983,
+   "samples_with_moved_normal": 5
+  },
+  "rim+3": {
+   "n_samples": 180,
+   "recall": 0.9622397038408145,
+   "within5": 0.8918556223970384,
+   "held_ghost": 0.0,
+   "moved_normal_per_million": 0.16953252930835983,
+   "samples_with_moved_normal": 5
+  },
+  "rim+4": {
+   "n_samples": 180,
+   "recall": 0.9028343359555762,
+   "within5": 0.8382230448866266,
+   "held_ghost": 0.0,
+   "moved_normal_per_million": 0.16953252930835983,
+   "samples_with_moved_normal": 5
+  }
+ },
+ "adopted": "rim+1",
+ "adopted_margin_m": 0.01,
+ "sets": {
+  "calibration": {
+   "all_with_sphere": {
+    "rim": {
+     "n": 427,
+     "ok_rate": 0.9156908665105387,
+     "rim_radius_err_cm_median": 1.433495310176025,
+     "rim_radius_err_cm_p5_p95": [
+      1.1917677193913319,
+      1.6481533476648575
+     ],
+     "rim_axis_err_deg_median": 0.27249247384058545,
+     "fail_reasons": {
+      "rim seen on less than half its circumference": 12,
+      "refined circle is not a rim of this sphere": 23,
+      "no rim circle": 1
+     }
+    },
+    "methods": {
+     "oracle": {
+      "n_samples": 427,
+      "recall": 0.961505640150404,
+      "within5": 0.4799105753931216,
+      "held_ghost": 0.03556094829195445,
+      "moved_normal_per_million": 0.25765743216226933,
+      "samples_with_moved_normal": 18
+     },
+     "rim+1": {
+      "n_samples": 427,
+      "recall": 0.9058597118145373,
+      "within5": 0.4796883472448154,
+      "held_ghost": 0.044676746935473834,
+      "moved_normal_per_million": 1.588887498333994,
+      "samples_with_moved_normal": 21
+     },
+     "hull": {
+      "n_samples": 427,
+      "recall": 0.6780891934896042,
+      "within5": 0.4506653510760287,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.1717716214415129,
+      "samples_with_moved_normal": 12
+     },
+     "whole": {
+      "n_samples": 427,
+      "recall": 0.961505640150404,
+      "within5": 0.4799105753931216,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 61210.44512883666,
+      "samples_with_moved_normal": 427
+     }
+    },
+    "by_model_K": {
+     "A_K1": {
+      "oracle": {
+       "n_samples": 88,
+       "recall": 0.8711313950408508,
+       "within5": 0.009046270450887309,
+       "held_ghost": 0.12886860495914917,
+       "moved_normal_per_million": 0.4175338031887613,
+       "samples_with_moved_normal": 6
+      },
+      "rim+1": {
+       "n_samples": 88,
+       "recall": 0.6520445793687986,
+       "within5": 0.009046270450887309,
+       "held_ghost": 0.18194413316762087,
+       "moved_normal_per_million": 6.958896719812689,
+       "samples_with_moved_normal": 10
+      },
+      "hull": {
+       "n_samples": 88,
+       "recall": 0.13178215602779078,
+       "within5": 0.0004074896599498788,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.06958896719812688,
+       "samples_with_moved_normal": 1
+      },
+      "whole": {
+       "n_samples": 88,
+       "recall": 0.8711313950408508,
+       "within5": 0.009046270450887309,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 131335.46655992648,
+       "samples_with_moved_normal": 88
+      }
+     },
+     "A_K5": {
+      "oracle": {
+       "n_samples": 99,
+       "recall": 0.9685877612220035,
+       "within5": 0.2258644925499016,
+       "held_ghost": 0.03141223877799644,
+       "moved_normal_per_million": 0.37115118540430647,
+       "samples_with_moved_normal": 6
+      },
+      "rim+1": {
+       "n_samples": 99,
+       "recall": 0.9371567800581014,
+       "within5": 0.2258644925499016,
+       "held_ghost": 0.021028956986224347,
+       "moved_normal_per_million": 0.3092926545035887,
+       "samples_with_moved_normal": 5
+      },
+      "hull": {
+       "n_samples": 99,
+       "recall": 0.4683159966263705,
+       "within5": 0.12109455533689438,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.3092926545035887,
+       "samples_with_moved_normal": 5
+      },
+      "whole": {
+       "n_samples": 99,
+       "recall": 0.9685877612220035,
+       "within5": 0.2258644925499016,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 54377.483890646734,
+       "samples_with_moved_normal": 99
+      }
+     },
+     "B_K1": {
+      "oracle": {
+       "n_samples": 120,
+       "recall": 0.9946637510403238,
+       "within5": 0.6396318477781948,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.15257784852417042,
+       "samples_with_moved_normal": 3
+      },
+      "rim+1": {
+       "n_samples": 120,
+       "recall": 0.9931950586661009,
+       "within5": 0.6388159075702933,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.15257784852417042,
+       "samples_with_moved_normal": 3
+      },
+      "hull": {
+       "n_samples": 120,
+       "recall": 0.983795427471075,
+       "within5": 0.6319946474322362,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.15257784852417042,
+       "samples_with_moved_normal": 3
+      },
+      "whole": {
+       "n_samples": 120,
+       "recall": 0.9946637510403238,
+       "within5": 0.6396318477781948,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 38502.71491937736,
+       "samples_with_moved_normal": 120
+      }
+     },
+     "B_K5": {
+      "oracle": {
+       "n_samples": 120,
+       "recall": 0.9945658382153756,
+       "within5": 0.9185202108389497,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.15257784852417042,
+       "samples_with_moved_normal": 3
+      },
+      "rim+1": {
+       "n_samples": 120,
+       "recall": 0.9945658382153756,
+       "within5": 0.9185202108389497,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.15257784852417042,
+       "samples_with_moved_normal": 3
+      },
+      "hull": {
+       "n_samples": 120,
+       "recall": 0.9925912629122537,
+       "within5": 0.9169209680314626,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.15257784852417042,
+       "samples_with_moved_normal": 3
+      },
+      "whole": {
+       "n_samples": 120,
+       "recall": 0.9945658382153756,
+       "within5": 0.9185202108389497,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 38285.088048099045,
+       "samples_with_moved_normal": 120
+      }
+     }
+    },
+    "rim_by_model_K": {
+     "A_K1": {
+      "n": 88,
+      "ok_rate": 0.6590909090909091,
+      "rim_radius_err_cm_median": 1.4263540503296506,
+      "rim_radius_err_cm_p5_p95": [
+       -21.580141516884357,
+       1.6460855486679278
+      ],
+      "rim_axis_err_deg_median": 1.7692381834174489,
+      "fail_reasons": {
+       "refined circle is not a rim of this sphere": 21,
+       "rim seen on less than half its circumference": 8,
+       "no rim circle": 1
+      }
+     },
+     "A_K5": {
+      "n": 99,
+      "ok_rate": 0.9393939393939394,
+      "rim_radius_err_cm_median": 1.5371618942094323,
+      "rim_radius_err_cm_p5_p95": [
+       1.4080104959342488,
+       1.636395879989375
+      ],
+      "rim_axis_err_deg_median": 0.2656424454543773,
+      "fail_reasons": {
+       "rim seen on less than half its circumference": 4,
+       "refined circle is not a rim of this sphere": 2
+      }
+     },
+     "B_K1": {
+      "n": 120,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.3164761314681668,
+      "rim_radius_err_cm_p5_p95": [
+       1.1563047752270916,
+       1.511446422572986
+      ],
+      "rim_axis_err_deg_median": 0.27463117888711186,
+      "fail_reasons": {}
+     },
+     "B_K5": {
+      "n": 120,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.4714651151669256,
+      "rim_radius_err_cm_p5_p95": [
+       1.3386888523353961,
+       1.6685363107932345
+      ],
+      "rim_axis_err_deg_median": 0.18157885583838612,
+      "fail_reasons": {}
+     }
+    }
+   },
+   "passing_rule": {
+    "rim": {
+     "n": 180,
+     "ok_rate": 1.0,
+     "rim_radius_err_cm_median": 1.3853748541589939,
+     "rim_radius_err_cm_p5_p95": [
+      1.1900327526728396,
+      1.652198238950125
+     ],
+     "rim_axis_err_deg_median": 0.2642566783667251,
+     "fail_reasons": {}
+    },
+    "methods": {
+     "oracle": {
+      "n_samples": 180,
+      "recall": 0.9923646459972235,
+      "within5": 0.9167515039333641,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.16953252930835983,
+      "samples_with_moved_normal": 5
+     },
+     "rim+1": {
+      "n_samples": 180,
+      "recall": 0.9923646459972235,
+      "within5": 0.9167515039333641,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.16953252930835983,
+      "samples_with_moved_normal": 5
+     },
+     "hull": {
+      "n_samples": 180,
+      "recall": 0.986105969458584,
+      "within5": 0.9112447940768162,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.16953252930835983,
+      "samples_with_moved_normal": 5
+     },
+     "whole": {
+      "n_samples": 180,
+      "recall": 0.9923646459972235,
+      "within5": 0.9167515039333641,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 27795.197245164214,
+      "samples_with_moved_normal": 180
+     }
+    },
+    "by_model_K": {
+     "A_K1": {
+      "oracle": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      }
+     },
+     "A_K5": {
+      "oracle": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      }
+     },
+     "B_K1": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.9870036961964945,
+       "within5": 0.9124438615317356,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.20344284288587333,
+       "samples_with_moved_normal": 2
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.9870036961964945,
+       "within5": 0.9124438615317356,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.20344284288587333,
+       "samples_with_moved_normal": 2
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9703111958984142,
+       "within5": 0.8974206112634633,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.20344284288587333,
+       "samples_with_moved_normal": 2
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.9870036961964945,
+       "within5": 0.9124438615317356,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 6814.826629569543,
+       "samples_with_moved_normal": 60
+      }
+     },
+     "B_K5": {
+      "oracle": {
+       "n_samples": 120,
+       "recall": 0.9945658382153756,
+       "within5": 0.9185202108389497,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.15257784852417042,
+       "samples_with_moved_normal": 3
+      },
+      "rim+1": {
+       "n_samples": 120,
+       "recall": 0.9945658382153756,
+       "within5": 0.9185202108389497,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.15257784852417042,
+       "samples_with_moved_normal": 3
+      },
+      "hull": {
+       "n_samples": 120,
+       "recall": 0.9925912629122537,
+       "within5": 0.9169209680314626,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.15257784852417042,
+       "samples_with_moved_normal": 3
+      },
+      "whole": {
+       "n_samples": 120,
+       "recall": 0.9945658382153756,
+       "within5": 0.9185202108389497,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 38285.088048099045,
+       "samples_with_moved_normal": 120
+      }
+     }
+    },
+    "rim_by_model_K": {
+     "A_K1": {
+      "n": 0,
+      "ok_rate": NaN,
+      "rim_radius_err_cm_median": null,
+      "rim_radius_err_cm_p5_p95": null,
+      "rim_axis_err_deg_median": null,
+      "fail_reasons": {}
+     },
+     "A_K5": {
+      "n": 0,
+      "ok_rate": NaN,
+      "rim_radius_err_cm_median": null,
+      "rim_radius_err_cm_p5_p95": null,
+      "rim_axis_err_deg_median": null,
+      "fail_reasons": {}
+     },
+     "B_K1": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.2718874171523176,
+      "rim_radius_err_cm_p5_p95": [
+       1.1538915907020524,
+       1.3711274771983233
+      ],
+      "rim_axis_err_deg_median": 0.8386758961817896,
+      "fail_reasons": {}
+     },
+     "B_K5": {
+      "n": 120,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.4714651151669256,
+      "rim_radius_err_cm_p5_p95": [
+       1.3386888523353961,
+       1.6685363107932345
+      ],
+      "rim_axis_err_deg_median": 0.18157885583838612,
+      "fail_reasons": {}
+     }
+    }
+   }
+  },
+  "evaluation": {
+   "all_with_sphere": {
+    "rim": {
+     "n": 437,
+     "ok_rate": 0.8489702517162472,
+     "rim_radius_err_cm_median": 1.4143337930092703,
+     "rim_radius_err_cm_p5_p95": [
+      0.8954370854906468,
+      1.6651374826913756
+     ],
+     "rim_axis_err_deg_median": 0.18153605440353576,
+     "fail_reasons": {
+      "no rim circle": 37,
+      "refined circle is not a rim of this sphere": 18,
+      "too few frame candidates": 5,
+      "rim seen on less than half its circumference": 6
+     }
+    },
+    "methods": {
+     "oracle": {
+      "n_samples": 437,
+      "recall": 0.8873190557141657,
+      "within5": 0.6059908521293066,
+      "held_ghost": 0.10623080072337045,
+      "moved_normal_per_million": 1.7083108510757052,
+      "samples_with_moved_normal": 19
+     },
+     "rim+1": {
+      "n_samples": 437,
+      "recall": 0.8367969980668548,
+      "within5": 0.6059556054431728,
+      "held_ghost": 0.04024358171401923,
+      "moved_normal_per_million": 178.9385603762003,
+      "samples_with_moved_normal": 33
+     },
+     "hull": {
+      "n_samples": 437,
+      "recall": 0.6623774160925524,
+      "within5": 0.5594137120454195,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.14002547959636927,
+      "samples_with_moved_normal": 10
+     },
+     "whole": {
+      "n_samples": 437,
+      "recall": 0.8873190557141657,
+      "within5": 0.6059908521293066,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 49659.47623693398,
+      "samples_with_moved_normal": 396
+     }
+    },
+    "by_model_K": {
+     "A_K1": {
+      "oracle": {
+       "n_samples": 77,
+       "recall": 0.3866357484264824,
+       "within5": 0.0016405596832457842,
+       "held_ghost": 0.6133484769611787,
+       "moved_normal_per_million": 8.688988651941674,
+       "samples_with_moved_normal": 6
+      },
+      "rim+1": {
+       "n_samples": 77,
+       "recall": 0.1201867714100926,
+       "within5": 0.0016405596832457842,
+       "held_ghost": 0.2074992507059139,
+       "moved_normal_per_million": 976.0364867373748,
+       "samples_with_moved_normal": 7
+      },
+      "hull": {
+       "n_samples": 77,
+       "recall": 0.02191093653873456,
+       "within5": 6.309844935560708e-05,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.07971549221964838,
+       "samples_with_moved_normal": 1
+      },
+      "whole": {
+       "n_samples": 77,
+       "recall": 0.3866357484264824,
+       "within5": 0.0016405596832457842,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 45220.52613340881,
+       "samples_with_moved_normal": 36
+      }
+     },
+     "A_K5": {
+      "oracle": {
+       "n_samples": 120,
+       "recall": 0.9919855425473403,
+       "within5": 0.40331578533825724,
+       "held_ghost": 0.0029366700715015323,
+       "moved_normal_per_million": 0.665031337555532,
+       "samples_with_moved_normal": 13
+      },
+      "rim+1": {
+       "n_samples": 120,
+       "recall": 0.9748664257091223,
+       "within5": 0.4031881040308007,
+       "held_ghost": 0.016588748330321364,
+       "moved_normal_per_million": 27.368597353246894,
+       "samples_with_moved_normal": 26
+      },
+      "hull": {
+       "n_samples": 120,
+       "recall": 0.4130588512610984,
+       "within5": 0.24222126188418322,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.3580937971452865,
+       "samples_with_moved_normal": 7
+      },
+      "whole": {
+       "n_samples": 120,
+       "recall": 0.9919855425473403,
+       "within5": 0.40331578533825724,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 50868.65625967653,
+       "samples_with_moved_normal": 120
+      }
+     },
+     "B_K1": {
+      "oracle": {
+       "n_samples": 120,
+       "recall": 0.9908948040467538,
+       "within5": 0.8273352322954524,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 120,
+       "recall": 0.9908948040467538,
+       "within5": 0.8273352322954524,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 120,
+       "recall": 0.982614674393478,
+       "within5": 0.8212454572242412,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.05086080643368857,
+       "samples_with_moved_normal": 1
+      },
+      "whole": {
+       "n_samples": 120,
+       "recall": 0.9908948040467538,
+       "within5": 0.8273352322954524,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 50488.86135623901,
+       "samples_with_moved_normal": 120
+      }
+     },
+     "B_K5": {
+      "oracle": {
+       "n_samples": 120,
+       "recall": 0.9908260485217563,
+       "within5": 0.9636381494941558,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 120,
+       "recall": 0.9908260485217563,
+       "within5": 0.9636381494941558,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 120,
+       "recall": 0.990266182103919,
+       "within5": 0.9630782830763186,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.05086080643368857,
+       "samples_with_moved_normal": 1
+      },
+      "whole": {
+       "n_samples": 120,
+       "recall": 0.9908260485217563,
+       "within5": 0.9636381494941558,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 50460.074139797536,
+       "samples_with_moved_normal": 120
+      }
+     }
+    },
+    "rim_by_model_K": {
+     "A_K1": {
+      "n": 77,
+      "ok_rate": 0.18181818181818182,
+      "rim_radius_err_cm_median": 1.468536821911373,
+      "rim_radius_err_cm_p5_p95": [
+       -26.096107717674638,
+       31.204681349084222
+      ],
+      "rim_axis_err_deg_median": 12.066003686882134,
+      "fail_reasons": {
+       "no rim circle": 37,
+       "refined circle is not a rim of this sphere": 15,
+       "too few frame candidates": 5,
+       "rim seen on less than half its circumference": 6
+      }
+     },
+     "A_K5": {
+      "n": 120,
+      "ok_rate": 0.975,
+      "rim_radius_err_cm_median": 1.425942599201252,
+      "rim_radius_err_cm_p5_p95": [
+       1.0595425184094653,
+       1.6326200130272115
+      ],
+      "rim_axis_err_deg_median": 0.35282511501972735,
+      "fail_reasons": {
+       "refined circle is not a rim of this sphere": 3
+      }
+     },
+     "B_K1": {
+      "n": 120,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.336809816979581,
+      "rim_radius_err_cm_p5_p95": [
+       0.8734187329512483,
+       1.499826739594593
+      ],
+      "rim_axis_err_deg_median": 0.27834513299506886,
+      "fail_reasons": {}
+     },
+     "B_K5": {
+      "n": 120,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.4547420401999216,
+      "rim_radius_err_cm_p5_p95": [
+       1.0429301206457142,
+       1.6921378470541062
+      ],
+      "rim_axis_err_deg_median": 0.10705361196769783,
+      "fail_reasons": {}
+     }
+    }
+   },
+   "passing_rule": {
+    "rim": {
+     "n": 240,
+     "ok_rate": 1.0,
+     "rim_radius_err_cm_median": 1.4083996033235597,
+     "rim_radius_err_cm_p5_p95": [
+      0.8911590297244387,
+      1.6671020269200612
+     ],
+     "rim_axis_err_deg_median": 0.1465083515069699,
+     "fail_reasons": {}
+    },
+    "methods": {
+     "oracle": {
+      "n_samples": 240,
+      "recall": 0.990860426284255,
+      "within5": 0.895486690894804,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.0,
+      "samples_with_moved_normal": 0
+     },
+     "rim+1": {
+      "n_samples": 240,
+      "recall": 0.990860426284255,
+      "within5": 0.895486690894804,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.0,
+      "samples_with_moved_normal": 0
+     },
+     "hull": {
+      "n_samples": 240,
+      "recall": 0.9864404282486986,
+      "within5": 0.8921618701502799,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.05086080643368857,
+      "samples_with_moved_normal": 2
+     },
+     "whole": {
+      "n_samples": 240,
+      "recall": 0.990860426284255,
+      "within5": 0.895486690894804,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 50474.46774801827,
+      "samples_with_moved_normal": 240
+     }
+    },
+    "by_model_K": {
+     "A_K1": {
+      "oracle": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      }
+     },
+     "A_K5": {
+      "oracle": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      }
+     },
+     "B_K1": {
+      "oracle": {
+       "n_samples": 120,
+       "recall": 0.9908948040467538,
+       "within5": 0.8273352322954524,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 120,
+       "recall": 0.9908948040467538,
+       "within5": 0.8273352322954524,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 120,
+       "recall": 0.982614674393478,
+       "within5": 0.8212454572242412,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.05086080643368857,
+       "samples_with_moved_normal": 1
+      },
+      "whole": {
+       "n_samples": 120,
+       "recall": 0.9908948040467538,
+       "within5": 0.8273352322954524,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 50488.86135623901,
+       "samples_with_moved_normal": 120
+      }
+     },
+     "B_K5": {
+      "oracle": {
+       "n_samples": 120,
+       "recall": 0.9908260485217563,
+       "within5": 0.9636381494941558,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 120,
+       "recall": 0.9908260485217563,
+       "within5": 0.9636381494941558,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 120,
+       "recall": 0.990266182103919,
+       "within5": 0.9630782830763186,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.05086080643368857,
+       "samples_with_moved_normal": 1
+      },
+      "whole": {
+       "n_samples": 120,
+       "recall": 0.9908260485217563,
+       "within5": 0.9636381494941558,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 50460.074139797536,
+       "samples_with_moved_normal": 120
+      }
+     }
+    },
+    "rim_by_model_K": {
+     "A_K1": {
+      "n": 0,
+      "ok_rate": NaN,
+      "rim_radius_err_cm_median": null,
+      "rim_radius_err_cm_p5_p95": null,
+      "rim_axis_err_deg_median": null,
+      "fail_reasons": {}
+     },
+     "A_K5": {
+      "n": 0,
+      "ok_rate": NaN,
+      "rim_radius_err_cm_median": null,
+      "rim_radius_err_cm_p5_p95": null,
+      "rim_axis_err_deg_median": null,
+      "fail_reasons": {}
+     },
+     "B_K1": {
+      "n": 120,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.336809816979581,
+      "rim_radius_err_cm_p5_p95": [
+       0.8734187329512483,
+       1.499826739594593
+      ],
+      "rim_axis_err_deg_median": 0.27834513299506886,
+      "fail_reasons": {}
+     },
+     "B_K5": {
+      "n": 120,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.4547420401999216,
+      "rim_radius_err_cm_p5_p95": [
+       1.0429301206457142,
+       1.6921378470541062
+      ],
+      "rim_axis_err_deg_median": 0.10705361196769783,
+      "fail_reasons": {}
+     }
+    }
+   }
+  },
+  "holdout": {
+   "all_with_sphere": {
+    "rim": {
+     "n": 207,
+     "ok_rate": 0.8888888888888888,
+     "rim_radius_err_cm_median": 1.5265045842130232,
+     "rim_radius_err_cm_p5_p95": [
+      1.3315351855403923,
+      1.706581936090055
+     ],
+     "rim_axis_err_deg_median": 0.14337918738329286,
+     "fail_reasons": {
+      "rim seen on less than half its circumference": 9,
+      "too few frame candidates": 2,
+      "no rim circle": 1,
+      "refined circle is not a rim of this sphere": 11
+     }
+    },
+    "methods": {
+     "oracle": {
+      "n_samples": 207,
+      "recall": 0.9548409363544368,
+      "within5": 0.6581488704370145,
+      "held_ghost": 0.04322228700483189,
+      "moved_normal_per_million": 0.5623619771321126,
+      "samples_with_moved_normal": 15
+     },
+     "rim+1": {
+      "n_samples": 207,
+      "recall": 0.8925021947901378,
+      "within5": 0.6581455196123766,
+      "held_ghost": 0.059008021874183234,
+      "moved_normal_per_million": 162.84818937794122,
+      "samples_with_moved_normal": 37
+     },
+     "hull": {
+      "n_samples": 207,
+      "recall": 0.6640630759229846,
+      "within5": 0.6040598591313322,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.2959799879642698,
+      "samples_with_moved_normal": 6
+     },
+     "whole": {
+      "n_samples": 207,
+      "recall": 0.9548409363544368,
+      "within5": 0.6581488704370145,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 82369.57316252368,
+      "samples_with_moved_normal": 205
+     }
+    },
+    "by_model_K": {
+     "A_K1": {
+      "oracle": {
+       "n_samples": 27,
+       "recall": 0.642569052321215,
+       "within5": 0.0001390781897582821,
+       "held_ghost": 0.357430947678785,
+       "moved_normal_per_million": 1.596433840474752,
+       "samples_with_moved_normal": 3
+      },
+      "rim+1": {
+       "n_samples": 27,
+       "recall": 0.12806319712942615,
+       "within5": 0.0001390781897582821,
+       "held_ghost": 0.4898333843286696,
+       "moved_normal_per_million": 1104.0480316768965,
+       "samples_with_moved_normal": 2
+      },
+      "hull": {
+       "n_samples": 27,
+       "recall": 0.019776918583627717,
+       "within5": 0.0,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 27,
+       "recall": 0.642569052321215,
+       "within5": 0.0001390781897582821,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 157627.08810695558,
+       "samples_with_moved_normal": 25
+      }
+     },
+     "A_K5": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.9974421924065087,
+       "within5": 0.29469597487867544,
+       "held_ghost": 0.0005595204110762204,
+       "moved_normal_per_million": 0.8213956312635908,
+       "samples_with_moved_normal": 8
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.9962203825292606,
+       "within5": 0.2946845560947759,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 60.269904443965984,
+       "samples_with_moved_normal": 22
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.2692891807022552,
+       "within5": 0.11714530402512133,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.10267445390794885,
+       "samples_with_moved_normal": 1
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.9974421924065087,
+       "within5": 0.29469597487867544,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 72442.9876992924,
+       "samples_with_moved_normal": 60
+      }
+     },
+     "B_K1": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.997724518032337,
+       "within5": 0.9545589681432525,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.20344044235276024,
+       "samples_with_moved_normal": 2
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.997724518032337,
+       "within5": 0.9545589681432525,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 6.815254818817468,
+       "samples_with_moved_normal": 10
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9910581562878771,
+       "within5": 0.9482585130468589,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.20344044235276024,
+       "samples_with_moved_normal": 2
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.997724518032337,
+       "within5": 0.9545589681432525,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 70520.49321693963,
+       "samples_with_moved_normal": 60
+      }
+     },
+     "B_K5": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.9976673451185766,
+       "within5": 0.9961922839435589,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.20344044235276024,
+       "samples_with_moved_normal": 2
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.9976673451185766,
+       "within5": 0.9961922839435589,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.7120415482346608,
+       "samples_with_moved_normal": 3
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9972442655567498,
+       "within5": 0.9957692043817321,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.7120415482346608,
+       "samples_with_moved_normal": 3
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.9976673451185766,
+       "within5": 0.9961922839435589,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 70486.6203832879,
+       "samples_with_moved_normal": 60
+      }
+     }
+    },
+    "rim_by_model_K": {
+     "A_K1": {
+      "n": 27,
+      "ok_rate": 0.14814814814814814,
+      "rim_radius_err_cm_median": 1.5129732498274344,
+      "rim_radius_err_cm_p5_p95": [
+       1.4321414061071167,
+       22.303507587986093
+      ],
+      "rim_axis_err_deg_median": 4.47516179590907,
+      "fail_reasons": {
+       "rim seen on less than half its circumference": 9,
+       "too few frame candidates": 2,
+       "no rim circle": 1,
+       "refined circle is not a rim of this sphere": 11
+      }
+     },
+     "A_K5": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.5234249542779021,
+      "rim_radius_err_cm_p5_p95": [
+       1.3367479715724306,
+       1.6029495310780302
+      ],
+      "rim_axis_err_deg_median": 0.4883444417428413,
+      "fail_reasons": {}
+     },
+     "B_K1": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.4727717122591022,
+      "rim_radius_err_cm_p5_p95": [
+       1.286281722000159,
+       1.6024061169996284
+      ],
+      "rim_axis_err_deg_median": 0.10211072045847319,
+      "fail_reasons": {}
+     },
+     "B_K5": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.6507687632195371,
+      "rim_radius_err_cm_p5_p95": [
+       1.3558455973686387,
+       1.7203063935356095
+      ],
+      "rim_axis_err_deg_median": 0.055330078526251186,
+      "fail_reasons": {}
+     }
+    }
+   },
+   "passing_rule": {
+    "rim": {
+     "n": 120,
+     "ok_rate": 1.0,
+     "rim_radius_err_cm_median": 1.5389771720752121,
+     "rim_radius_err_cm_p5_p95": [
+      1.3088619136783382,
+      1.7072221501785168
+     ],
+     "rim_axis_err_deg_median": 0.07226981394761109,
+     "fail_reasons": {}
+    },
+    "methods": {
+     "oracle": {
+      "n_samples": 120,
+      "recall": 0.9976959315754568,
+      "within5": 0.9753756260434057,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.20344044235276024,
+      "samples_with_moved_normal": 4
+     },
+     "rim+1": {
+      "n_samples": 120,
+      "recall": 0.9976959315754568,
+      "within5": 0.9753756260434057,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 3.7636481835260645,
+      "samples_with_moved_normal": 13
+     },
+     "hull": {
+      "n_samples": 120,
+      "recall": 0.9941512109223134,
+      "within5": 0.9720138587142955,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.4577409952937105,
+      "samples_with_moved_normal": 5
+     },
+     "whole": {
+      "n_samples": 120,
+      "recall": 0.9976959315754568,
+      "within5": 0.9753756260434057,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 70503.55680011376,
+      "samples_with_moved_normal": 120
+     }
+    },
+    "by_model_K": {
+     "A_K1": {
+      "oracle": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      }
+     },
+     "A_K5": {
+      "oracle": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      }
+     },
+     "B_K1": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.997724518032337,
+       "within5": 0.9545589681432525,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.20344044235276024,
+       "samples_with_moved_normal": 2
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.997724518032337,
+       "within5": 0.9545589681432525,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 6.815254818817468,
+       "samples_with_moved_normal": 10
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9910581562878771,
+       "within5": 0.9482585130468589,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.20344044235276024,
+       "samples_with_moved_normal": 2
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.997724518032337,
+       "within5": 0.9545589681432525,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 70520.49321693963,
+       "samples_with_moved_normal": 60
+      }
+     },
+     "B_K5": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.9976673451185766,
+       "within5": 0.9961922839435589,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.20344044235276024,
+       "samples_with_moved_normal": 2
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.9976673451185766,
+       "within5": 0.9961922839435589,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.7120415482346608,
+       "samples_with_moved_normal": 3
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9972442655567498,
+       "within5": 0.9957692043817321,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.7120415482346608,
+       "samples_with_moved_normal": 3
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.9976673451185766,
+       "within5": 0.9961922839435589,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 70486.6203832879,
+       "samples_with_moved_normal": 60
+      }
+     }
+    },
+    "rim_by_model_K": {
+     "A_K1": {
+      "n": 0,
+      "ok_rate": NaN,
+      "rim_radius_err_cm_median": null,
+      "rim_radius_err_cm_p5_p95": null,
+      "rim_axis_err_deg_median": null,
+      "fail_reasons": {}
+     },
+     "A_K5": {
+      "n": 0,
+      "ok_rate": NaN,
+      "rim_radius_err_cm_median": null,
+      "rim_radius_err_cm_p5_p95": null,
+      "rim_axis_err_deg_median": null,
+      "fail_reasons": {}
+     },
+     "B_K1": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.4727717122591022,
+      "rim_radius_err_cm_p5_p95": [
+       1.286281722000159,
+       1.6024061169996284
+      ],
+      "rim_axis_err_deg_median": 0.10211072045847319,
+      "fail_reasons": {}
+     },
+     "B_K5": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.6507687632195371,
+      "rim_radius_err_cm_p5_p95": [
+       1.3558455973686387,
+       1.7203063935356095
+      ],
+      "rim_axis_err_deg_median": 0.055330078526251186,
+      "fail_reasons": {}
+     }
+    }
+   }
+  },
+  "eval_fw1": {
+   "all_with_sphere": {
+    "rim": {
+     "n": 215,
+     "ok_rate": 0.8511627906976744,
+     "rim_radius_err_cm_median": 0.39932336274544067,
+     "rim_radius_err_cm_p5_p95": [
+      -0.05208018064707942,
+      0.635865115774481
+     ],
+     "rim_axis_err_deg_median": 0.1629222192964205,
+     "fail_reasons": {
+      "no rim circle": 16,
+      "refined circle is not a rim of this sphere": 6,
+      "too few frame candidates": 5,
+      "rim seen on less than half its circumference": 5
+     }
+    },
+    "methods": {
+     "oracle": {
+      "n_samples": 215,
+      "recall": 0.9009343022393593,
+      "within5": 0.6247686215059788,
+      "held_ghost": 0.09819785676229395,
+      "moved_normal_per_million": 1.7075293135114604,
+      "samples_with_moved_normal": 6
+     },
+     "rim+1": {
+      "n_samples": 215,
+      "recall": 0.824762030308523,
+      "within5": 0.6030176699018461,
+      "held_ghost": 0.04702819384711718,
+      "moved_normal_per_million": 229.52039855783212,
+      "samples_with_moved_normal": 15
+     },
+     "hull": {
+      "n_samples": 215,
+      "recall": 0.6755373199092611,
+      "within5": 0.5764716221486205,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.1992117532430037,
+      "samples_with_moved_normal": 3
+     },
+     "whole": {
+      "n_samples": 215,
+      "recall": 0.9009343022393593,
+      "within5": 0.6247686215059788,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 49114.03560921473,
+      "samples_with_moved_normal": 196
+     }
+    },
+    "by_model_K": {
+     "A_K1": {
+      "oracle": {
+       "n_samples": 35,
+       "recall": 0.3955160601024319,
+       "within5": 0.0003391785096496286,
+       "held_ghost": 0.6044839398975681,
+       "moved_normal_per_million": 9.645702813090306,
+       "samples_with_moved_normal": 1
+      },
+      "rim+1": {
+       "n_samples": 35,
+       "recall": 0.11956042465149408,
+       "within5": 0.0003391785096496286,
+       "held_ghost": 0.22772445137876063,
+       "moved_normal_per_million": 1360.745602304867,
+       "samples_with_moved_normal": 3
+      },
+      "hull": {
+       "n_samples": 35,
+       "recall": 0.022826713699420003,
+       "within5": 0.0,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 35,
+       "recall": 0.3955160601024319,
+       "within5": 0.0003391785096496286,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 39657.517922154264,
+       "samples_with_moved_normal": 16
+      }
+     },
+     "A_K5": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.998740107878263,
+       "within5": 0.4205086814441513,
+       "held_ghost": 0.0011024056065199418,
+       "moved_normal_per_million": 0.5115627505378572,
+       "samples_with_moved_normal": 5
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.9721445726209693,
+       "within5": 0.4175361234694279,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 31.307640332916854,
+       "samples_with_moved_normal": 12
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.4129493287137289,
+       "within5": 0.25140753572975316,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.20462510021514282,
+       "samples_with_moved_normal": 2
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.998740107878263,
+       "within5": 0.4205086814441513,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 51307.3906902946,
+       "samples_with_moved_normal": 60
+      }
+     },
+     "B_K1": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.9985262330516801,
+       "within5": 0.8394969542149735,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.9334446846138731,
+       "within5": 0.7844370210257418,
+       "held_ghost": 0.036313617606602476,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9930438200039301,
+       "within5": 0.8359402633130281,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.9985262330516801,
+       "within5": 0.8394969542149735,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 50742.18451207822,
+       "samples_with_moved_normal": 60
+      }
+     },
+     "B_K5": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.9985262330516801,
+       "within5": 0.9756926704657104,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.977520141481627,
+       "within5": 0.9559048929062685,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9982904303399489,
+       "within5": 0.9754568677539792,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.5085824302265592,
+       "samples_with_moved_normal": 1
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.9985262330516801,
+       "within5": 0.9756926704657104,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 50789.99126051952,
+       "samples_with_moved_normal": 60
+      }
+     }
+    },
+    "rim_by_model_K": {
+     "A_K1": {
+      "n": 35,
+      "ok_rate": 0.17142857142857143,
+      "rim_radius_err_cm_median": 15.64505575993858,
+      "rim_radius_err_cm_p5_p95": [
+       -0.04353639661721642,
+       31.148510275882852
+      ],
+      "rim_axis_err_deg_median": 12.501223678296705,
+      "fail_reasons": {
+       "no rim circle": 16,
+       "refined circle is not a rim of this sphere": 5,
+       "too few frame candidates": 5,
+       "rim seen on less than half its circumference": 3
+      }
+     },
+     "A_K5": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 0.4233349016831339,
+      "rim_radius_err_cm_p5_p95": [
+       0.29902816426372436,
+       0.5980816441809783
+      ],
+      "rim_axis_err_deg_median": 0.2601548875687917,
+      "fail_reasons": {}
+     },
+     "B_K1": {
+      "n": 60,
+      "ok_rate": 0.95,
+      "rim_radius_err_cm_median": 0.08678408455164988,
+      "rim_radius_err_cm_p5_p95": [
+       -0.16099554388233292,
+       0.7352753403096624
+      ],
+      "rim_axis_err_deg_median": 0.2182982080608454,
+      "fail_reasons": {
+       "refined circle is not a rim of this sphere": 1,
+       "rim seen on less than half its circumference": 2
+      }
+     },
+     "B_K5": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 0.43419176752131916,
+      "rim_radius_err_cm_p5_p95": [
+       0.2648270959461374,
+       0.6303109147125202
+      ],
+      "rim_axis_err_deg_median": 0.08759368202871011,
+      "fail_reasons": {}
+     }
+    }
+   },
+   "passing_rule": {
+    "rim": {
+     "n": 120,
+     "ok_rate": 0.975,
+     "rim_radius_err_cm_median": 0.33889168165365247,
+     "rim_radius_err_cm_p5_p95": [
+      -0.12061833486837646,
+      0.6383716510794745
+     ],
+     "rim_axis_err_deg_median": 0.1330046259337701,
+     "fail_reasons": {
+      "refined circle is not a rim of this sphere": 1,
+      "rim seen on less than half its circumference": 2
+     }
+    },
+    "methods": {
+     "oracle": {
+      "n_samples": 120,
+      "recall": 0.9985262330516801,
+      "within5": 0.9075948123403419,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.0,
+      "samples_with_moved_normal": 0
+     },
+     "rim+1": {
+      "n_samples": 120,
+      "recall": 0.9554824130477501,
+      "within5": 0.8701709569660051,
+      "held_ghost": 0.018156808803301238,
+      "moved_normal_per_million": 0.0,
+      "samples_with_moved_normal": 0
+     },
+     "hull": {
+      "n_samples": 120,
+      "recall": 0.9956671251719394,
+      "within5": 0.9056985655335036,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.2542912151132796,
+      "samples_with_moved_normal": 1
+     },
+     "whole": {
+      "n_samples": 120,
+      "recall": 0.9985262330516801,
+      "within5": 0.9075948123403419,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 50766.08788629887,
+      "samples_with_moved_normal": 120
+     }
+    },
+    "by_model_K": {
+     "A_K1": {
+      "oracle": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      }
+     },
+     "A_K5": {
+      "oracle": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      }
+     },
+     "B_K1": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.9985262330516801,
+       "within5": 0.8394969542149735,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.9334446846138731,
+       "within5": 0.7844370210257418,
+       "held_ghost": 0.036313617606602476,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9930438200039301,
+       "within5": 0.8359402633130281,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.9985262330516801,
+       "within5": 0.8394969542149735,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 50742.18451207822,
+       "samples_with_moved_normal": 60
+      }
+     },
+     "B_K5": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.9985262330516801,
+       "within5": 0.9756926704657104,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.977520141481627,
+       "within5": 0.9559048929062685,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9982904303399489,
+       "within5": 0.9754568677539792,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.5085824302265592,
+       "samples_with_moved_normal": 1
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.9985262330516801,
+       "within5": 0.9756926704657104,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 50789.99126051952,
+       "samples_with_moved_normal": 60
+      }
+     }
+    },
+    "rim_by_model_K": {
+     "A_K1": {
+      "n": 0,
+      "ok_rate": NaN,
+      "rim_radius_err_cm_median": null,
+      "rim_radius_err_cm_p5_p95": null,
+      "rim_axis_err_deg_median": null,
+      "fail_reasons": {}
+     },
+     "A_K5": {
+      "n": 0,
+      "ok_rate": NaN,
+      "rim_radius_err_cm_median": null,
+      "rim_radius_err_cm_p5_p95": null,
+      "rim_axis_err_deg_median": null,
+      "fail_reasons": {}
+     },
+     "B_K1": {
+      "n": 60,
+      "ok_rate": 0.95,
+      "rim_radius_err_cm_median": 0.08678408455164988,
+      "rim_radius_err_cm_p5_p95": [
+       -0.16099554388233292,
+       0.7352753403096624
+      ],
+      "rim_axis_err_deg_median": 0.2182982080608454,
+      "fail_reasons": {
+       "refined circle is not a rim of this sphere": 1,
+       "rim seen on less than half its circumference": 2
+      }
+     },
+     "B_K5": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 0.43419176752131916,
+      "rim_radius_err_cm_p5_p95": [
+       0.2648270959461374,
+       0.6303109147125202
+      ],
+      "rim_axis_err_deg_median": 0.08759368202871011,
+      "fail_reasons": {}
+     }
+    }
+   }
+  },
+  "eval_fw6": {
+   "all_with_sphere": {
+    "rim": {
+     "n": 215,
+     "ok_rate": 0.8651162790697674,
+     "rim_radius_err_cm_median": 3.7322404326930654,
+     "rim_radius_err_cm_p5_p95": [
+      2.6718993837407448,
+      4.085408577225576
+     ],
+     "rim_axis_err_deg_median": 0.19380038250583267,
+     "fail_reasons": {
+      "no rim circle": 17,
+      "refined circle is not a rim of this sphere": 6,
+      "too few frame candidates": 3,
+      "rim seen on less than half its circumference": 3
+     }
+    },
+    "methods": {
+     "oracle": {
+      "n_samples": 215,
+      "recall": 0.8952968809744907,
+      "within5": 0.6266892445512645,
+      "held_ghost": 0.09824657234937456,
+      "moved_normal_per_million": 1.7076167876830968,
+      "samples_with_moved_normal": 6
+     },
+     "rim+1": {
+      "n_samples": 215,
+      "recall": 0.8536516086742776,
+      "within5": 0.6266564702026547,
+      "held_ghost": 0.035805975856229855,
+      "moved_normal_per_million": 139.76843407186146,
+      "samples_with_moved_normal": 15
+     },
+     "hull": {
+      "n_samples": 215,
+      "recall": 0.668618561206096,
+      "within5": 0.5720161686786475,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.08538083938415483,
+      "samples_with_moved_normal": 3
+     },
+     "whole": {
+      "n_samples": 215,
+      "recall": 0.8952968809744907,
+      "within5": 0.6266892445512645,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 47843.86485590603,
+      "samples_with_moved_normal": 196
+     }
+    },
+    "by_model_K": {
+     "A_K1": {
+      "oracle": {
+       "n_samples": 35,
+       "recall": 0.3949423577538118,
+       "within5": 0.0003380776902532202,
+       "held_ghost": 0.6050576422461882,
+       "moved_normal_per_million": 9.645702813090306,
+       "samples_with_moved_normal": 1
+      },
+      "rim+1": {
+       "n_samples": 35,
+       "recall": 0.1576794347341019,
+       "within5": 0.0003380776902532202,
+       "held_ghost": 0.20048007032015958,
+       "moved_normal_per_million": 800.2425806569286,
+       "samples_with_moved_normal": 4
+      },
+      "hull": {
+       "n_samples": 35,
+       "recall": 0.02275262855404172,
+       "within5": 0.0,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 35,
+       "recall": 0.3949423577538118,
+       "within5": 0.0003380776902532202,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 39221.532155002584,
+       "samples_with_moved_normal": 16
+      }
+     },
+     "A_K5": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.9930921117003582,
+       "within5": 0.4396587150936381,
+       "held_ghost": 0.001741648891411127,
+       "moved_normal_per_million": 0.5115627505378572,
+       "samples_with_moved_normal": 5
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.9812332439678284,
+       "within5": 0.4395413005616328,
+       "held_ghost": 0.01223068041721297,
+       "moved_normal_per_million": 35.60476743743485,
+       "samples_with_moved_normal": 11
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.41394493258448956,
+       "within5": 0.25972094479560087,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.30693765032271425,
+       "samples_with_moved_normal": 3
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.9930921117003582,
+       "within5": 0.4396587150936381,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 49889.85030855419,
+       "samples_with_moved_normal": 60
+      }
+     },
+     "B_K1": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.9910928801640785,
+       "within5": 0.8334407656997753,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.9910928801640785,
+       "within5": 0.8334407656997753,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9758765504443794,
+       "within5": 0.8199824201582185,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.9910928801640785,
+       "within5": 0.8334407656997753,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 49294.18571956964,
+       "samples_with_moved_normal": 60
+      }
+     },
+     "B_K5": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.990975681218869,
+       "within5": 0.9685125500537162,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.990975681218869,
+       "within5": 0.9685125500537162,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9887293681023538,
+       "within5": 0.9662662369372009,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.990975681218869,
+       "within5": 0.9685125500537162,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 49360.612666001245,
+       "samples_with_moved_normal": 60
+      }
+     }
+    },
+    "rim_by_model_K": {
+     "A_K1": {
+      "n": 35,
+      "ok_rate": 0.2,
+      "rim_radius_err_cm_median": 3.9979370492257136,
+      "rim_radius_err_cm_p5_p95": [
+       3.067566557841738,
+       28.42934220697157
+      ],
+      "rim_axis_err_deg_median": 5.1801890019576335,
+      "fail_reasons": {
+       "no rim circle": 17,
+       "refined circle is not a rim of this sphere": 5,
+       "too few frame candidates": 3,
+       "rim seen on less than half its circumference": 3
+      }
+     },
+     "A_K5": {
+      "n": 60,
+      "ok_rate": 0.9833333333333333,
+      "rim_radius_err_cm_median": 3.7479833419617137,
+      "rim_radius_err_cm_p5_p95": [
+       2.661405367426319,
+       4.010306731148346
+      ],
+      "rim_axis_err_deg_median": 0.2706134070394639,
+      "fail_reasons": {
+       "refined circle is not a rim of this sphere": 1
+      }
+     },
+     "B_K1": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 3.6585351525827785,
+      "rim_radius_err_cm_p5_p95": [
+       2.5709317012796977,
+       4.121709333822265
+      ],
+      "rim_axis_err_deg_median": 0.23016898045876333,
+      "fail_reasons": {}
+     },
+     "B_K5": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 3.7377279382188404,
+      "rim_radius_err_cm_p5_p95": [
+       2.913902175345022,
+       4.042605843597716
+      ],
+      "rim_axis_err_deg_median": 0.09554482520726398,
+      "fail_reasons": {}
+     }
+    }
+   },
+   "passing_rule": {
+    "rim": {
+     "n": 120,
+     "ok_rate": 1.0,
+     "rim_radius_err_cm_median": 3.7174180922335402,
+     "rim_radius_err_cm_p5_p95": [
+      2.666913003489336,
+      4.0942433799017275
+     ],
+     "rim_axis_err_deg_median": 0.16414699347747405,
+     "fail_reasons": {}
+    },
+    "methods": {
+     "oracle": {
+      "n_samples": 120,
+      "recall": 0.9910342806914738,
+      "within5": 0.9009766578767457,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.0,
+      "samples_with_moved_normal": 0
+     },
+     "rim+1": {
+      "n_samples": 120,
+      "recall": 0.9910342806914738,
+      "within5": 0.9009766578767457,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.0,
+      "samples_with_moved_normal": 0
+     },
+     "hull": {
+      "n_samples": 120,
+      "recall": 0.9823029592733665,
+      "within5": 0.8931243285477097,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.0,
+      "samples_with_moved_normal": 0
+     },
+     "whole": {
+      "n_samples": 120,
+      "recall": 0.9910342806914738,
+      "within5": 0.9009766578767457,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 49327.399192785444,
+      "samples_with_moved_normal": 120
+     }
+    },
+    "by_model_K": {
+     "A_K1": {
+      "oracle": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      }
+     },
+     "A_K5": {
+      "oracle": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      }
+     },
+     "B_K1": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.9910928801640785,
+       "within5": 0.8334407656997753,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.9910928801640785,
+       "within5": 0.8334407656997753,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9758765504443794,
+       "within5": 0.8199824201582185,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.9910928801640785,
+       "within5": 0.8334407656997753,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 49294.18571956964,
+       "samples_with_moved_normal": 60
+      }
+     },
+     "B_K5": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.990975681218869,
+       "within5": 0.9685125500537162,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.990975681218869,
+       "within5": 0.9685125500537162,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9887293681023538,
+       "within5": 0.9662662369372009,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.990975681218869,
+       "within5": 0.9685125500537162,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 49360.612666001245,
+       "samples_with_moved_normal": 60
+      }
+     }
+    },
+    "rim_by_model_K": {
+     "A_K1": {
+      "n": 0,
+      "ok_rate": NaN,
+      "rim_radius_err_cm_median": null,
+      "rim_radius_err_cm_p5_p95": null,
+      "rim_axis_err_deg_median": null,
+      "fail_reasons": {}
+     },
+     "A_K5": {
+      "n": 0,
+      "ok_rate": NaN,
+      "rim_radius_err_cm_median": null,
+      "rim_radius_err_cm_p5_p95": null,
+      "rim_axis_err_deg_median": null,
+      "fail_reasons": {}
+     },
+     "B_K1": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 3.6585351525827785,
+      "rim_radius_err_cm_p5_p95": [
+       2.5709317012796977,
+       4.121709333822265
+      ],
+      "rim_axis_err_deg_median": 0.23016898045876333,
+      "fail_reasons": {}
+     },
+     "B_K5": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 3.7377279382188404,
+      "rim_radius_err_cm_p5_p95": [
+       2.913902175345022,
+       4.042605843597716
+      ],
+      "rim_axis_err_deg_median": 0.09554482520726398,
+      "fail_reasons": {}
+     }
+    }
+   }
+  },
+  "confirm": {
+   "all_with_sphere": {
+    "rim": {
+     "n": 177,
+     "ok_rate": 0.943502824858757,
+     "rim_radius_err_cm_median": 1.341504715111408,
+     "rim_radius_err_cm_p5_p95": [
+      0.8070596881115727,
+      1.5876439523630177
+     ],
+     "rim_axis_err_deg_median": 0.15883836270081175,
+     "fail_reasons": {
+      "too few frame candidates": 1,
+      "rim seen on less than half its circumference": 1,
+      "no rim circle": 6,
+      "too few rim inliers": 1,
+      "refined circle is not a rim of this sphere": 1
+     }
+    },
+    "methods": {
+     "oracle": {
+      "n_samples": 177,
+      "recall": 0.9590157269016215,
+      "within5": 0.6634085253793485,
+      "held_ghost": 0.03643046497633646,
+      "moved_normal_per_million": 2.1741079479796013,
+      "samples_with_moved_normal": 7
+     },
+     "rim+1": {
+      "n_samples": 177,
+      "recall": 0.9368321759071023,
+      "within5": 0.6630181989688877,
+      "held_ghost": 0.009465415453673133,
+      "moved_normal_per_million": 7.902709842656012,
+      "samples_with_moved_normal": 9
+     },
+     "hull": {
+      "n_samples": 177,
+      "recall": 0.7867841982858165,
+      "within5": 0.6315969229267976,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.06901929993586037,
+      "samples_with_moved_normal": 2
+     },
+     "whole": {
+      "n_samples": 177,
+      "recall": 0.9590157269016215,
+      "within5": 0.6634085253793485,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 39898.952984121905,
+      "samples_with_moved_normal": 171
+     }
+    },
+    "by_model_K": {
+     "A_K1": {
+      "oracle": {
+       "n_samples": 11,
+       "recall": 0.27927927927927926,
+       "within5": 0.0,
+       "held_ghost": 0.7207207207207207,
+       "moved_normal_per_million": 25.02931210551023,
+       "samples_with_moved_normal": 3
+      },
+      "rim+1": {
+       "n_samples": 11,
+       "recall": 0.0019305019305019305,
+       "within5": 0.0,
+       "held_ghost": 0.18725868725868725,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 11,
+       "recall": 0.01287001287001287,
+       "within5": 0.0,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 11,
+       "recall": 0.27927927927927926,
+       "within5": 0.0,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 87622.61581897021,
+       "samples_with_moved_normal": 5
+      }
+     },
+     "A_K5": {
+      "oracle": {
+       "n_samples": 46,
+       "recall": 1.0,
+       "within5": 0.30102129132767874,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 2.1284039497856297,
+       "samples_with_moved_normal": 2
+      },
+      "rim+1": {
+       "n_samples": 46,
+       "recall": 0.9725347642951936,
+       "within5": 0.30102129132767874,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 30.196731037583625,
+       "samples_with_moved_normal": 7
+      },
+      "hull": {
+       "n_samples": 46,
+       "recall": 0.46067739888061854,
+       "within5": 0.20870117131152272,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.0,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 46,
+       "recall": 1.0,
+       "within5": 0.30102129132767874,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 48692.82741171447,
+       "samples_with_moved_normal": 46
+      }
+     },
+     "B_K1": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.9933248879360749,
+       "within5": 0.7557493665952056,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.10171832771000511,
+       "samples_with_moved_normal": 1
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.9920580783473008,
+       "within5": 0.7545800038978756,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.10171832771000511,
+       "samples_with_moved_normal": 1
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9751510426817385,
+       "within5": 0.7403527577470279,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.10171832771000511,
+       "samples_with_moved_normal": 1
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.9933248879360749,
+       "within5": 0.7557493665952056,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 32175.134547917976,
+       "samples_with_moved_normal": 60
+      }
+     },
+     "B_K5": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.9930325472617424,
+       "within5": 0.9775384915221205,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.10171832771000511,
+       "samples_with_moved_normal": 1
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.9930325472617424,
+       "within5": 0.9775384915221205,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.10171832771000511,
+       "samples_with_moved_normal": 1
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9909861625414149,
+       "within5": 0.9755895536932372,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.10171832771000511,
+       "samples_with_moved_normal": 1
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.9930325472617424,
+       "within5": 0.9775384915221205,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 32170.862378154154,
+       "samples_with_moved_normal": 60
+      }
+     }
+    },
+    "rim_by_model_K": {
+     "A_K1": {
+      "n": 11,
+      "ok_rate": 0.09090909090909091,
+      "rim_radius_err_cm_median": -33.33067117243283,
+      "rim_radius_err_cm_p5_p95": [
+       -33.33067117243283,
+       -33.33067117243283
+      ],
+      "rim_axis_err_deg_median": 22.91277130687449,
+      "fail_reasons": {
+       "too few frame candidates": 1,
+       "rim seen on less than half its circumference": 1,
+       "no rim circle": 6,
+       "too few rim inliers": 1,
+       "refined circle is not a rim of this sphere": 1
+      }
+     },
+     "A_K5": {
+      "n": 46,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.5357701251297429,
+      "rim_radius_err_cm_p5_p95": [
+       1.27808590082054,
+       1.5885738081251002
+      ],
+      "rim_axis_err_deg_median": 0.4147987504960575,
+      "fail_reasons": {}
+     },
+     "B_K1": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.2757535453746387,
+      "rim_radius_err_cm_p5_p95": [
+       0.7738054152979462,
+       1.468823966710493
+      ],
+      "rim_axis_err_deg_median": 0.1957324012701125,
+      "fail_reasons": {}
+     },
+     "B_K5": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.399682100502203,
+      "rim_radius_err_cm_p5_p95": [
+       0.9223501252073839,
+       1.6066300495427694
+      ],
+      "rim_axis_err_deg_median": 0.07607299681637722,
+      "fail_reasons": {}
+     }
+    }
+   },
+   "passing_rule": {
+    "rim": {
+     "n": 90,
+     "ok_rate": 1.0,
+     "rim_radius_err_cm_median": 1.2208436766013353,
+     "rim_radius_err_cm_p5_p95": [
+      0.7957559097558562,
+      1.5959424652833878
+     ],
+     "rim_axis_err_deg_median": 0.12955454738546612,
+     "fail_reasons": {}
+    },
+    "methods": {
+     "oracle": {
+      "n_samples": 90,
+      "recall": 0.990055405597386,
+      "within5": 0.9628498366245205,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.1356258808900964,
+      "samples_with_moved_normal": 2
+     },
+     "rim+1": {
+      "n_samples": 90,
+      "recall": 0.9891319789742862,
+      "within5": 0.9619974428185822,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.1356258808900964,
+      "samples_with_moved_normal": 2
+     },
+     "hull": {
+      "n_samples": 90,
+      "recall": 0.9799687455604489,
+      "within5": 0.9533314391248757,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 0.1356258808900964,
+      "samples_with_moved_normal": 2
+     },
+     "whole": {
+      "n_samples": 90,
+      "recall": 0.990055405597386,
+      "within5": 0.9628498366245205,
+      "held_ghost": 0.0,
+      "moved_normal_per_million": 23262.957967912,
+      "samples_with_moved_normal": 90
+     }
+    },
+    "by_model_K": {
+     "A_K1": {
+      "oracle": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      }
+     },
+     "A_K5": {
+      "oracle": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "rim+1": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "hull": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      },
+      "whole": {
+       "n_samples": 0,
+       "recall": NaN,
+       "within5": NaN,
+       "held_ghost": NaN,
+       "moved_normal_per_million": NaN,
+       "samples_with_moved_normal": 0
+      }
+     },
+     "B_K1": {
+      "oracle": {
+       "n_samples": 30,
+       "recall": 0.9820492662473794,
+       "within5": 0.9233490566037735,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.20344315330377438,
+       "samples_with_moved_normal": 1
+      },
+      "rim+1": {
+       "n_samples": 30,
+       "recall": 0.9786425576519916,
+       "within5": 0.9202044025157232,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.20344315330377438,
+       "samples_with_moved_normal": 1
+      },
+      "hull": {
+       "n_samples": 30,
+       "recall": 0.9503406708595388,
+       "within5": 0.8934748427672956,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.20344315330377438,
+       "samples_with_moved_normal": 1
+      },
+      "whole": {
+       "n_samples": 30,
+       "recall": 0.9820492662473794,
+       "within5": 0.9233490566037735,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 5446.580100248649,
+       "samples_with_moved_normal": 30
+      }
+     },
+     "B_K5": {
+      "oracle": {
+       "n_samples": 60,
+       "recall": 0.9930325472617424,
+       "within5": 0.9775384915221205,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.10171832771000511,
+       "samples_with_moved_normal": 1
+      },
+      "rim+1": {
+       "n_samples": 60,
+       "recall": 0.9930325472617424,
+       "within5": 0.9775384915221205,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.10171832771000511,
+       "samples_with_moved_normal": 1
+      },
+      "hull": {
+       "n_samples": 60,
+       "recall": 0.9909861625414149,
+       "within5": 0.9755895536932372,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 0.10171832771000511,
+       "samples_with_moved_normal": 1
+      },
+      "whole": {
+       "n_samples": 60,
+       "recall": 0.9930325472617424,
+       "within5": 0.9775384915221205,
+       "held_ghost": 0.0,
+       "moved_normal_per_million": 32170.862378154154,
+       "samples_with_moved_normal": 60
+      }
+     }
+    },
+    "rim_by_model_K": {
+     "A_K1": {
+      "n": 0,
+      "ok_rate": NaN,
+      "rim_radius_err_cm_median": null,
+      "rim_radius_err_cm_p5_p95": null,
+      "rim_axis_err_deg_median": null,
+      "fail_reasons": {}
+     },
+     "A_K5": {
+      "n": 0,
+      "ok_rate": NaN,
+      "rim_radius_err_cm_median": null,
+      "rim_radius_err_cm_p5_p95": null,
+      "rim_axis_err_deg_median": null,
+      "fail_reasons": {}
+     },
+     "B_K1": {
+      "n": 30,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 0.8765025298817231,
+      "rim_radius_err_cm_p5_p95": [
+       0.7423587275523483,
+       1.293073154327304
+      ],
+      "rim_axis_err_deg_median": 0.2952971078020093,
+      "fail_reasons": {}
+     },
+     "B_K5": {
+      "n": 60,
+      "ok_rate": 1.0,
+      "rim_radius_err_cm_median": 1.399682100502203,
+      "rim_radius_err_cm_p5_p95": [
+       0.9223501252073839,
+       1.6066300495427694
+      ],
+      "rim_axis_err_deg_median": 0.07607299681637722,
+      "fail_reasons": {}
+     }
+    }
+   }
+  }
+ }
+}

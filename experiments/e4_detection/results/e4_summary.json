@@ -1,0 +1,2206 @@
+{
+ "sets": {
+  "calibration": {
+   "mirror_A": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 11,
+     "insufficient": 49,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 25461.914579114196,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 11,
+     "insufficient": 4,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 3255.384728212044,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 17670.1650615958,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 36407.64851456957,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 44468.422242792694,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_B": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 60
+    },
+    "moved_normal": 3,
+    "moved_normal_per_million": 0.30515516936925646,
+    "runs_with_moved_normal": 3,
+    "held_per_million": 0.0,
+    "ghost_recall": 0.9942903752039152,
+    "ghost_within5": 0.7648939641109298,
+    "mean_views": 1.8
+   },
+   "mirror_B_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": 0.9698421145999645,
+    "ghost_within5": 0.9416356217846372,
+    "mean_views": 1.0
+   },
+   "mirror_B_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 2,
+    "moved_normal_per_million": 0.813715996842782,
+    "runs_with_moved_normal": 2,
+    "held_per_million": 0.0,
+    "ghost_recall": 0.9992809893586425,
+    "ghost_within5": 0.8091745757837217,
+    "mean_views": 1.0
+   },
+   "mirror_B_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 1,
+    "moved_normal_per_million": 0.4068604814380077,
+    "runs_with_moved_normal": 1,
+    "held_per_million": 0.0,
+    "ghost_recall": 1.0,
+    "ghost_within5": 0.6768892489295221,
+    "mean_views": 2.0
+   },
+   "mirror_B_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": 1.0,
+    "ghost_within5": 0.7071565088129115,
+    "mean_views": 3.2
+   },
+   "glass_cap_A": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 45,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 15005.88163951502,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 4.533333333333333
+   },
+   "glass_cap_A_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 5146.78214247214,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_cap_A_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 17954.494621906833,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_cap_A_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 36914.93989324292,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_cap_A_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 3.1333333333333333
+   },
+   "glass_cap_B": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 60,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_pane_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 1,
+     "not_curved": 14,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 47653.436946925154,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 2.7333333333333334
+   },
+   "glass_pane_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 1,
+     "not_curved": 14,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 52170.61061810031,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.9333333333333333
+   },
+   "foliage_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 8898.364543782907,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "foliage_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 14,
+     "not_curved": 0,
+     "no_rim": 1,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 8972.139849067868,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 4.733333333333333
+   },
+   "ball_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "ball_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 14,
+     "insufficient": 1,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 3511.998242373447,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "none_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "none_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 14,
+     "insufficient": 1,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 3511.998242373447,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   }
+  },
+  "evaluation": {
+   "mirror_A": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 59,
+     "not_curved": 1,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 37285.92949781773,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 14,
+     "not_curved": 1,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 6598.815726776665,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 25711.52339178311,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 51758.39354448544,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 65016.321314460845,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_B": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 60
+    },
+    "moved_normal": 1,
+    "moved_normal_per_million": 0.10172081095899328,
+    "runs_with_moved_normal": 1,
+    "held_per_million": 0.0,
+    "ghost_recall": 0.990815764631844,
+    "ghost_within5": 0.8279578351164254,
+    "mean_views": 1.0
+   },
+   "mirror_B_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": 0.9503012048192772,
+    "ghost_within5": 0.9343803786574871,
+    "mean_views": 1.0
+   },
+   "mirror_B_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": 1.0,
+    "ghost_within5": 0.9179158901223564,
+    "mean_views": 1.0
+   },
+   "mirror_B_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 1,
+    "moved_normal_per_million": 0.40685948822772416,
+    "runs_with_moved_normal": 1,
+    "held_per_million": 0.0,
+    "ghost_recall": 0.9996426784820982,
+    "ghost_within5": 0.7865361252054599,
+    "mean_views": 1.0
+   },
+   "mirror_B_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": 1.0,
+    "ghost_within5": 0.7280851623077934,
+    "mean_views": 1.0
+   },
+   "glass_cap_A": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 45,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 21725.382501266795,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 4.75
+   },
+   "glass_cap_A_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 7938.128479235831,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_cap_A_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 26776.303804715557,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_cap_A_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 52183.58775132464,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_cap_A_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 4.0
+   },
+   "glass_cap_B": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 60,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_pane_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 15,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 74562.65442935847,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 2.4
+   },
+   "glass_pane_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 2,
+     "not_curved": 13,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 71400.74042580338,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 2.2
+   },
+   "foliage_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 14,
+     "not_curved": 0,
+     "no_rim": 1,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 12159.208959127342,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 4.733333333333333
+   },
+   "foliage_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 14,
+     "not_curved": 0,
+     "no_rim": 1,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 12113.772787208192,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 4.8
+   },
+   "ball_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "ball_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "none_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "none_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   }
+  },
+  "holdout": {
+   "mirror_A": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 60,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 60927.77055514083,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 12174.175263298377,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 42781.986797436315,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 84626.78332535861,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 104049.81280326401,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_B": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 60
+    },
+    "moved_normal": 59,
+    "moved_normal_per_million": 6.001452758445697,
+    "runs_with_moved_normal": 8,
+    "held_per_million": 0.0,
+    "ghost_recall": 0.9976448260486812,
+    "ghost_within5": 0.9226794105205391,
+    "mean_views": 1.0
+   },
+   "mirror_B_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 59,
+    "moved_normal_per_million": 24.009134865414556,
+    "runs_with_moved_normal": 8,
+    "held_per_million": 0.0,
+    "ghost_recall": 0.9880952380952381,
+    "ghost_within5": 0.9827785483125289,
+    "mean_views": 1.0
+   },
+   "mirror_B_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": 1.0,
+    "ghost_within5": 0.9530845115242987,
+    "mean_views": 1.0
+   },
+   "mirror_B_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": 1.0,
+    "ghost_within5": 0.9230096602265156,
+    "mean_views": 1.0
+   },
+   "mirror_B_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": 1.0,
+    "ghost_within5": 0.8515942028985507,
+    "mean_views": 1.0
+   },
+   "glass_cap_A": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 60,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 61351.297314657204,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_cap_A_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 13491.430184329736,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_cap_A_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 42971.38887612258,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_cap_A_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 84796.7789616985,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_cap_A_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 104169.83679178727,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_cap_B": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 60,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_pane_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 95052.54635186323,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_pane_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 15,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 116964.6251799527,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.6666666666666667
+   },
+   "foliage_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 14,
+     "not_curved": 1,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 20902.32188849513,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 4.733333333333333
+   },
+   "foliage_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 13,
+     "not_curved": 2,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 21732.745606369786,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 4.466666666666667
+   },
+   "ball_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "ball_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "none_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "none_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   }
+  },
+  "confirm": {
+   "mirror_A": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 45,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 16778.506073033946,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 11306.051298673008,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 25265.226892602946,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_A_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 30521.55208014201,
+    "ghost_recall": 0.0,
+    "ghost_within5": 0.0,
+    "mean_views": 5.0
+   },
+   "mirror_B": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 60
+    },
+    "moved_normal": 1,
+    "moved_normal_per_million": 0.1017184829095148,
+    "runs_with_moved_normal": 1,
+    "held_per_million": 0.0,
+    "ghost_recall": 0.9921375201445525,
+    "ghost_within5": 0.8298578893392586,
+    "mean_views": 1.5333333333333334
+   },
+   "mirror_B_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": 0.9566250742721331,
+    "ghost_within5": 0.9426619132501486,
+    "mean_views": 1.1333333333333333
+   },
+   "mirror_B_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 1,
+    "moved_normal_per_million": 0.4068604814380077,
+    "runs_with_moved_normal": 1,
+    "held_per_million": 0.0,
+    "ghost_recall": 0.9964463397299218,
+    "ghost_within5": 0.8531153755034352,
+    "mean_views": 1.0
+   },
+   "mirror_B_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": 1.0,
+    "ghost_within5": 0.821376281112738,
+    "mean_views": 2.0
+   },
+   "mirror_B_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 15
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": 1.0,
+    "ghost_within5": 0.766721044045677,
+    "mean_views": 2.0
+   },
+   "glass_cap_A": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 45,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 11565.85602509324,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 4.75
+   },
+   "glass_cap_A_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 8252.829663646135,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_cap_A_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 12524.945350056581,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_cap_A_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 15,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 25485.792403085634,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "glass_cap_A_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 4.0
+   },
+   "glass_cap_B": {
+    "n_runs": 60,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 60,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R0.5": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R1": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R2": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_cap_B_R4": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 15,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 1.0
+   },
+   "glass_pane_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 4,
+     "not_curved": 11,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 25474.713865660586,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 3.7333333333333334
+   },
+   "glass_pane_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 1,
+     "not_curved": 14,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 28198.01935244038,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 2.466666666666667
+   },
+   "foliage_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 13,
+     "not_curved": 1,
+     "no_rim": 1,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 5661.265898840141,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 4.533333333333333
+   },
+   "foliage_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 0,
+     "insufficient": 12,
+     "not_curved": 0,
+     "no_rim": 3,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 5826.101959829086,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 4.466666666666667
+   },
+   "ball_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "ball_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "none_A": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   },
+   "none_B": {
+    "n_runs": 15,
+    "status": {
+     "no_sphere": 15,
+     "insufficient": 0,
+     "not_curved": 0,
+     "no_rim": 0,
+     "undecided": 0,
+     "rejected": 0,
+     "restored": 0
+    },
+    "moved_normal": 0,
+    "moved_normal_per_million": 0.0,
+    "runs_with_moved_normal": 0,
+    "held_per_million": 0.0,
+    "ghost_recall": null,
+    "ghost_within5": null,
+    "mean_views": 5.0
+   }
+  }
+ },
+ "ratio": {
+  "calibration_mirror": {
+   "n": 60,
+   "min": 2.961341473566344,
+   "median": 10.885253176297034,
+   "max": 112.22317672053016,
+   "q_median": 0.7702178649237472,
+   "q_min": 0.5546875
+  },
+  "calibration_glass_cap": {
+   "n": 75,
+   "min": 0.20193045472780077,
+   "median": 0.2681454559394379,
+   "max": 0.35721562013909175,
+   "q_median": 0.9926470588235294,
+   "q_min": 0.9692307692307692
+  },
+  "evaluation_mirror": {
+   "n": 60,
+   "min": 7.3812757255565264,
+   "median": 14.896285434683463,
+   "max": 39.50806967549458,
+   "q_median": 0.8493710691823899,
+   "q_min": 0.6020833333333333
+  },
+  "evaluation_glass_cap": {
+   "n": 75,
+   "min": 0.17127486774930678,
+   "median": 0.3598427279217449,
+   "max": 0.5722488111984741,
+   "q_median": 0.9948186528497409,
+   "q_min": 0.9481132075471698
+  },
+  "holdout_mirror": {
+   "n": 60,
+   "min": 2.4934686232017973,
+   "median": 10.85653439531086,
+   "max": 20.984234894265473,
+   "q_median": 0.9548793786229458,
+   "q_min": 0.752
+  },
+  "holdout_glass_cap": {
+   "n": 60,
+   "min": 0.17870496826450405,
+   "median": 0.5583301998487602,
+   "max": 0.9131421776555175,
+   "q_median": 0.981651376146789,
+   "q_min": 0.9640718562874252
+  },
+  "confirm_mirror": {
+   "n": 60,
+   "min": 2.893133861601335,
+   "median": 14.252328647026186,
+   "max": 35.71120444236484,
+   "q_median": 0.763956043956044,
+   "q_min": 0.5036144578313253
+  },
+  "confirm_glass_cap": {
+   "n": 75,
+   "min": 0.19633713339300335,
+   "median": 0.22001329842097314,
+   "max": 0.2931370065237122,
+   "q_median": 0.989010989010989,
+   "q_min": 0.9772727272727273
+  }
+ }
+}

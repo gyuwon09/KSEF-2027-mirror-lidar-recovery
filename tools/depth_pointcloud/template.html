@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #e6e6e6;
+    font: 13px/1.45 system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; overflow: hidden; }
+  #c { position: fixed; inset: 0; }
+  #panel { position: fixed; top: 12px; left: 12px; width: 270px; padding: 12px 14px;
+    background: rgba(24,24,24,.88); border: 1px solid #333; border-radius: 8px; }
+  #panel h1 { font-size: 14px; margin: 0 0 8px; font-weight: 600; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 7px 0; }
+  .row label { color: #bbb; }
+  select, button { background: #2a2a2a; color: #eee; border: 1px solid #444; border-radius: 5px;
+    padding: 3px 7px; font: inherit; cursor: pointer; }
+  button:hover, select:hover { border-color: #777; }
+  input[type=range] { width: 110px; }
+  .note { margin-top: 10px; padding-top: 8px; border-top: 1px solid #333; color: #999; font-size: 12px; }
+  .note b { color: #ccc; font-weight: 600; }
+  #help { position: fixed; bottom: 10px; left: 12px; color: #888; font-size: 12px; }
+  #thumb { position: fixed; top: 12px; right: 12px; width: 150px; border: 1px solid #333; border-radius: 6px;
+    image-rendering: auto; display: block; }
+  @media (max-width: 640px) { #thumb { display: none; } #panel { width: 200px; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+  <h1>깊이맵 → 포인트 클라우드</h1>
+  <div class="row"><label for="color">색상</label>
+    <select id="color"><option value="rgb">사진 색</option><option value="depth">깊이 색</option></select></div>
+  <div class="row"><label for="size">점 크기</label><input id="size" type="range" min="1" max="8" step="0.5" value="2.5"></div>
+  <div class="row"><label for="edge">경계 튐 점 숨김</label><input id="edge" type="checkbox" checked></div>
+  <div class="row"><label>시점</label>
+    <span><button id="vObl">비스듬히</button> <button id="vFront">정면</button> <button id="vSide">측면</button> <button id="vTop">위</button></span></div>
+  <div class="note" id="info"></div>
+</div>
+<canvas id="thumb" width="150" height="200" title="원본 시점 기준 축소 렌더"></canvas>
+<div id="help">왼쪽 드래그 회전 · 오른쪽 드래그 이동 · 휠 확대/축소</div>
+
+<script>/*__THREE__*/</script>
+<script>/*__ORBIT__*/</script>
+<script>
+const DATA = /*__DATA__*/null;
+const dec = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const posAll = new Float32Array(dec(DATA.pos).buffer);
+const colAll = dec(DATA.col);
+const edgeAll = dec(DATA.edge);
+const M = DATA.meta;
+const N = M.n_points;
+
+// depth colour (sequential, near = yellow, far = navy)
+const STOPS = [[0.0,[0.07,0.09,0.32]],[0.3,[0.13,0.36,0.74]],[0.55,[0.10,0.66,0.70]],[0.8,[0.45,0.82,0.36]],[1.0,[0.98,0.90,0.25]]];
+function ramp(t) {
+  t = Math.min(1, Math.max(0, t));
+  for (let i = 1; i < STOPS.length; i++) if (t <= STOPS[i][0]) {
+    const [t0, a] = STOPS[i-1], [t1, b] = STOPS[i], k = (t - t0) / (t1 - t0);
+    return [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k, a[2]+(b[2]-a[2])*k];
+  }
+  return STOPS[STOPS.length-1][1];
+}
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+renderer.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x111111);
+const hfov = 2 * Math.atan((M.height / 2) / M.focal_px) * 180 / Math.PI;
+const camera = new THREE.PerspectiveCamera(hfov, innerWidth / innerHeight, 0.01, 100);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+
+// target: median depth along the optical axis
+const zs = []; for (let i = 0; i < N; i += 37) zs.push(-posAll[3*i+2]);
+zs.sort((a, b) => a - b);
+const zMed = zs[zs.length >> 1];
+const target = new THREE.Vector3(0, 0, -zMed);
+
+let geom = null, points = null;
+const mat = new THREE.PointsMaterial({ size: 2.5, sizeAttenuation: false, vertexColors: true });
+
+function rebuild() {
+  const hideEdge = document.getElementById('edge').checked;
+  const mode = document.getElementById('color').value;
+  let n = 0; for (let i = 0; i < N; i++) if (!(hideEdge && edgeAll[i])) n++;
+  const pos = new Float32Array(3*n), col = new Float32Array(3*n);
+  const lz0 = Math.log(M.z_near), lz1 = Math.log(M.z_far);
+  for (let i = 0, j = 0; i < N; i++) {
+    if (hideEdge && edgeAll[i]) continue;
+    pos[3*j] = posAll[3*i]; pos[3*j+1] = posAll[3*i+1]; pos[3*j+2] = posAll[3*i+2];
+    if (mode === 'rgb') {
+      // photo colours are sRGB; convert to linear for the sRGB output encoding
+      for (let k = 0; k < 3; k++) { const c = colAll[3*i+k] / 255; col[3*j+k] = c <= 0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+    } else {
+      const t = 1 - (Math.log(-posAll[3*i+2]) - lz0) / (lz1 - lz0);
+      const c = ramp(t);
+      for (let k = 0; k < 3; k++) col[3*j+k] = Math.pow(c[k], 2.2);
+    }
+    j++;
+  }
+  if (points) { scene.remove(points); geom.dispose(); }
+  geom = new THREE.BufferGeometry();
+  geom.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geom.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  points = new THREE.Points(geom, mat);
+  scene.add(points);
+  document.getElementById('info').innerHTML =
+    `점 <b>${n.toLocaleString()}</b>개 표시 (전체 ${N.toLocaleString()}, 경계 튐 ${M.n_edge.toLocaleString()})<br>` +
+    `원본 ${M.width}×${M.height}, ${M.stride}픽셀 간격<br>` +
+    `깊이 평활: 중앙값 ${M.median}×${M.median}, 가우시안 σ=${M.smooth}px<br>` +
+    `<b>가상 조건</b>: 깊이 ${M.z_near}–${M.z_far} m, 초점거리 ${M.f35} mm(35mm 환산) → f = ${M.focal_px.toFixed(0)} px<br>` +
+    `깊이맵은 상대값이라 절대 거리는 추정치입니다.`;
+}
+
+function view(kind) {
+  const d = zMed * 1.6;
+  controls.target.copy(target);
+  if (kind === 'front') camera.position.set(0, 0, 0);
+  else if (kind === 'oblique') camera.position.set(0.9 * zMed, 0.55 * zMed, 0.35 * zMed);
+  else if (kind === 'side') camera.position.set(d, 0.15 * d, -zMed);
+  else camera.position.set(0, d, -zMed + 0.001);
+  if (kind === 'front') camera.position.z = 0.0001; // stay just in front of the original camera
+  controls.update();
+}
+
+// thumbnail of the original photo (from the colour buffer itself)
+(function thumb() {
+  const t = document.getElementById('thumb'), ctx = t.getContext('2d');
+  const img = ctx.createImageData(t.width, t.height);
+  const gw = Math.ceil(M.width / M.stride), gh = Math.ceil(M.height / M.stride);
+  for (let y = 0; y < t.height; y++) for (let x = 0; x < t.width; x++) {
+    const i = Math.floor(y * gh / t.height) * gw + Math.floor(x * gw / t.width);
+    const o = 4 * (y * t.width + x);
+    img.data[o] = colAll[3*i]; img.data[o+1] = colAll[3*i+1]; img.data[o+2] = colAll[3*i+2]; img.data[o+3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+})();
+
+document.getElementById('color').onchange = rebuild;
+document.getElementById('edge').onchange = rebuild;
+document.getElementById('size').oninput = (e) => { mat.size = parseFloat(e.target.value); };
+document.getElementById('vObl').onclick = () => view('oblique');
+document.getElementById('vFront').onclick = () => view('front');
+document.getElementById('vSide').onclick = () => view('side');
+document.getElementById('vTop').onclick = () => view('top');
+
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize);
+resize(); rebuild(); view('oblique');
+(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+</script>
+</body>
+</html>
